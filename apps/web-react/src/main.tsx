@@ -7,18 +7,22 @@ import "./style.css";
 import App from "./App";
 import { configureApi, setActiveOrganizationId } from "@accountiva/api";
 import { apiBaseURL } from "./lib/api-base";
+import { authClient } from "./lib/auth-client";
+import { logoutAndRedirect } from "./lib/logout";
 
 const initialOrgId = typeof window !== "undefined" ? localStorage.getItem("accountiva_org_id") : null;
 if (initialOrgId) {
   setActiveOrganizationId(initialOrgId);
 }
 
+let isHandlingUnauthorized = false;
+
 // Configure @accountiva/api to target correct API base URL, organization ID, and 401 handler
 configureApi({
   baseURL: apiBaseURL,
   getOrganizationId: () => (typeof window !== "undefined" ? localStorage.getItem("accountiva_org_id") : null),
   onUnauthorized: () => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isHandlingUnauthorized) return;
     const publicPaths = [
       "/login",
       "/signup",
@@ -32,9 +36,16 @@ configureApi({
       window.location.pathname.startsWith("/invoices/") ||
       window.location.pathname.startsWith("/invite/");
     if (!isPublicPath) {
-      localStorage.removeItem("accountiva_session");
-      localStorage.removeItem("accountiva_org_id");
-      window.location.assign(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
+      isHandlingUnauthorized = true;
+      const redirect = `${window.location.pathname}${window.location.search}`;
+      void logoutAndRedirect({
+        signOut: (signal) => (authClient as any).signOut({ fetchOptions: { signal } }),
+        clearPersistentState: () => {
+          localStorage.removeItem("accountiva_session");
+          localStorage.removeItem("accountiva_org_id");
+        },
+        search: { redirect },
+      });
     }
   },
 });

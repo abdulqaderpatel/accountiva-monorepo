@@ -21,7 +21,7 @@ let isHandlingUnauthorized = false;
 configureApi({
   baseURL: apiBaseURL,
   getOrganizationId: () => (typeof window !== "undefined" ? localStorage.getItem("accountiva_org_id") : null),
-  onUnauthorized: () => {
+  onUnauthorized: async () => {
     if (typeof window === "undefined" || isHandlingUnauthorized) return;
     const publicPaths = [
       "/login",
@@ -37,6 +37,16 @@ configureApi({
       window.location.pathname.startsWith("/invite/");
     if (!isPublicPath) {
       isHandlingUnauthorized = true;
+      try {
+        // Verify whether the auth session itself is actually invalid before logging out.
+        const session = await (authClient as any).getSession();
+        if (session?.data?.user) {
+          isHandlingUnauthorized = false;
+          return;
+        }
+      } catch {
+        // Proceed with logout if session verification fails.
+      }
       const redirect = `${window.location.pathname}${window.location.search}`;
       void logoutAndRedirect({
         signOut: (signal) => (authClient as any).signOut({ fetchOptions: { signal } }),

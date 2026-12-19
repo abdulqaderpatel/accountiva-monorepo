@@ -79,14 +79,16 @@ export const formatCurrency = (
     return new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: targetCurrency,
-      maximumFractionDigits: 0,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
       ...options,
     }).format(safeAmount);
   } catch {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
-      maximumFractionDigits: 0,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
       ...options,
     }).format(safeAmount);
   }

@@ -283,26 +283,6 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
                 </View>
               ) : null}
 
-              {summary.discountAmount > 0 && summary.taxAmount > 0 ? (
-                <View style={styles.summaryRow}>
-                  <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Taxable Amount</Text>
-                  <Text style={[styles.summaryValue, { color: colors.foreground }]}>
-                    {formatCurrency(summary.taxableAmount, currency)}
-                  </Text>
-                </View>
-              ) : null}
-
-              {summary.taxAmount > 0 || summary.taxPercent > 0 ? (
-                <View style={styles.summaryRow}>
-                  <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>
-                    GST {summary.taxPercent > 0 ? `(${summary.taxPercent}%)` : ''}
-                  </Text>
-                  <Text style={[styles.summaryValue, { color: colors.foreground }]}>
-                    {formatCurrency(summary.taxAmount, currency)}
-                  </Text>
-                </View>
-              ) : null}
-
               {summary.shippingCharges > 0 ? (
                 <View style={styles.summaryRow}>
                   <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Shipping</Text>
@@ -317,6 +297,26 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
                   <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Packaging / Packing</Text>
                   <Text style={[styles.summaryValue, { color: colors.foreground }]}>
                     {formatCurrency(summary.packagingCharges, currency)}
+                  </Text>
+                </View>
+              ) : null}
+
+              {(summary.discountAmount > 0 || (summary.taxOnCharges && (summary.shippingCharges > 0 || summary.packagingCharges > 0))) && summary.taxAmount > 0 ? (
+                <View style={styles.summaryRow}>
+                  <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Taxable Value</Text>
+                  <Text style={[styles.summaryValue, { color: colors.foreground }]}>
+                    {formatCurrency(summary.taxableValue, currency)}
+                  </Text>
+                </View>
+              ) : null}
+
+              {summary.taxAmount > 0 || summary.taxPercent > 0 ? (
+                <View style={styles.summaryRow}>
+                  <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>
+                    GST {summary.taxPercent > 0 ? `(${summary.taxPercent}%)` : ''}
+                  </Text>
+                  <Text style={[styles.summaryValue, { color: colors.foreground }]}>
+                    {formatCurrency(summary.taxAmount, currency)}
                   </Text>
                 </View>
               ) : null}
@@ -472,8 +472,24 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
           customer: clientName,
           referenceInvoiceId: invoice.id,
           referenceNumber: invoiceNum,
+          billingAddress: invoice.billingAddress || invoice.billing_address || '',
+          shippingAddress: invoice.shippingAddress || invoice.shipping_address || '',
+          discountType: summary.discountType || 'percentage',
+          discountValue: summary.discountValue || '',
+          taxPercent: summary.taxPercent || '',
+          shippingCharges: summary.shippingCharges || '',
+          packagingCharges: summary.packagingCharges || '',
+          taxOnCharges:
+            typeof invoice.taxOnCharges === 'boolean'
+              ? invoice.taxOnCharges
+              : typeof invoice.tax_on_charges === 'boolean'
+                ? invoice.tax_on_charges
+                : true,
+          adjustment: summary.roundOff || '',
+          termsConditions: invoice.termsConditions || invoice.terms_conditions || '',
           items: lineItems.map((item: any) => ({
             id: item.id || String(Math.random()),
+            itemId: item.itemId || item.item_id,
             name: item.name || item.itemName || 'Item',
             description: item.description || '',
             quantity: Number(item.quantity) || 1,

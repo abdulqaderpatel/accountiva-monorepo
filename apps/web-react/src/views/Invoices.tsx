@@ -128,6 +128,7 @@ export function Invoices() {
   const [isZohoImportOpen, setIsZohoImportOpen] = useState(false);
   const [editingInvoice, setEditingInvoice] = useState<InvoiceRecord | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<InvoiceRecord | null>(null);
+  const [autoPrintPreview, setAutoPrintPreview] = useState(false);
   const [emailInvoice, setEmailInvoice] = useState<InvoiceRecord | null>(null);
 
   // Bulk selection state
@@ -769,16 +770,18 @@ export function Invoices() {
                                 View Preview
                               </DropdownMenuItem>
 
-                            <DropdownMenuItem
-                              onClick={() => {
-                                setEditingInvoice(inv);
-                                setIsCreateOpen(true);
-                              }}
-                              className="cursor-pointer gap-2 text-xs font-medium"
-                            >
-                              <Pencil className="size-3.5 text-muted-foreground" />
-                              Edit Invoice
-                            </DropdownMenuItem>
+                            {String(inv.status || "").toLowerCase() === "draft" && (
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  setEditingInvoice(inv);
+                                  setIsCreateOpen(true);
+                                }}
+                                className="cursor-pointer gap-2 text-xs font-medium"
+                              >
+                                <Pencil className="size-3.5 text-muted-foreground" />
+                                Edit Invoice
+                              </DropdownMenuItem>
+                            )}
 
                             {inv.status === "Draft" && (
                               <DropdownMenuItem
@@ -920,13 +923,22 @@ export function Invoices() {
           setEditingInvoice(null);
         }}
         onSuccess={() => refetch()}
+        onSaveAndPrint={(savedInvoice) => {
+          setAutoPrintPreview(true);
+          setSelectedInvoice(savedInvoice);
+        }}
       />
 
       {/* Invoice Multi-Template Preview Modal */}
       <InvoicePreviewModal
         open={Boolean(selectedInvoice)}
         invoice={selectedInvoice}
-        onClose={() => setSelectedInvoice(null)}
+        autoPrint={autoPrintPreview}
+        onAutoPrintDone={() => setAutoPrintPreview(false)}
+        onClose={() => {
+          setAutoPrintPreview(false);
+          setSelectedInvoice(null);
+        }}
         onSuccess={() => refetch()}
       />
 

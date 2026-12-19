@@ -207,16 +207,17 @@ export function InvoiceTemplate({
     (typeof invoice?.customerNotes === "string" && invoice.customerNotes.trim()) ||
     "";
 
-  const formatAmount = (val: number, alwaysShowDecimals = false) => {
+  const termsConditionsText =
+    (typeof invoice?.termsConditions === "string" && invoice.termsConditions.trim()) ||
+    (typeof invoice?.terms_conditions === "string" && invoice.terms_conditions.trim()) ||
+    "";
+
+  const formatAmount = (val: number, _alwaysShowDecimals = true) => {
     const rounded = Math.round((Number(val) || 0) * 100) / 100;
-    const hasDecimals = Math.abs(rounded - Math.trunc(rounded)) > 0.001;
-    return formatCurrency(
-      rounded,
-      org.currency,
-      alwaysShowDecimals || hasDecimals
-        ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
-        : undefined
-    );
+    return formatCurrency(rounded, org.currency, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   };
 
   return (
@@ -388,20 +389,6 @@ export function InvoiceTemplate({
                   <span className="text-emerald-600 font-bold font-mono">- {formatCurrency(discount)}</span>
                 </div>
               )}
-              {discount > 0 && tax > 0 && (
-                <div className="flex justify-between text-slate-400">
-                  <span className="font-semibold uppercase tracking-wider text-[10px]">Taxable Amount</span>
-                  <span className="font-mono text-slate-600 font-semibold">{formatCurrency(taxableAmount)}</span>
-                </div>
-              )}
-              {settings.showTax && tax > 0 && (
-                <div className="flex justify-between">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider">
-                    GST {taxPercent > 0 ? `(${taxPercent}%)` : ""}
-                  </span>
-                  <span className="text-slate-700 font-bold font-mono">{formatCurrency(tax)}</span>
-                </div>
-              )}
               {shippingCharges > 0 && (
                 <div className="flex justify-between">
                   <span className="text-slate-400 font-bold uppercase tracking-wider">Shipping</span>
@@ -418,6 +405,20 @@ export function InvoiceTemplate({
                 <div className="flex justify-between">
                   <span className="text-slate-400 font-bold uppercase tracking-wider">Other Charges</span>
                   <span className="text-slate-700 font-bold font-mono">{formatCurrency(otherCharges)}</span>
+                </div>
+              )}
+              {(discount > 0 || (summary.taxOnCharges && (shippingCharges > 0 || packagingCharges > 0 || otherCharges > 0))) && tax > 0 && (
+                <div className="flex justify-between text-slate-400">
+                  <span className="font-semibold uppercase tracking-wider text-[10px]">Taxable Value</span>
+                  <span className="font-mono text-slate-600 font-semibold">{formatCurrency(summary.taxableValue)}</span>
+                </div>
+              )}
+              {settings.showTax && tax > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-slate-400 font-bold uppercase tracking-wider">
+                    GST {taxPercent > 0 ? `(${taxPercent}%)` : ""}
+                  </span>
+                  <span className="text-slate-700 font-bold font-mono">{formatCurrency(tax)}</span>
                 </div>
               )}
               {roundOff !== 0 && (
@@ -446,14 +447,28 @@ export function InvoiceTemplate({
             </div>
           </div>
 
-          {customerNotes && (
-            <div className="mt-8 pt-4 border-t border-slate-100 print:mt-2 print:pt-1">
-              <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-                Notes
-              </h4>
-              <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">
-                {customerNotes}
-              </p>
+          {(customerNotes || termsConditionsText) && (
+            <div className="mt-8 pt-4 border-t border-slate-100 space-y-3 print:mt-2 print:pt-1 print:space-y-1">
+              {customerNotes && (
+                <div>
+                  <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    Notes
+                  </h4>
+                  <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">
+                    {customerNotes}
+                  </p>
+                </div>
+              )}
+              {termsConditionsText && (
+                <div>
+                  <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    Terms &amp; Conditions
+                  </h4>
+                  <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">
+                    {termsConditionsText}
+                  </p>
+                </div>
+              )}
             </div>
           )}
 
@@ -595,12 +610,6 @@ export function InvoiceTemplate({
                   <span className="font-mono">- {formatCurrency(discount)}</span>
                 </div>
               )}
-              {settings.showTax && tax > 0 && (
-                <div className="flex justify-between text-slate-500">
-                  <span>GST {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
-                  <span className="font-mono font-bold text-slate-800">{formatCurrency(tax)}</span>
-                </div>
-              )}
               {shippingCharges > 0 && (
                 <div className="flex justify-between text-slate-500">
                   <span>Shipping</span>
@@ -617,6 +626,12 @@ export function InvoiceTemplate({
                 <div className="flex justify-between text-slate-500">
                   <span>Other Charges</span>
                   <span className="font-mono font-bold text-slate-800">{formatCurrency(otherCharges)}</span>
+                </div>
+              )}
+              {settings.showTax && tax > 0 && (
+                <div className="flex justify-between text-slate-500">
+                  <span>GST {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
+                  <span className="font-mono font-bold text-slate-800">{formatCurrency(tax)}</span>
                 </div>
               )}
               {roundOff !== 0 && (
@@ -643,6 +658,12 @@ export function InvoiceTemplate({
                 <div className="pt-3 border-t border-slate-200 mt-3 print:pt-1 print:mt-1">
                   <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Notes</h4>
                   <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">{customerNotes}</p>
+                </div>
+              )}
+              {termsConditionsText && (
+                <div className="pt-3 border-t border-slate-200 mt-3 print:pt-1 print:mt-1">
+                  <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Terms &amp; Conditions</h4>
+                  <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">{termsConditionsText}</p>
                 </div>
               )}
             </div>
@@ -731,12 +752,6 @@ export function InvoiceTemplate({
                   <span>- {formatCurrency(discount)}</span>
                 </div>
               )}
-              {settings.showTax && tax > 0 && (
-                <div className="flex justify-between opacity-60">
-                  <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
-                  <span>{formatCurrency(tax)}</span>
-                </div>
-              )}
               {shippingCharges > 0 && (
                 <div className="flex justify-between opacity-60">
                   <span>Shipping</span>
@@ -753,6 +768,12 @@ export function InvoiceTemplate({
                 <div className="flex justify-between opacity-60">
                   <span>Other Charges</span>
                   <span>{formatCurrency(otherCharges)}</span>
+                </div>
+              )}
+              {settings.showTax && tax > 0 && (
+                <div className="flex justify-between opacity-60">
+                  <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
+                  <span>{formatCurrency(tax)}</span>
                 </div>
               )}
               {roundOff !== 0 && (
@@ -773,10 +794,20 @@ export function InvoiceTemplate({
               </div>
             </div>
           </div>
-          {customerNotes && (
-            <div className="mt-6 pt-4 border-t border-gray-100 text-[11px] print:mt-2 print:pt-1 print:text-[10px]">
-              <p className="text-[10px] font-bold uppercase opacity-40 mb-1">Notes</p>
-              <p className="opacity-70 whitespace-pre-line">{customerNotes}</p>
+          {(customerNotes || termsConditionsText) && (
+            <div className="mt-6 pt-4 border-t border-gray-100 text-[11px] space-y-2 print:mt-2 print:pt-1 print:text-[10px]">
+              {customerNotes && (
+                <div>
+                  <p className="text-[10px] font-bold uppercase opacity-40 mb-1">Notes</p>
+                  <p className="opacity-70 whitespace-pre-line">{customerNotes}</p>
+                </div>
+              )}
+              {termsConditionsText && (
+                <div>
+                  <p className="text-[10px] font-bold uppercase opacity-40 mb-1">Terms &amp; Conditions</p>
+                  <p className="opacity-70 whitespace-pre-line">{termsConditionsText}</p>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -903,12 +934,6 @@ export function InvoiceTemplate({
                     <span className="font-mono">- {formatCurrency(discount)}</span>
                   </div>
                 )}
-                {settings.showTax && tax > 0 && (
-                  <div className="flex justify-between text-slate-500 italic">
-                    <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
-                    <span className="font-mono">{formatCurrency(tax)}</span>
-                  </div>
-                )}
                 {shippingCharges > 0 && (
                   <div className="flex justify-between text-slate-500 italic">
                     <span>Shipping</span>
@@ -925,6 +950,12 @@ export function InvoiceTemplate({
                   <div className="flex justify-between text-slate-500 italic">
                     <span>Other Charges</span>
                     <span className="font-mono">{formatCurrency(otherCharges)}</span>
+                  </div>
+                )}
+                {settings.showTax && tax > 0 && (
+                  <div className="flex justify-between text-slate-500 italic">
+                    <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
+                    <span className="font-mono">{formatCurrency(tax)}</span>
                   </div>
                 )}
                 {roundOff !== 0 && (
@@ -945,10 +976,20 @@ export function InvoiceTemplate({
                 </div>
               </div>
             </div>
-            {customerNotes && (
-              <div className="mt-6 pt-4 border-t border-slate-200 font-sans print:mt-2 print:pt-1">
-                <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">Notes</h4>
-                <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">{customerNotes}</p>
+            {(customerNotes || termsConditionsText) && (
+              <div className="mt-6 pt-4 border-t border-slate-200 font-sans space-y-2 print:mt-2 print:pt-1">
+                {customerNotes && (
+                  <div>
+                    <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">Notes</h4>
+                    <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">{customerNotes}</p>
+                  </div>
+                )}
+                {termsConditionsText && (
+                  <div>
+                    <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">Terms &amp; Conditions</h4>
+                    <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed print:text-[10px]">{termsConditionsText}</p>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -1090,12 +1131,6 @@ export function InvoiceTemplate({
                   <span className="font-mono">- {formatAmount(discount)}</span>
                 </div>
               )}
-              {settings.showTax && tax > 0 && (
-                <div className="flex justify-between text-neutral-700">
-                  <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
-                  <span className="font-mono">{formatAmount(tax)}</span>
-                </div>
-              )}
               {shippingCharges > 0 && (
                 <div className="flex justify-between text-neutral-700">
                   <span>Shipping</span>
@@ -1112,6 +1147,12 @@ export function InvoiceTemplate({
                 <div className="flex justify-between text-neutral-700">
                   <span>Other Charges</span>
                   <span className="font-mono">{formatAmount(otherCharges)}</span>
+                </div>
+              )}
+              {settings.showTax && tax > 0 && (
+                <div className="flex justify-between text-neutral-700">
+                  <span>Tax {taxPercent > 0 ? `(${taxPercent}%)` : ""}</span>
+                  <span className="font-mono">{formatAmount(tax)}</span>
                 </div>
               )}
               {roundOff !== 0 && (
@@ -1133,10 +1174,20 @@ export function InvoiceTemplate({
             </div>
           </div>
 
-          {customerNotes && (
-            <div className="mt-6 pt-3 border-t border-black/20 print:mt-2 print:pt-1">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-1">Notes</h4>
-              <p className="text-[11px] text-neutral-800 whitespace-pre-line">{customerNotes}</p>
+          {(customerNotes || termsConditionsText) && (
+            <div className="mt-6 pt-3 border-t border-black/20 space-y-2 print:mt-2 print:pt-1">
+              {customerNotes && (
+                <div>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-1">Notes</h4>
+                  <p className="text-[11px] text-neutral-800 whitespace-pre-line">{customerNotes}</p>
+                </div>
+              )}
+              {termsConditionsText && (
+                <div>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-1">Terms &amp; Conditions</h4>
+                  <p className="text-[11px] text-neutral-800 whitespace-pre-line">{termsConditionsText}</p>
+                </div>
+              )}
             </div>
           )}
         </div>

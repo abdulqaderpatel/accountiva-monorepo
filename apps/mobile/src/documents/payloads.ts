@@ -38,6 +38,7 @@ export interface MobileInvoiceFormValues {
   roundOff?: number | string;
   autoRoundOff?: boolean;
   taxPercent?: number | string;
+  taxOnCharges?: boolean;
   notes?: string;
   termsConditions?: string;
   customFields?: Record<string, unknown>;
@@ -62,6 +63,7 @@ export interface MobileEstimateFormValues {
   roundOff?: number | string;
   autoRoundOff?: boolean;
   taxPercent?: number | string;
+  taxOnCharges?: boolean;
   notes?: string;
   termsConditions?: string;
   customFields?: Record<string, unknown>;
@@ -79,8 +81,13 @@ export interface MobileCreditNoteFormValues {
   shippingAddress?: string;
   discountType?: string;
   discountValue?: number | string;
+  shippingCharges?: number | string;
+  packagingCharges?: number | string;
   adjustment?: number | string;
+  roundOff?: number | string;
+  autoRoundOff?: boolean;
   taxPercent?: number | string;
+  taxOnCharges?: boolean;
   notes?: string;
   termsConditions?: string;
   customFields?: Record<string, unknown>;
@@ -122,6 +129,7 @@ export function buildMobileInvoicePayload(values: MobileInvoiceFormValues): Invo
     discountType: values.discountType,
     discountValue: values.discountValue,
     taxPercent: values.taxPercent,
+    taxOnCharges: values.taxOnCharges,
     shippingCharges: values.shippingCharges,
     packagingCharges: values.packagingCharges,
     adjustment: values.roundOff ?? values.adjustment,
@@ -143,10 +151,12 @@ export function buildMobileInvoicePayload(values: MobileInvoiceFormValues): Invo
     discountAmount: totals.discountAmount,
     shippingCharges: totals.shippingCharges,
     adjustment: totals.adjustment,
+    roundOff: totals.roundOff,
     taxPercent: totals.taxPercent,
     taxAmount: totals.taxAmount,
   };
 
+  if (typeof values.taxOnCharges === "boolean") payload.taxOnCharges = values.taxOnCharges;
   if (values.referenceNumber?.trim()) payload.referenceNumber = values.referenceNumber.trim();
   if (values.billingAddress?.trim()) payload.billingAddress = values.billingAddress.trim();
   if (values.shippingAddress?.trim()) payload.shippingAddress = values.shippingAddress.trim();
@@ -187,6 +197,7 @@ export function buildMobileEstimatePayload(values: MobileEstimateFormValues): Es
     discountType: values.discountType,
     discountValue: values.discountValue,
     taxPercent: values.taxPercent,
+    taxOnCharges: values.taxOnCharges,
     shippingCharges: values.shippingCharges,
     packagingCharges: values.packagingCharges,
     adjustment: values.roundOff ?? values.adjustment,
@@ -208,10 +219,12 @@ export function buildMobileEstimatePayload(values: MobileEstimateFormValues): Es
     discountAmount: totals.discountAmount,
     shippingCharges: totals.shippingCharges,
     adjustment: totals.adjustment,
+    roundOff: totals.roundOff,
     taxPercent: totals.taxPercent,
     taxAmount: totals.taxAmount,
   };
 
+  if (typeof values.taxOnCharges === "boolean") payload.taxOnCharges = values.taxOnCharges;
   if (values.referenceNumber?.trim()) payload.referenceNumber = values.referenceNumber.trim();
   if (values.billingAddress?.trim()) payload.billingAddress = values.billingAddress.trim();
   if (values.shippingAddress?.trim()) payload.shippingAddress = values.shippingAddress.trim();
@@ -254,12 +267,16 @@ export function buildMobileCreditNotePayload(
     discountType: values.discountType,
     discountValue: values.discountValue,
     taxPercent: values.taxPercent,
-    adjustment: values.adjustment,
+    taxOnCharges: values.taxOnCharges,
+    shippingCharges: values.shippingCharges,
+    packagingCharges: values.packagingCharges,
+    adjustment: values.roundOff ?? values.adjustment,
+    autoRoundOff: values.autoRoundOff,
   });
 
   if (totals.total <= 0) throw new Error("Credit note total must be greater than zero.");
 
-  return {
+  const payload: CreditNotePayload = {
     creditNoteNumber,
     customerId,
     date: values.date,
@@ -267,18 +284,25 @@ export function buildMobileCreditNotePayload(
     items,
     amount: totals.total,
     subtotal: totals.subtotal,
-    referenceNumber: values.referenceNumber?.trim() || undefined,
-    referenceInvoiceId: values.referenceInvoiceId?.trim() || undefined,
-    billingAddress: values.billingAddress?.trim() || undefined,
-    shippingAddress: values.shippingAddress?.trim() || undefined,
     discountType: totals.discountType || undefined,
     discountValue: totals.discountValue,
     discountAmount: totals.discountAmount,
     adjustment: totals.adjustment,
+    roundOff: totals.roundOff,
     taxPercent: totals.taxPercent,
     taxAmount: totals.taxAmount,
-    notes: values.notes?.trim() || undefined,
-    termsConditions: values.termsConditions?.trim() || undefined,
-    customFields: values.customFields,
   };
+
+  if (values.referenceNumber?.trim()) payload.referenceNumber = values.referenceNumber.trim();
+  if (values.referenceInvoiceId?.trim()) payload.referenceInvoiceId = values.referenceInvoiceId.trim();
+  if (values.billingAddress?.trim()) payload.billingAddress = values.billingAddress.trim();
+  if (values.shippingAddress?.trim()) payload.shippingAddress = values.shippingAddress.trim();
+  if (totals.shippingCharges) payload.shippingCharges = totals.shippingCharges;
+  if (totals.packagingCharges) payload.packagingCharges = totals.packagingCharges;
+  if (typeof values.taxOnCharges === "boolean") payload.taxOnCharges = values.taxOnCharges;
+  if (values.notes?.trim()) payload.notes = values.notes.trim();
+  if (values.termsConditions?.trim()) payload.termsConditions = values.termsConditions.trim();
+  if (values.customFields) payload.customFields = values.customFields;
+
+  return payload;
 }

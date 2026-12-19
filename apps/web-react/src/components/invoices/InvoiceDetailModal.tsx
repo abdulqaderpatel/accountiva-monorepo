@@ -231,11 +231,27 @@ export function InvoiceDetailModal({
                 </span>
               </div>
             ) : null}
-            {rawDiscount > 0 && rawTax > 0 ? (
+            {rawShipping !== 0 ? (
               <div className="flex justify-between text-muted-foreground">
-                <span>Taxable Amount</span>
+                <span>Shipping</span>
                 <span className="font-mono text-foreground font-semibold">
-                  {formatCurrency(summary.taxableAmount)}
+                  {formatCurrency(rawShipping)}
+                </span>
+              </div>
+            ) : null}
+            {summary.packagingCharges > 0 ? (
+              <div className="flex justify-between text-muted-foreground">
+                <span>Packaging</span>
+                <span className="font-mono text-foreground font-semibold">
+                  {formatCurrency(summary.packagingCharges)}
+                </span>
+              </div>
+            ) : null}
+            {(rawDiscount > 0 || (summary.taxOnCharges && (rawShipping > 0 || summary.packagingCharges > 0))) && rawTax > 0 ? (
+              <div className="flex justify-between text-muted-foreground">
+                <span>Taxable Value</span>
+                <span className="font-mono text-foreground font-semibold">
+                  {formatCurrency(summary.taxableValue)}
                 </span>
               </div>
             ) : null}
@@ -247,14 +263,6 @@ export function InvoiceDetailModal({
                 {formatCurrency(rawTax)}
               </span>
             </div>
-            {rawShipping !== 0 ? (
-              <div className="flex justify-between text-muted-foreground">
-                <span>Shipping</span>
-                <span className="font-mono text-foreground font-semibold">
-                  {formatCurrency(rawShipping)}
-                </span>
-              </div>
-            ) : null}
             {rawAdjustment !== 0 ? (
               <div className="flex justify-between text-muted-foreground">
                 <span>Adjustment</span>

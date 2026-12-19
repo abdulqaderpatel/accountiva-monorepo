@@ -32,6 +32,8 @@ interface InvoicePreviewModalProps {
   invoice: any | null;
   onClose: () => void;
   onSuccess?: () => void;
+  autoPrint?: boolean;
+  onAutoPrintDone?: () => void;
 }
 
 export function InvoicePreviewModal({
@@ -39,6 +41,8 @@ export function InvoicePreviewModal({
   invoice,
   onClose,
   onSuccess,
+  autoPrint,
+  onAutoPrintDone,
 }: InvoicePreviewModalProps) {
   const { currentOrganization } = useAuth();
   const [activeTab, setActiveTab] = useState<"templates" | "properties">("templates");
@@ -121,6 +125,15 @@ export function InvoicePreviewModal({
     };
   }, [open, currentOrganization?.id, printOrientation, invoice]);
 
+  useEffect(() => {
+    if (!open || !autoPrint || !invoice) return;
+    const timer = window.setTimeout(() => {
+      handlePrint();
+      onAutoPrintDone?.();
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [open, autoPrint, invoice]);
+
   const handleSelectTemplate = (id: TemplateId) => {
     setSelectedTemplate(id);
     if (typeof window !== "undefined") {
@@ -142,13 +155,22 @@ export function InvoicePreviewModal({
   ];
 
   const handleDownloadPdf = async () => {
-    if (!invoice?.id) return;
+    if (!invoice?.id) {
+      handlePrint();
+      return;
+    }
     setIsDownloadingPdf(true);
     try {
       const response = await api.get(`/invoices/${invoice.id}/pdf`, {
         responseType: "blob",
       });
-      const blob = new Blob([response.data], { type: "application/pdf" });
+      const blob =
+        response.data instanceof Blob
+          ? response.data
+          : new Blob([response.data], { type: "application/pdf" });
+      if (blob.type && !blob.type.includes("pdf") && blob.size < 2048) {
+        throw new Error("Server did not return a valid PDF document.");
+      }
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -157,8 +179,11 @@ export function InvoicePreviewModal({
       a.click();
       a.remove();
       window.URL.revokeObjectURL(url);
-    } catch (err: any) {
-      toast.error(err?.response?.data?.error || "Failed to download invoice PDF");
+    } catch {
+      toast.info("Opening print view to save as PDF", {
+        description: "Choose 'Save as PDF' as the destination in the print dialog.",
+      });
+      handlePrint();
     } finally {
       setIsDownloadingPdf(false);
     }

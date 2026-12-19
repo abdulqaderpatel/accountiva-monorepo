@@ -74,6 +74,7 @@ interface FinancialDocumentFields {
   termsConditions?: string;
   taxPercent?: number;
   taxAmount?: number;
+  taxOnCharges?: boolean;
   customFields?: Record<string, unknown>;
 }
 
@@ -91,7 +92,7 @@ export interface EstimatePayload extends FinancialDocumentFields {
 
 export interface CreditNotePayload extends Omit<
   FinancialDocumentFields,
-  "shippingCharges" | "terms"
+  "terms"
 > {
   creditNoteNumber: string;
   status: CreditNoteStatus;
@@ -203,6 +204,8 @@ export interface DocumentTotalsResult {
   discountValue: number;
   discountAmount: number;
   taxableAmount: number;
+  taxableValue: number;
+  taxOnCharges: boolean;
   taxPercent: number;
   taxAmount: number;
   shippingCharges: number;
@@ -214,7 +217,12 @@ export interface DocumentTotalsResult {
 }
 
 function roundToTwo(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
+  const sign = value < 0 ? -1 : 1;
+  return (sign * Math.round((Math.abs(value) + 1e-9) * 100)) / 100;
+}
+
+function roundToNearestRupeeHalfUp(value: number): number {
+  return Math.floor(value + 0.5 + 1e-9);
 }
 
 export function calculateDocumentTotals(
@@ -369,6 +377,8 @@ export function calculateDocumentTotals(
       : 0;
 
   let taxAmount = 0;
+  let effectiveTaxOnCharges = Boolean(input.taxOnCharges);
+  let taxableValue = taxableAmount;
   if (taxPercent > 0) {
     const taxWithCharges = roundToTwo(((taxableAmount + totalCharges) * taxPercent) / 100);
     const inferredTaxOnCharges =
@@ -376,11 +386,11 @@ export function calculateDocumentTotals(
       totalCharges > 0 &&
       explicitTaxAmount > 0 &&
       Math.abs(explicitTaxAmount - taxWithCharges) <= 0.02;
-    const taxableBase =
-      input.taxOnCharges || inferredTaxOnCharges
-        ? roundToTwo(taxableAmount + totalCharges)
-        : taxableAmount;
-    taxAmount = roundToTwo((taxableBase * taxPercent) / 100);
+    effectiveTaxOnCharges = Boolean(input.taxOnCharges || inferredTaxOnCharges);
+    taxableValue = effectiveTaxOnCharges
+      ? roundToTwo(taxableAmount + totalCharges)
+      : taxableAmount;
+    taxAmount = roundToTwo((taxableValue * taxPercent) / 100);
   } else if (explicitTaxAmount > 0) {
     taxAmount = roundToTwo(explicitTaxAmount);
     if (taxableAmount > 0 && taxPercent === 0) {
@@ -388,12 +398,13 @@ export function calculateDocumentTotals(
     }
   }
 
-  const preRoundTotal = taxableAmount + taxAmount + totalCharges;
+  const preRoundTotal = roundToTwo(taxableAmount + taxAmount + totalCharges);
 
   const explicitDocTotal = Number(input.amount);
   let adjustment = 0;
   if (input.autoRoundOff) {
-    const rounded = Math.round(preRoundTotal);
+    // Section 170 CGST Act: round invoice total to nearest rupee (0.50 rounds up)
+    const rounded = roundToNearestRupeeHalfUp(preRoundTotal);
     adjustment = roundToTwo(rounded - preRoundTotal);
   } else {
     const rawAdjustment = input.roundOff ?? input.adjustment;
@@ -418,6 +429,8 @@ export function calculateDocumentTotals(
     discountValue,
     discountAmount,
     taxableAmount,
+    taxableValue,
+    taxOnCharges: effectiveTaxOnCharges,
     taxPercent,
     taxAmount,
     shippingCharges,
@@ -437,6 +450,8 @@ export function getDocumentSummaryDetails(doc: any): DocumentTotalsResult {
       discountValue: 0,
       discountAmount: 0,
       taxableAmount: 0,
+      taxableValue: 0,
+      taxOnCharges: false,
       taxPercent: 0,
       taxAmount: 0,
       shippingCharges: 0,
@@ -648,6 +663,19 @@ export function computeDueDateFromPaymentTerms(
 
   const target = new Date(baseDate.getTime() + days * 24 * 60 * 60 * 1000);
   return target.toISOString().split("T")[0];
+}
+
+export function computePaymentTermsFromDates(
+  issueDateStr: string,
+  dueDateStr: string,
+): string | null {
+  if (!issueDateStr || !dueDateStr) return null;
+  const issueTime = Date.parse(issueDateStr);
+  const dueTime = Date.parse(dueDateStr);
+  if (!Number.isFinite(issueTime) || !Number.isFinite(dueTime)) return null;
+  const diffDays = Math.round((dueTime - issueTime) / (24 * 60 * 60 * 1000));
+  if (diffDays <= 0) return "Due on Receipt";
+  return `Net ${diffDays}`;
 }
 
 export function getNextDocumentNumber(

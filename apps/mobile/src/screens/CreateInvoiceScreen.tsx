@@ -39,6 +39,8 @@ import { useAuth } from "../context/AuthContext";
 import { Card } from "../components/ui/Card";
 import {
   calculateDocumentTotals,
+  computeDueDateFromPaymentTerms,
+  computePaymentTermsFromDates,
   formatCurrency,
   isDuplicateDocumentNumberError,
   type InvoiceStatus,
@@ -197,14 +199,19 @@ export function CreateInvoiceScreen({
       initialInvoice?.packagingCharges ?? initialInvoice?.packaging_charges;
     return existing != null && existing !== "" ? String(existing) : "";
   });
-  const [taxOnCharges, setTaxOnCharges] = useState(true);
+  const [taxOnCharges, setTaxOnCharges] = useState(() => {
+    const existing =
+      initialInvoice?.taxOnCharges ?? initialInvoice?.tax_on_charges;
+    return typeof existing === "boolean" ? existing : true;
+  });
   const [adjustment, setAdjustment] = useState(
     initialInvoice?.adjustment != null ? String(initialInvoice.adjustment) : "",
   );
-  const [autoRoundOff, setAutoRoundOff] = useState(false);
+  const [autoRoundOff, setAutoRoundOff] = useState(!initialInvoice?.id);
   const [notes, setNotes] = useState(initialInvoice?.notes || "");
+  const [terms, setTerms] = useState(initialInvoice?.terms || "Net 15");
   const [termsConditions, setTermsConditions] = useState(
-    initialInvoice?.termsConditions || initialInvoice?.terms || "",
+    initialInvoice?.termsConditions || initialInvoice?.terms_conditions || "",
   );
   const [customFields, setCustomFields] = useState<Record<string, any>>(
     initialInvoice?.customFields || initialInvoice?.custom_fields || {},
@@ -279,6 +286,7 @@ export function CreateInvoiceScreen({
     const d = new Date(date || new Date());
     d.setDate(d.getDate() + days);
     setDueDate(formatDateToISO(d));
+    setTerms(days <= 0 ? "Due on Receipt" : `Net ${days}`);
     if (errors.dueDate) {
       setErrors((prev) => ({ ...prev, dueDate: "" }));
     }
@@ -434,7 +442,7 @@ export function CreateInvoiceScreen({
         referenceNumber: initialInvoice?.referenceNumber,
         billingAddress: initialInvoice?.billingAddress,
         shippingAddress: initialInvoice?.shippingAddress,
-        terms: initialInvoice?.terms,
+        terms,
         discountType,
         discountValue,
         shippingCharges,
@@ -443,6 +451,7 @@ export function CreateInvoiceScreen({
         roundOff: totals.roundOff,
         autoRoundOff,
         taxPercent,
+        taxOnCharges,
         notes,
         termsConditions,
         customFields,
@@ -737,22 +746,18 @@ export function CreateInvoiceScreen({
             </Text>
             <TextInput
               value={invoiceNumber}
-              onChangeText={(val) => {
-                setInvoiceNumber(val);
-                if (errors.invoiceNumber)
-                  setErrors((prev) => ({ ...prev, invoiceNumber: "" }));
-              }}
+              editable={false}
               style={[
                 styles.textInput,
                 {
-                  backgroundColor: colors.card,
+                  backgroundColor: colors.surfaceSubtle,
                   borderColor: errors.invoiceNumber
                     ? colors.destructive
                     : colors.border,
-                  color: colors.foreground,
+                  color: colors.mutedForeground,
                 },
               ]}
-              placeholder="INV-0001"
+              placeholder="Auto-generated"
               placeholderTextColor={colors.mutedForeground}
             />
             {errors.invoiceNumber ? (
@@ -800,6 +805,8 @@ export function CreateInvoiceScreen({
               onChangeText={(val) => {
                 setDate(val);
                 if (errors.date) setErrors((prev) => ({ ...prev, date: "" }));
+                const derived = computePaymentTermsFromDates(val, dueDate);
+                if (derived) setTerms(derived);
               }}
               style={[
                 styles.textInput,
@@ -870,6 +877,8 @@ export function CreateInvoiceScreen({
               setDueDate(val);
               if (errors.dueDate)
                 setErrors((prev) => ({ ...prev, dueDate: "" }));
+              const derived = computePaymentTermsFromDates(date, val);
+              if (derived) setTerms(derived);
             }}
             style={[
               styles.textInput,
@@ -1302,51 +1311,6 @@ export function CreateInvoiceScreen({
             </View>
           </View>
 
-          {totals.discountAmount > 0 ? (
-            <View style={styles.summaryRow}>
-              <Text
-                style={[styles.summaryLabel, { color: colors.mutedForeground }]}
-              >
-                Taxable Amount
-              </Text>
-              <Text style={[styles.summaryValue, { color: colors.foreground }]}>
-                {formatCurrency(totals.taxableAmount, currency)}
-              </Text>
-            </View>
-          ) : null}
-
-          {/* GST / Tax Row */}
-          <View style={styles.summaryInputRow}>
-            <Text
-              style={[styles.summaryLabel, { color: colors.mutedForeground }]}
-            >
-              GST ({totals.taxPercent}%)
-            </Text>
-            <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
-            >
-              <TextInput
-                value={taxPercent}
-                onChangeText={setTaxPercent}
-                keyboardType="decimal-pad"
-                placeholder="18"
-                placeholderTextColor={colors.mutedForeground}
-                style={[
-                  styles.summarySmallInput,
-                  {
-                    backgroundColor: colors.surfaceSubtle,
-                    borderColor: colors.border,
-                    color: colors.foreground,
-                    width: 55,
-                  },
-                ]}
-              />
-              <Text style={[styles.summaryValue, { color: colors.foreground }]}>
-                {formatCurrency(totals.taxAmount, currency)}
-              </Text>
-            </View>
-          </View>
-
           {/* Shipping Charges */}
           <View style={styles.summaryInputRow}>
             <Text
@@ -1357,7 +1321,7 @@ export function CreateInvoiceScreen({
             <TextInput
               value={shippingCharges}
               onChangeText={setShippingCharges}
-              keyboardType="numeric"
+              keyboardType="decimal-pad"
               placeholder="0.00"
               placeholderTextColor={colors.mutedForeground}
               numberOfLines={1}
@@ -1383,7 +1347,7 @@ export function CreateInvoiceScreen({
             <TextInput
               value={packagingCharges}
               onChangeText={setPackagingCharges}
-              keyboardType="numeric"
+              keyboardType="decimal-pad"
               placeholder="0.00"
               placeholderTextColor={colors.mutedForeground}
               numberOfLines={1}
@@ -1435,6 +1399,51 @@ export function CreateInvoiceScreen({
               </View>
             </TouchableOpacity>
           )}
+
+          {totals.discountAmount > 0 || (totals.taxOnCharges && (Number(shippingCharges) > 0 || Number(packagingCharges) > 0)) ? (
+            <View style={styles.summaryRow}>
+              <Text
+                style={[styles.summaryLabel, { color: colors.mutedForeground }]}
+              >
+                Taxable Value
+              </Text>
+              <Text style={[styles.summaryValue, { color: colors.foreground }]}>
+                {formatCurrency(totals.taxableValue, currency)}
+              </Text>
+            </View>
+          ) : null}
+
+          {/* GST / Tax Row */}
+          <View style={styles.summaryInputRow}>
+            <Text
+              style={[styles.summaryLabel, { color: colors.mutedForeground }]}
+            >
+              GST ({totals.taxPercent}%)
+            </Text>
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
+            >
+              <TextInput
+                value={taxPercent}
+                onChangeText={setTaxPercent}
+                keyboardType="decimal-pad"
+                placeholder="18"
+                placeholderTextColor={colors.mutedForeground}
+                style={[
+                  styles.summarySmallInput,
+                  {
+                    backgroundColor: colors.surfaceSubtle,
+                    borderColor: colors.border,
+                    color: colors.foreground,
+                    width: 55,
+                  },
+                ]}
+              />
+              <Text style={[styles.summaryValue, { color: colors.foreground }]}>
+                {formatCurrency(totals.taxAmount, currency)}
+              </Text>
+            </View>
+          </View>
 
           {/* Round Off / Adjustment */}
           <View style={styles.summaryInputRow}>
@@ -1746,6 +1755,10 @@ export function CreateInvoiceScreen({
                   onPress={() => {
                     setCustomer(item.name);
                     setCustomerId(item.id);
+                    if (!initialInvoice?.id && item.paymentTerms) {
+                      setTerms(item.paymentTerms);
+                      setDueDate(computeDueDateFromPaymentTerms(date, item.paymentTerms, 30));
+                    }
                     setCustomerModalOpen(false);
                     if (errors.customer)
                       setErrors((prev) => ({ ...prev, customer: "" }));

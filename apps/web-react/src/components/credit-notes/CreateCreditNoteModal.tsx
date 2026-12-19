@@ -6,11 +6,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/Select";
 import { DatePicker } from "@/components/ui/DatePicker";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CustomFieldRenderer } from "@/components/ui/CustomFieldRenderer";
 import { Trash2, Plus } from "lucide-react";
 import {
+  calculateDocumentTotals,
   formatCurrency,
   getCurrencySymbol,
+  getDocumentSummaryDetails,
   getNextDocumentNumber,
   isDuplicateDocumentNumberError,
   validateFinancialDocumentDates,
@@ -134,6 +137,10 @@ export function CreateCreditNoteModal({
   const [discountType, setDiscountType] = useState("");
   const [discountValue, setDiscountValue] = useState<number>(0);
   const [taxPercent, setTaxPercent] = useState<number>(0);
+  const [shippingCharges, setShippingCharges] = useState<number>(0);
+  const [packagingCharges, setPackagingCharges] = useState<number>(0);
+  const [taxOnCharges, setTaxOnCharges] = useState<boolean>(true);
+  const [autoRoundOff, setAutoRoundOff] = useState<boolean>(true);
   const [adjustment, setAdjustment] = useState<number>(0);
   const [customFields, setCustomFields] = useState<Record<string, any>>({});
 
@@ -183,7 +190,27 @@ export function CreateCreditNoteModal({
         setDiscountType(creditNoteToEdit.discountType || "");
         setDiscountValue(Number(creditNoteToEdit.discountValue) || 0);
         setTaxPercent(Number(creditNoteToEdit.taxPercent) || 0);
-        setAdjustment(Number(creditNoteToEdit.adjustment) || 0);
+        setShippingCharges(
+          Number(
+            creditNoteToEdit.shippingCharges ??
+              creditNoteToEdit.shipping_charges,
+          ) || 0,
+        );
+        setPackagingCharges(
+          Number(
+            creditNoteToEdit.packagingCharges ??
+              creditNoteToEdit.packaging_charges,
+          ) || 0,
+        );
+        const editTaxOnCharges =
+          creditNoteToEdit.taxOnCharges ?? creditNoteToEdit.tax_on_charges;
+        setTaxOnCharges(
+          typeof editTaxOnCharges === "boolean" ? editTaxOnCharges : true,
+        );
+        const editAdj =
+          Number(creditNoteToEdit.roundOff ?? creditNoteToEdit.adjustment) || 0;
+        setAdjustment(editAdj);
+        setAutoRoundOff(editAdj === 0 || Math.abs(editAdj) <= 1);
         setCustomFields(creditNoteToEdit.customFields || creditNoteToEdit.custom_fields || {});
 
         if (Array.isArray(creditNoteToEdit.items) && creditNoteToEdit.items.length > 0) {
@@ -217,6 +244,10 @@ export function CreateCreditNoteModal({
         setDiscountType("");
         setDiscountValue(0);
         setTaxPercent(0);
+        setShippingCharges(0);
+        setPackagingCharges(0);
+        setTaxOnCharges(true);
+        setAutoRoundOff(true);
         setAdjustment(0);
         setCustomFields({});
         setItems([emptyLineItem()]);
@@ -260,6 +291,51 @@ export function CreateCreditNoteModal({
     }
   };
 
+  const handleReferenceInvoiceChange = (invId: string) => {
+    setReferenceInvoiceId(invId);
+    if (!invId) return;
+    const inv = rawInvoices.find((candidate) => candidate.id === invId);
+    if (!inv) return;
+
+    const invSummary = getDocumentSummaryDetails(inv);
+    if (inv.invoiceNumber) {
+      setReferenceNumber(inv.invoiceNumber);
+    }
+    if (inv.billingAddress || inv.billing_address) {
+      setBillingAddress(inv.billingAddress || inv.billing_address);
+    }
+    if (inv.shippingAddress || inv.shipping_address) {
+      setShippingAddress(inv.shippingAddress || inv.shipping_address);
+    }
+    if (inv.termsConditions || inv.terms_conditions) {
+      setTermsConditions(inv.termsConditions || inv.terms_conditions);
+    }
+
+    setDiscountType(invSummary.discountType || "");
+    setDiscountValue(invSummary.discountValue || 0);
+    setTaxPercent(invSummary.taxPercent || 0);
+    setShippingCharges(invSummary.shippingCharges || 0);
+    setPackagingCharges(invSummary.packagingCharges || 0);
+    const invTaxOnCharges = inv.taxOnCharges ?? inv.tax_on_charges;
+    setTaxOnCharges(
+      typeof invTaxOnCharges === "boolean" ? invTaxOnCharges : true,
+    );
+    setAdjustment(invSummary.roundOff || 0);
+    setAutoRoundOff(invSummary.roundOff === 0 || Math.abs(invSummary.roundOff) <= 1);
+
+    if (Array.isArray(inv.items) && inv.items.length > 0) {
+      setItems(
+        inv.items.map((it: any) => ({
+          itemId: it.itemId || it.item_id || "",
+          itemName: it.itemName || it.name || "",
+          description: it.description || it.itemName || it.name || "",
+          quantity: Number(it.quantity) || 1,
+          rate: Number(it.rate) || 0,
+        })),
+      );
+    }
+  };
+
   const handleItemSelect = (idx: number, itId: string) => {
     const found = catalogItems.find((i) => i.id === itId);
     const updated = [...items];
@@ -268,6 +344,11 @@ export function CreateCreditNoteModal({
       updated[idx].itemName = found.name;
       updated[idx].description = found.name;
       updated[idx].rate = Number(found.sellingPrice ?? found.unitPrice ?? 0);
+      const itemTax =
+        Number(found.salesTaxRate ?? found.taxRate ?? found.tax_rate) || 0;
+      if ((!taxPercent || taxPercent === 0) && itemTax > 0) {
+        setTaxPercent(itemTax);
+      }
     } else {
       updated[idx].itemId = itId;
     }
@@ -283,22 +364,44 @@ export function CreateCreditNoteModal({
     setItems(items.filter((_, i) => i !== idx));
   };
 
-  // Calculations
-  const subtotal = useMemo(() => {
-    return items.reduce((sum, item) => sum + (Number(item.quantity) || 0) * (Number(item.rate) || 0), 0);
-  }, [items]);
+  // Calculations using shared accounting engine
+  const totals = useMemo(() => {
+    return calculateDocumentTotals({
+      items: items.map((i) => ({
+        quantity: Number(i.quantity) || 0,
+        rate: Number(i.rate) || 0,
+        amount: (Number(i.quantity) || 0) * (Number(i.rate) || 0),
+      })),
+      discountType,
+      discountValue,
+      taxPercent,
+      taxOnCharges,
+      shippingCharges,
+      packagingCharges,
+      adjustment,
+      roundOff: adjustment,
+      autoRoundOff,
+    });
+  }, [
+    items,
+    discountType,
+    discountValue,
+    taxPercent,
+    taxOnCharges,
+    shippingCharges,
+    packagingCharges,
+    adjustment,
+    autoRoundOff,
+  ]);
 
-  const discountAmount = useMemo(() => {
-    if (!discountType || !discountValue) return 0;
-    if (discountType === "percentage") {
-      return (subtotal * Number(discountValue)) / 100;
-    }
-    return Math.min(Number(discountValue), subtotal);
-  }, [subtotal, discountType, discountValue]);
-
-  const taxableAmount = Math.max(0, subtotal - discountAmount);
-  const taxAmount = (taxableAmount * Number(taxPercent || 0)) / 100;
-  const grandTotal = Math.max(0, taxableAmount + taxAmount + Number(adjustment || 0));
+  const {
+    subtotal,
+    discountAmount,
+    taxableAmount,
+    taxAmount,
+    roundOff: effectiveRoundOff,
+    total: grandTotal,
+  } = totals;
 
   const handleSubmit = async (nextStatus: "Draft" | "Open") => {
 
@@ -364,9 +467,14 @@ export function CreateCreditNoteModal({
       subtotal,
       discountType,
       discountValue: Number(discountValue) || 0,
+      discountAmount,
+      shippingCharges: Number(shippingCharges) || 0,
+      packagingCharges: Number(packagingCharges) || 0,
       taxPercent: Number(taxPercent) || 0,
       taxAmount,
-      adjustment: Number(adjustment) || 0,
+      taxOnCharges,
+      roundOff: effectiveRoundOff,
+      adjustment: effectiveRoundOff,
       customFields,
       items: payloadItems,
     };
@@ -515,7 +623,7 @@ export function CreateCreditNoteModal({
             <Label className="text-xs font-semibold">Reference Invoice (Optional)</Label>
             <Select
               value={referenceInvoiceId}
-              onChange={setReferenceInvoiceId}
+              onChange={handleReferenceInvoiceChange}
               placeholder={customerId ? "Link to customer invoice" : "Select a customer first"}
               disabled={!customerId}
               searchable
@@ -662,52 +770,124 @@ export function CreateCreditNoteModal({
             </div>
 
             {/* Discount */}
-            <div className="grid grid-cols-3 gap-2 items-center">
-              <span className="text-muted-foreground font-semibold">Discount</span>
-              <div className="col-span-2 flex gap-2">
+            <div className="space-y-1.5">
+              <span className="text-muted-foreground font-semibold block">Discount</span>
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_110px] gap-2">
                 <Select
                   value={discountType}
                   onChange={setDiscountType}
                   options={DISCOUNT_TYPE_OPTIONS}
-                  className="w-1/2"
+                  className="w-full"
                 />
                 <Input
                   type="number"
+                  step="any"
                   value={discountValue}
                   onChange={(e) => setDiscountValue(Number(e.target.value) || 0)}
                   disabled={!discountType}
                   placeholder="0"
-                  className="w-1/2 text-right font-mono text-xs"
+                  className="w-full text-right font-mono text-xs"
                 />
               </div>
+              {discountAmount > 0 && (
+                <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium text-[11px]">
+                  <span>Discount Applied</span>
+                  <span className="font-mono">-{formatCurrency(discountAmount, currencyCode)}</span>
+                </div>
+              )}
             </div>
+
+            {/* Shipping Charges */}
+            <div className="flex justify-between items-center gap-4">
+              <span className="text-muted-foreground font-semibold">Shipping Charges ({currencySymbol})</span>
+              <Input
+                type="number"
+                step="0.01"
+                value={shippingCharges}
+                onChange={(e) => setShippingCharges(Number(e.target.value) || 0)}
+                placeholder="0.00"
+                className="w-28 text-right font-mono text-xs"
+              />
+            </div>
+
+            {/* Packaging Charges */}
+            <div className="flex justify-between items-center gap-4">
+              <span className="text-muted-foreground font-semibold">Packaging Charges ({currencySymbol})</span>
+              <Input
+                type="number"
+                step="0.01"
+                value={packagingCharges}
+                onChange={(e) => setPackagingCharges(Number(e.target.value) || 0)}
+                placeholder="0.00"
+                className="w-28 text-right font-mono text-xs"
+              />
+            </div>
+
+            {(shippingCharges > 0 || packagingCharges > 0) && (
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="cn-tax-on-charges"
+                  checked={taxOnCharges}
+                  onCheckedChange={(checked) => setTaxOnCharges(Boolean(checked))}
+                />
+                <Label
+                  htmlFor="cn-tax-on-charges"
+                  className="text-[11px] font-medium cursor-pointer text-muted-foreground"
+                >
+                  Apply GST/Tax on Shipping &amp; Packing charges
+                </Label>
+              </div>
+            )}
+
+            {(discountAmount > 0 || (totals.taxOnCharges && (shippingCharges > 0 || packagingCharges > 0))) && (
+              <div className="flex justify-between text-muted-foreground font-medium">
+                <span>Taxable Value</span>
+                <span className="font-mono text-foreground font-semibold">{formatCurrency(totals.taxableValue, currencyCode)}</span>
+              </div>
+            )}
 
             {/* Tax */}
             <div className="flex justify-between items-center gap-4">
-              <span className="text-muted-foreground font-semibold">Tax Rate (%)</span>
+              <span className="text-muted-foreground font-semibold">Tax / GST (%)</span>
               <div className="flex items-center gap-2">
                 <Input
                   type="number"
+                  step="any"
                   value={taxPercent}
                   onChange={(e) => setTaxPercent(Number(e.target.value) || 0)}
                   placeholder="0"
-                  className="w-24 text-right font-mono text-xs"
+                  className="w-20 text-right font-mono text-xs"
                 />
-                <span className="font-mono text-muted-foreground text-[11px]">
-                  ({formatCurrency(taxAmount, currencyCode)})
+                <span className="font-mono text-foreground font-semibold text-[11px] min-w-[78px] text-right">
+                  {formatCurrency(taxAmount, currencyCode)}
                 </span>
               </div>
             </div>
 
-            {/* Adjustment */}
+            {/* Round Off / Adjustment */}
             <div className="flex justify-between items-center gap-4">
-              <span className="text-muted-foreground font-semibold">Adjustment ({currencySymbol})</span>
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground font-semibold">Round Off ({currencySymbol})</span>
+                <button
+                  type="button"
+                  onClick={() => setAutoRoundOff((prev) => !prev)}
+                  className={`text-[10px] px-1.5 py-0.5 rounded font-medium transition-colors cursor-pointer ${
+                    autoRoundOff
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Auto {autoRoundOff ? "ON" : "OFF"}
+                </button>
+              </div>
               <Input
                 type="number"
-                value={adjustment}
+                step="0.01"
+                value={autoRoundOff ? effectiveRoundOff : adjustment}
+                disabled={autoRoundOff}
                 onChange={(e) => setAdjustment(Number(e.target.value) || 0)}
-                placeholder="0"
-                className="w-24 text-right font-mono text-xs"
+                placeholder="0.00"
+                className="w-28 text-right font-mono text-xs"
               />
             </div>
 

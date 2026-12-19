@@ -15,6 +15,8 @@ import {
   IndianRupee,
   Eye,
   Link as LinkIcon,
+  Printer,
+  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -42,13 +44,23 @@ import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
-import { formatCurrency, formatDate, exportToCsv, exportToJson } from "@accountiva/shared";
+import {
+  formatCurrency,
+  formatDate,
+  getDocumentSummaryDetails,
+  exportToCsv,
+  exportToJson,
+} from "@accountiva/shared";
 import {
   fetchCreditNote,
   useCreditNotes,
   useDeleteCreditNote,
   useUpdateCreditNoteStatus,
+  useSendCreditNote,
 } from "@accountiva/api";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { printDocument } from "@/lib/printDocument";
 import { CreateCreditNoteModal } from "@/components/credit-notes/CreateCreditNoteModal";
 import {
   ApplyCreditNoteModal,
@@ -121,6 +133,10 @@ export function CreditNotes() {
   const [selectedDetail, setSelectedDetail] = useState<CreditNoteRecord | null>(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
   const [creditNoteToApply, setCreditNoteToApply] = useState<ApplicableCreditNote | null>(null);
+  const [emailCreditNote, setEmailCreditNote] = useState<CreditNoteRecord | null>(null);
+  const [emailTo, setEmailTo] = useState("");
+  const [emailSubject, setEmailSubject] = useState("");
+  const [emailMessage, setEmailMessage] = useState("");
 
   React.useEffect(() => {
     if (quickCreate.consume("creditNote" as any)) {
@@ -148,6 +164,7 @@ export function CreditNotes() {
   const { data: apiCreditNotes, isLoading, refetch } = useCreditNotes();
   const deleteCreditNoteMutation = useDeleteCreditNote();
   const updateCreditNoteStatusMutation = useUpdateCreditNoteStatus();
+  const sendCreditNoteMutation = useSendCreditNote();
 
   const creditNoteList: CreditNoteRecord[] = useMemo(() => {
     if (Array.isArray(apiCreditNotes)) return apiCreditNotes;
@@ -339,6 +356,59 @@ export function CreditNotes() {
       );
     } finally {
       setActionLoading("");
+    }
+  };
+
+  const handlePrintCreditNote = (cn?: CreditNoteRecord | null) => {
+    const target = document.getElementById("credit-note-print-container");
+    if (target instanceof HTMLElement) {
+      printDocument(
+        target,
+        `CreditNote-${cn?.creditNoteNumber || selectedDetail?.creditNoteNumber || "CN"}`,
+      );
+    } else {
+      window.print();
+    }
+  };
+
+  const openEmailModal = (cn: CreditNoteRecord) => {
+    const customerEmail = cn.customers?.email || "";
+    const customerName = cn.customerName || cn.customers?.name || "Customer";
+    setEmailCreditNote(cn);
+    setEmailTo(customerEmail);
+    setEmailSubject(`Credit Note ${cn.creditNoteNumber}`);
+    setEmailMessage(
+      `Dear ${customerName},\n\nPlease find the details for Credit Note ${cn.creditNoteNumber} dated ${formatDate(cn.date)} for ${formatCurrency(cn.amount)}.\n\nThank you.`,
+    );
+  };
+
+  const handleSendCreditNoteEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailCreditNote) return;
+    if (!emailTo.trim()) {
+      toast.error("Please enter a recipient email address.");
+      return;
+    }
+    try {
+      await sendCreditNoteMutation.mutateAsync({
+        id: emailCreditNote.id,
+        payload: {
+          recipientEmail: emailTo.trim(),
+          subject: emailSubject.trim() || `Credit Note ${emailCreditNote.creditNoteNumber}`,
+          message: emailMessage.trim(),
+        },
+      });
+      toast.success(`Credit Note ${emailCreditNote.creditNoteNumber} sent to ${emailTo.trim()}`);
+      setEmailCreditNote(null);
+    } catch (err: any) {
+      const msg =
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        "Email service unavailable — opening your email client instead.";
+      toast.info(msg);
+      const mailto = `mailto:${encodeURIComponent(emailTo.trim())}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailMessage)}`;
+      window.open(mailto, "_blank", "noopener,noreferrer");
+      setEmailCreditNote(null);
     }
   };
 
@@ -713,7 +783,16 @@ export function CreditNotes() {
                               className="cursor-pointer gap-2 text-xs font-semibold"
                             >
                               <Eye className="size-3.5 text-muted-foreground" />
-                              View Preview
+                              Print Preview
+                            </DropdownMenuItem>
+
+                            <DropdownMenuItem
+                              disabled={Boolean(actionLoading)}
+                              onClick={() => openEmailModal(cn)}
+                              className="cursor-pointer gap-2 text-xs font-semibold"
+                            >
+                              <Mail className="size-3.5 text-muted-foreground" />
+                              Send via Email
                             </DropdownMenuItem>
 
                             {!["void", "closed"].includes(String(cn.status).toLowerCase()) && (
@@ -826,8 +905,28 @@ export function CreditNotes() {
         title="Credit Note Details"
         description={selectedDetail?.creditNoteNumber}
         footer={
-          <div className="flex justify-between items-center w-full">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap justify-between items-center gap-2 w-full">
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedDetail && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handlePrintCreditNote(selectedDetail)}
+                >
+                  <Printer className="size-3.5 mr-1.5" /> Print / PDF
+                </Button>
+              )}
+              {selectedDetail && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => openEmailModal(selectedDetail)}
+                >
+                  <Mail className="size-3.5 mr-1.5" /> Send Email
+                </Button>
+              )}
               {selectedDetail &&
                 String(selectedDetail.status).toLowerCase() === "open" &&
                 Number(selectedDetail.remainingAmount) > 0 && (
@@ -852,14 +951,22 @@ export function CreditNotes() {
           </div>
         }
       >
-        {selectedDetail && (
-          <div className="space-y-6">
+        {selectedDetail && (() => {
+          const cnSummary = getDocumentSummaryDetails(selectedDetail);
+          return (
+          <div id="credit-note-print-container" className="space-y-6 printable-document">
             {isPreviewLoading && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground print:hidden">
                 <Spinner className="size-3.5" /> Refreshing details...
               </div>
             )}
-            <div className="flex justify-end">{renderStatusBadge(selectedDetail.status)}</div>
+            <div className="flex justify-between items-center">
+              <div>
+                <h3 className="text-lg font-bold">{currentOrganization?.name || "Accountiva"}</h3>
+                <p className="text-xs text-muted-foreground">Credit Note #{selectedDetail.creditNoteNumber}</p>
+              </div>
+              {renderStatusBadge(selectedDetail.status)}
+            </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-muted/20 p-6 rounded-2xl border border-border/50">
               <div>
                 <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Customer</span>
@@ -871,7 +978,7 @@ export function CreditNotes() {
               </div>
               <div>
                 <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Total Credit</span>
-                <span className="text-xs font-bold font-mono">{formatCurrency(selectedDetail.amount)}</span>
+                <span className="text-xs font-bold font-mono">{formatCurrency(cnSummary.total)}</span>
               </div>
               <div>
                 <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Remaining Balance</span>
@@ -910,6 +1017,54 @@ export function CreditNotes() {
               </div>
             )}
 
+            {/* Totals Breakdown in exact order: Subtotal > Discount > Charges > GST > Round Off > Total */}
+            <div className="flex justify-end">
+              <div className="w-72 space-y-1.5 text-xs">
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Subtotal</span>
+                  <span className="font-mono font-semibold text-foreground">{formatCurrency(cnSummary.subtotal)}</span>
+                </div>
+                {cnSummary.discountAmount > 0 && (
+                  <div className="flex justify-between text-emerald-600">
+                    <span>
+                      Discount{cnSummary.discountType === "percentage" && cnSummary.discountValue ? ` (${cnSummary.discountValue}%)` : ""}
+                    </span>
+                    <span className="font-mono font-semibold">-{formatCurrency(cnSummary.discountAmount)}</span>
+                  </div>
+                )}
+                {cnSummary.shippingCharges > 0 && (
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>Shipping Charges</span>
+                    <span className="font-mono font-semibold text-foreground">+{formatCurrency(cnSummary.shippingCharges)}</span>
+                  </div>
+                )}
+                {cnSummary.packagingCharges > 0 && (
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>Packaging Charges</span>
+                    <span className="font-mono font-semibold text-foreground">+{formatCurrency(cnSummary.packagingCharges)}</span>
+                  </div>
+                )}
+                {cnSummary.taxAmount > 0 && (
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>GST / Tax{cnSummary.taxPercent > 0 ? ` (${cnSummary.taxPercent}%)` : ""}</span>
+                    <span className="font-mono font-semibold text-foreground">{formatCurrency(cnSummary.taxAmount)}</span>
+                  </div>
+                )}
+                {cnSummary.roundOff !== 0 && (
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>Round Off</span>
+                    <span className="font-mono font-semibold text-foreground">
+                      {cnSummary.roundOff > 0 ? "+" : ""}{formatCurrency(cnSummary.roundOff)}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between pt-2 border-t border-border/60 text-sm font-bold text-foreground">
+                  <span>Total Credit</span>
+                  <span className="font-mono text-primary">{formatCurrency(cnSummary.total)}</span>
+                </div>
+              </div>
+            </div>
+
             {selectedDetail.applications && selectedDetail.applications.length > 0 && (
               <div>
                 <h4 className="text-xs uppercase font-bold tracking-widest text-muted-foreground mb-3">Applied To Invoices</h4>
@@ -942,8 +1097,64 @@ export function CreditNotes() {
                 <p className="text-xs text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.notes}</p>
               </div>
             )}
+
+            {selectedDetail.termsConditions && (
+              <div>
+                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Terms &amp; Conditions</span>
+                <p className="text-xs text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.termsConditions}</p>
+              </div>
+            )}
           </div>
-        )}
+          );
+        })()}
+      </Modal>
+
+      <Modal
+        open={Boolean(emailCreditNote)}
+        onClose={() => setEmailCreditNote(null)}
+        maxWidthClass="max-w-md"
+        title={`Send Credit Note ${emailCreditNote?.creditNoteNumber || ""}`}
+        description="Send this credit note directly to the customer via email."
+      >
+        <form onSubmit={handleSendCreditNoteEmail} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="cn-email-to" className="text-xs font-semibold">Recipient Email</Label>
+            <Input
+              id="cn-email-to"
+              type="email"
+              value={emailTo}
+              onChange={(e) => setEmailTo(e.target.value)}
+              placeholder="customer@example.com"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="cn-email-subject" className="text-xs font-semibold">Subject</Label>
+            <Input
+              id="cn-email-subject"
+              value={emailSubject}
+              onChange={(e) => setEmailSubject(e.target.value)}
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="cn-email-message" className="text-xs font-semibold">Message</Label>
+            <Textarea
+              id="cn-email-message"
+              rows={4}
+              value={emailMessage}
+              onChange={(e) => setEmailMessage(e.target.value)}
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => setEmailCreditNote(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" size="sm" loading={sendCreditNoteMutation.isPending}>
+              <Mail className="size-3.5 mr-1.5" /> Send Email
+            </Button>
+          </div>
+        </form>
       </Modal>
 
       <ApplyCreditNoteModal

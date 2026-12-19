@@ -59,6 +59,7 @@ describe("buildMobileInvoicePayload", () => {
       discountAmount: 25,
       shippingCharges: 15,
       adjustment: -5,
+      roundOff: -5,
       taxPercent: 18,
       taxAmount: 40.5,
       notes: "Thank you",
@@ -194,6 +195,7 @@ describe("buildMobileCreditNotePayload", () => {
       discountValue: 10,
       discountAmount: 10,
       adjustment: -1,
+      roundOff: -1,
       taxPercent: 18,
       taxAmount: 34.2,
       notes: "Customer requested credit",
@@ -208,5 +210,65 @@ describe("buildMobileCreditNotePayload", () => {
     expect(() =>
       buildMobileCreditNotePayload({ ...creditNoteValues, items: [] }),
     ).toThrow(/line item/i);
+  });
+
+  it("matches invoice totals when shipping, packaging, taxOnCharges, and autoRoundOff are enabled", () => {
+    const invoicePayload = buildMobileInvoicePayload({
+      invoiceNumber: "INV-0100",
+      customerId: "customer-1",
+      date: "2026-12-01",
+      dueDate: "2026-12-31",
+      status: "Draft",
+      items: [
+        { name: "Oven", quantity: 1, rate: 270900 },
+      ],
+      discountType: "percentage",
+      discountValue: 5,
+      packagingCharges: 100,
+      taxPercent: 18,
+      taxOnCharges: true,
+      autoRoundOff: true,
+    });
+    const creditNotePayload = buildMobileCreditNotePayload({
+      creditNoteNumber: "CN-0100",
+      customerId: "customer-1",
+      date: "2026-12-02",
+      status: "Open",
+      items: [
+        { name: "Oven", quantity: 1, rate: 270900 },
+      ],
+      discountType: "percentage",
+      discountValue: 5,
+      packagingCharges: 100,
+      taxPercent: 18,
+      taxOnCharges: true,
+      autoRoundOff: true,
+    });
+
+    expect(invoicePayload.taxAmount).toBe(46341.9);
+    expect(invoicePayload.roundOff).toBe(0.1);
+    expect(invoicePayload.amount).toBe(303797);
+    expect(creditNotePayload.taxAmount).toBe(invoicePayload.taxAmount);
+    expect(creditNotePayload.roundOff).toBe(invoicePayload.roundOff);
+    expect(creditNotePayload.amount).toBe(invoicePayload.amount);
+  });
+
+  it("applies GST on shipping charges on mobile invoices when taxOnCharges is true", () => {
+    const payload = buildMobileInvoicePayload({
+      invoiceNumber: "INV-0013",
+      customerId: "customer-1",
+      date: "2026-12-15",
+      dueDate: "2027-01-14",
+      status: "Draft",
+      items: [{ name: "Air Fry Oven", quantity: 1, rate: 26460 }],
+      shippingCharges: 120.3,
+      taxPercent: 18,
+      taxOnCharges: true,
+      autoRoundOff: true,
+    });
+    expect(payload.taxAmount).toBe(4784.45);
+    expect(payload.roundOff).toBe(0.25);
+    expect(payload.amount).toBe(31365);
+    expect(payload.taxOnCharges).toBe(true);
   });
 });

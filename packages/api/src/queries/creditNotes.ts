@@ -155,6 +155,26 @@ export function useApplyCreditNote() {
   });
 }
 
+export function useSendCreditNote() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      payload,
+    }: {
+      id: string;
+      payload: { recipientEmail: string; subject: string; message: string };
+    }) => {
+      const { data } = await api.post(`/credit-notes/${id}/send`, payload);
+      return data;
+    },
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['creditNotes'] });
+      queryClient.invalidateQueries({ queryKey: ['creditNotes', id] });
+    },
+  });
+}
+
 export function useDeleteCreditNote() {
   const queryClient = useQueryClient();
   return useMutation({

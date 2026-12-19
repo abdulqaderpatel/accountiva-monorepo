@@ -301,26 +301,6 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
                     </View>
                   ) : null}
 
-                  {summary.discountAmount > 0 && summary.taxAmount > 0 ? (
-                    <View style={styles.totalsRow}>
-                      <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>Taxable Amount</Text>
-                      <Text style={[styles.totalsValue, { color: colors.foreground }]}>
-                        {formatCurrency(summary.taxableAmount, currency)}
-                      </Text>
-                    </View>
-                  ) : null}
-
-                  {summary.taxAmount > 0 || summary.taxPercent > 0 ? (
-                    <View style={styles.totalsRow}>
-                      <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>
-                        Tax {summary.taxPercent > 0 ? `(${summary.taxPercent}%)` : ''}
-                      </Text>
-                      <Text style={[styles.totalsValue, { color: colors.foreground }]}>
-                        {formatCurrency(summary.taxAmount, currency)}
-                      </Text>
-                    </View>
-                  ) : null}
-
                   {summary.shippingCharges > 0 ? (
                     <View style={styles.totalsRow}>
                       <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>Shipping</Text>
@@ -335,6 +315,26 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
                       <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>Packaging / Packing</Text>
                       <Text style={[styles.totalsValue, { color: colors.foreground }]}>
                         {formatCurrency(summary.packagingCharges, currency)}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  {(summary.discountAmount > 0 || (summary.taxOnCharges && (summary.shippingCharges > 0 || summary.packagingCharges > 0))) && summary.taxAmount > 0 ? (
+                    <View style={styles.totalsRow}>
+                      <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>Taxable Value</Text>
+                      <Text style={[styles.totalsValue, { color: colors.foreground }]}>
+                        {formatCurrency(summary.taxableValue, currency)}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  {summary.taxAmount > 0 || summary.taxPercent > 0 ? (
+                    <View style={styles.totalsRow}>
+                      <Text style={[styles.totalsLabel, { color: colors.mutedForeground }]}>
+                        Tax {summary.taxPercent > 0 ? `(${summary.taxPercent}%)` : ''}
+                      </Text>
+                      <Text style={[styles.totalsValue, { color: colors.foreground }]}>
+                        {formatCurrency(summary.taxAmount, currency)}
                       </Text>
                     </View>
                   ) : null}
@@ -362,7 +362,7 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
               </View>
 
               {/* Notes and Terms Footer */}
-              {showNotes && (invoice.notes || invoice.terms) ? (
+              {showNotes && (invoice.notes || invoice.termsConditions || invoice.terms_conditions || invoice.terms) ? (
                 <View style={[styles.docFooterBox, { backgroundColor: colors.surfaceSubtle }]}>
                   {invoice.notes ? (
                     <View style={{ marginBottom: 6 }}>
@@ -370,10 +370,12 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
                       <Text style={[styles.docFooterText, { color: colors.foreground }]}>{invoice.notes}</Text>
                     </View>
                   ) : null}
-                  {invoice.terms ? (
+                  {invoice.termsConditions || invoice.terms_conditions || invoice.terms ? (
                     <View>
-                      <Text style={[styles.docFooterHeading, { color: colors.mutedForeground }]}>TERMS</Text>
-                      <Text style={[styles.docFooterText, { color: colors.foreground }]}>{invoice.terms}</Text>
+                      <Text style={[styles.docFooterHeading, { color: colors.mutedForeground }]}>TERMS &amp; CONDITIONS</Text>
+                      <Text style={[styles.docFooterText, { color: colors.foreground }]}>
+                        {invoice.termsConditions || invoice.terms_conditions || invoice.terms}
+                      </Text>
                     </View>
                   ) : null}
                 </View>

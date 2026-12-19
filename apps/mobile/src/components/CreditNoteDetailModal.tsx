@@ -13,17 +13,19 @@ import {
   Ban,
   FileText,
   Link,
+  Mail,
   Pencil,
   Share2,
   Trash,
   Users,
   X,
 } from 'lucide-react-native';
-import { formatCurrency } from '@accountiva/shared';
+import { formatCurrency, getDocumentSummaryDetails } from '@accountiva/shared';
 import {
   fetchCreditNote,
   useCreditNote,
   useDeleteCreditNote,
+  useSendCreditNote,
   useUpdateCreditNoteStatus,
 } from '@accountiva/api';
 import { toast, confirm } from '../context/FeedbackContext';
@@ -55,6 +57,7 @@ export function CreditNoteDetailModal({
   const currency = currentOrg?.currency || 'INR';
   const detailQuery = useCreditNote(visible && creditNote?.id ? creditNote.id : '');
   const updateStatusMutation = useUpdateCreditNoteStatus();
+  const sendCreditNoteMutation = useSendCreditNote();
   const deleteMutation = useDeleteCreditNote();
   const [applyOpen, setApplyOpen] = useState(false);
 
@@ -72,10 +75,8 @@ export function CreditNoteDetailModal({
   const status = String(detail.status || 'Draft').toUpperCase();
   const items: any[] = Array.isArray(detail.items) ? detail.items : [];
   const applications: any[] = Array.isArray(detail.applications) ? detail.applications : [];
-  const subtotal = Number(detail.subtotal) || items.reduce(
-    (sum, item) => sum + Number(item.amount ?? (Number(item.quantity) * Number(item.rate))),
-    0,
-  );
+  const summary = getDocumentSummaryDetails(detail);
+  const subtotal = summary.subtotal;
 
   const clientName = typeof detail.customer === 'string'
     ? detail.customer
@@ -96,12 +97,59 @@ export function CreditNoteDetailModal({
 
   const handleShare = async () => {
     try {
+      const itemsText = items
+        .map(
+          (i, idx) =>
+            `${idx + 1}. ${i.itemName || i.name || 'Item'} - ${Number(i.quantity) || 1} x ${formatCurrency(Number(i.rate) || 0, currency)} = ${formatCurrency(Number(i.amount) || (Number(i.quantity) || 1) * (Number(i.rate) || 0), currency)}`,
+        )
+        .join('\n');
+      const lines = [
+        `--- CREDIT NOTE ${noteNumber} ---`,
+        `Customer: ${clientName}`,
+        `Date: ${detail.date || '—'}`,
+        `Status: ${status}`,
+        '',
+        itemsText ? `ITEMS:\n${itemsText}\n` : '',
+        `Subtotal: ${formatCurrency(summary.subtotal, currency)}`,
+        summary.discountAmount > 0 ? `Discount: -${formatCurrency(summary.discountAmount, currency)}` : '',
+        summary.shippingCharges > 0 ? `Shipping: +${formatCurrency(summary.shippingCharges, currency)}` : '',
+        summary.packagingCharges > 0 ? `Packaging: +${formatCurrency(summary.packagingCharges, currency)}` : '',
+        summary.taxAmount > 0 ? `GST (${summary.taxPercent}%): ${formatCurrency(summary.taxAmount, currency)}` : '',
+        summary.roundOff !== 0 ? `Round Off: ${summary.roundOff > 0 ? '+' : ''}${formatCurrency(summary.roundOff, currency)}` : '',
+        `TOTAL CREDIT: ${formatCurrency(amount, currency)}`,
+        detail.termsConditions ? `\nTerms & Conditions:\n${detail.termsConditions}` : '',
+      ].filter(Boolean);
       await Share.share({
         title: `Credit Note ${noteNumber}`,
-        message: `Accountiva Credit Note ${noteNumber} for ${clientName} - Credit Amount: ${formatCurrency(amount, currency)}`,
+        message: lines.join('\n'),
       });
     } catch (error: any) {
       toast.error('Share Failed', error.message || 'Could not share this credit note.');
+    }
+  };
+
+  const handleSendEmail = async () => {
+    const recipientEmail = String(
+      detail.email || detail.customer?.email || detail.customers?.email || '',
+    ).trim();
+    if (!recipientEmail) {
+      toast.info('No Customer Email', 'Add an email to this customer or use Share instead.');
+      await handleShare();
+      return;
+    }
+    try {
+      await sendCreditNoteMutation.mutateAsync({
+        id: detail.id,
+        payload: {
+          recipientEmail,
+          subject: `Credit Note ${noteNumber}`,
+          message: `Dear ${clientName},\n\nPlease find the details for Credit Note ${noteNumber} for ${formatCurrency(amount, currency)}.\n\nThank you.`,
+        },
+      });
+      toast.success('Email Sent', `${noteNumber} was emailed to ${recipientEmail}.`);
+    } catch {
+      toast.info('Opening Share Sheet', 'Could not send directly via email service.');
+      await handleShare();
     }
   };
 
@@ -178,7 +226,10 @@ export function CreditNoteDetailModal({
                 <TouchableOpacity onPress={handleDelete} style={styles.iconButton}>
                   <Trash size={18} color={colors.destructive} />
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => void handleShare()} style={styles.iconButton}>
+                <TouchableOpacity onPress={() => void handleSendEmail()} style={styles.iconButton} accessibilityLabel="Email Credit Note">
+                  <Mail size={18} color={colors.foreground} />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => void handleShare()} style={styles.iconButton} accessibilityLabel="Share or Print Preview Credit Note">
                   <Share2 size={18} color={colors.foreground} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={onClose} style={styles.iconButton}>
@@ -238,14 +289,20 @@ export function CreditNoteDetailModal({
                 ))}
                 <View style={[styles.divider, { backgroundColor: colors.border }]} />
                 <SummaryRow label="Subtotal" value={formatCurrency(subtotal, currency)} colors={colors} />
-                {Number(detail.discountAmount) > 0 ? <SummaryRow label="Discount" value={`-${formatCurrency(Number(detail.discountAmount), currency)}`} colors={colors} /> : null}
-                {Number(detail.taxAmount) > 0 ? <SummaryRow label="Tax" value={formatCurrency(Number(detail.taxAmount), currency)} colors={colors} /> : null}
-                {Number(detail.adjustment) !== 0 ? <SummaryRow label="Adjustment" value={formatCurrency(Number(detail.adjustment), currency)} colors={colors} /> : null}
+                {summary.discountAmount > 0 ? <SummaryRow label="Discount" value={`-${formatCurrency(summary.discountAmount, currency)}`} colors={colors} /> : null}
+                {summary.shippingCharges > 0 ? <SummaryRow label="Shipping" value={`+${formatCurrency(summary.shippingCharges, currency)}`} colors={colors} /> : null}
+                {summary.packagingCharges > 0 ? <SummaryRow label="Packaging" value={`+${formatCurrency(summary.packagingCharges, currency)}`} colors={colors} /> : null}
+                {summary.taxAmount > 0 ? <SummaryRow label={`GST / Tax${summary.taxPercent > 0 ? ` (${summary.taxPercent}%)` : ''}`} value={formatCurrency(summary.taxAmount, currency)} colors={colors} /> : null}
+                {summary.roundOff !== 0 ? <SummaryRow label="Round Off" value={`${summary.roundOff > 0 ? '+' : ''}${formatCurrency(summary.roundOff, currency)}`} colors={colors} /> : null}
                 <SummaryRow label="Total" value={formatCurrency(amount, currency)} colors={colors} strong />
               </Card>
 
               {detail.notes ? (
                 <><Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>Reason / Notes</Text><Card style={styles.textCard}><Text style={[styles.bodyText, { color: colors.foreground }]}>{detail.notes}</Text></Card></>
+              ) : null}
+
+              {detail.termsConditions ? (
+                <><Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>Terms &amp; Conditions</Text><Card style={styles.textCard}><Text style={[styles.bodyText, { color: colors.foreground }]}>{detail.termsConditions}</Text></Card></>
               ) : null}
 
               {detail.referenceInvoiceId || detail.referenceNumber ? (
@@ -261,6 +318,10 @@ export function CreditNoteDetailModal({
               ) : null}
 
               <View style={styles.actionRow}>
+                <TouchableOpacity onPress={() => void handleSendEmail()} disabled={sendCreditNoteMutation.isPending} style={[styles.secondaryAction, { borderColor: colors.primary + '40', backgroundColor: colors.primary + '12' }]}>
+                  <Mail size={15} color={colors.primary} />
+                  <Text style={[styles.actionText, { color: colors.primary }]}>Send Email</Text>
+                </TouchableOpacity>
                 {isDraft && hasFullDetail ? (
                   <TouchableOpacity onPress={() => changeStatus('Open')} disabled={updateStatusMutation.isPending} style={[styles.primaryAction, { backgroundColor: colors.primary }]}><Text style={[styles.actionText, { color: colors.primaryForeground }]}>Open Credit Note</Text></TouchableOpacity>
                 ) : null}

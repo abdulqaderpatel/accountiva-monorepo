@@ -9,6 +9,7 @@ import {
   calculateFinancialDocumentSubtotal,
   calculateInvoiceOutstandingAmount,
   computeDueDateFromPaymentTerms,
+  computePaymentTermsFromDates,
   getDocumentSummaryDetails,
   getNextDocumentNumber,
   isDuplicateDocumentNumberError,
@@ -17,6 +18,7 @@ import {
   type EstimateConversionSource,
   type FinancialLineItemInput,
 } from "./financialDocuments";
+import { formatCurrency } from "./formatters";
 
 const validItems: FinancialLineItemInput[] = [
   {
@@ -533,6 +535,109 @@ describe("getDocumentSummaryDetails", () => {
       expect(computeDueDateFromPaymentTerms("2026-11-01", "Net 15")).toBe("2026-11-16");
       expect(computeDueDateFromPaymentTerms("2026-11-01", "Net 30")).toBe("2026-12-01");
       expect(computeDueDateFromPaymentTerms("2026-11-01", "Net 45")).toBe("2026-12-16");
+    });
+  });
+
+  describe("computePaymentTermsFromDates", () => {
+    it("derives payment terms label from issue date and due date", () => {
+      expect(computePaymentTermsFromDates("2026-12-05", "2026-12-05")).toBe("Due on Receipt");
+      expect(computePaymentTermsFromDates("2026-12-05", "2026-12-20")).toBe("Net 15");
+      expect(computePaymentTermsFromDates("2026-12-05", "2027-01-04")).toBe("Net 30");
+      expect(computePaymentTermsFromDates("2026-12-05", "2027-01-19")).toBe("Net 45");
+      expect(computePaymentTermsFromDates("", "2027-01-19")).toBeNull();
+    });
+  });
+
+  describe("formatCurrency 2-decimal precision", () => {
+    it("shows 2 decimals by default for INR and USD", () => {
+      expect(formatCurrency(200.4, "INR")).toContain(".40");
+      expect(formatCurrency(4798.87, "INR")).toContain(".87");
+      expect(formatCurrency(100, "INR")).toContain(".00");
+      expect(formatCurrency(12.5, "USD")).toContain(".50");
+    });
+  });
+
+  describe("taxOnCharges and round-off tester scenarios", () => {
+    it("matches exact GST and round-off for 26460 + 200.40 shipping at 18% GST", () => {
+      const result = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 26460, amount: 26460 }],
+        taxPercent: 18,
+        shippingCharges: 200.4,
+        taxOnCharges: true,
+        autoRoundOff: true,
+      });
+      expect(result.taxAmount).toBe(4798.87);
+      expect(result.roundOff).toBe(-0.27);
+      expect(result.total).toBe(31459);
+    });
+
+    it("matches exact GST and round-off for 203000 + 200.36 shipping + 100.14 packaging at 18% GST", () => {
+      const result = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 203000, amount: 203000 }],
+        taxPercent: 18,
+        shippingCharges: 200.36,
+        packagingCharges: 100.14,
+        taxOnCharges: true,
+        autoRoundOff: true,
+      });
+      expect(result.taxAmount).toBe(36594.09);
+      expect(result.roundOff).toBe(0.41);
+      expect(result.total).toBe(239895);
+      expect(result.taxableValue).toBe(203300.5);
+    });
+
+    it("computes Indian GST Section 15(2)(c) taxableValue including incidental charges when taxOnCharges is true", () => {
+      const withTaxOnCharges = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 270900, amount: 270900 }],
+        discountType: "percentage",
+        discountValue: 5,
+        packagingCharges: 100,
+        taxPercent: 18,
+        taxOnCharges: true,
+        autoRoundOff: true,
+      });
+      expect(withTaxOnCharges.discountAmount).toBe(13545);
+      expect(withTaxOnCharges.taxableAmount).toBe(257355);
+      expect(withTaxOnCharges.taxableValue).toBe(257455);
+      expect(withTaxOnCharges.taxOnCharges).toBe(true);
+      expect(withTaxOnCharges.taxAmount).toBe(46341.9);
+      expect(withTaxOnCharges.roundOff).toBe(0.1);
+      expect(withTaxOnCharges.total).toBe(303797);
+
+      const withoutTaxOnCharges = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 270900, amount: 270900 }],
+        discountType: "percentage",
+        discountValue: 5,
+        packagingCharges: 100,
+        taxPercent: 18,
+        taxOnCharges: false,
+        autoRoundOff: true,
+      });
+      expect(withoutTaxOnCharges.taxableValue).toBe(257355);
+      expect(withoutTaxOnCharges.taxOnCharges).toBe(false);
+      expect(withoutTaxOnCharges.taxAmount).toBe(46323.9);
+      expect(withoutTaxOnCharges.roundOff).toBe(0.1);
+      expect(withoutTaxOnCharges.total).toBe(303779);
+    });
+
+    it("applies Indian GST Section 170 half-up rounding to the nearest rupee", () => {
+      // Exact .50 rounds UP
+      const halfUp = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 100.5, amount: 100.5 }],
+        taxPercent: 0,
+        autoRoundOff: true,
+      });
+      expect(halfUp.roundOff).toBe(0.5);
+      expect(halfUp.total).toBe(101);
+
+      // .49 rounds DOWN
+      const roundDown = calculateDocumentTotals({
+        items: [{ itemId: "item-1", quantity: 1, rate: 100.49, amount: 100.49 }],
+        taxPercent: 0,
+        autoRoundOff: true,
+      });
+      expect(roundDown.roundOff).toBe(-0.49);
+      expect(roundDown.total).toBe(100);
     });
   });
 

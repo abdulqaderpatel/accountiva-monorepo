@@ -22,6 +22,7 @@ import { SendInvoiceModal } from "./SendInvoiceModal";
 import {
   calculateDocumentTotals,
   computeDueDateFromPaymentTerms,
+  computePaymentTermsFromDates,
   formatCurrency,
   getCurrencySymbol,
   getNextDocumentNumber,
@@ -168,6 +169,7 @@ export function CreateInvoiceModal({
   const [customFields, setCustomFields] = useState<Record<string, any>>({});
 
   // Inline Modals
+  const [catalogSearch, setCatalogSearch] = useState("");
   const [isAddCustomerOpen, setIsAddCustomerOpen] = useState(false);
   const [isAddItemOpen, setIsAddItemOpen] = useState(false);
   const [isSavingAndSending, setIsSavingAndSending] = useState(false);
@@ -274,6 +276,12 @@ export function CreateInvoiceModal({
               (invoiceToEdit as any).packaging_charges,
           ) || 0,
         );
+        const editTaxOnCharges =
+          (invoiceToEdit as any).taxOnCharges ??
+          (invoiceToEdit as any).tax_on_charges;
+        setTaxOnCharges(
+          typeof editTaxOnCharges === "boolean" ? editTaxOnCharges : true,
+        );
         setAutoRoundOff(editCalculationState.autoRoundOff);
         setRoundOff(editCalculationState.roundOff);
         setAdjustment(editCalculationState.roundOff);
@@ -333,10 +341,12 @@ export function CreateInvoiceModal({
         setTaxPercent(18);
         setShippingCharges(0);
         setPackagingCharges(0);
+        setTaxOnCharges(true);
         setAutoRoundOff(true);
         setRoundOff(0);
         setAdjustment(0);
         setCustomFields({});
+        setCatalogSearch("");
         void loadNextInvoiceNumber();
       }
     } else {
@@ -380,6 +390,7 @@ export function CreateInvoiceModal({
         setShippingAddress(selected.shippingAddress);
       }
       if (!isEditing && selected.paymentTerms) {
+        setTerms(selected.paymentTerms);
         setDueDate(computeDueDateFromPaymentTerms(date, selected.paymentTerms, 30));
       }
     }
@@ -540,12 +551,18 @@ export function CreateInvoiceModal({
       setIsSavingAndSending(true);
     }
 
+    if (isEditing && String(invoiceToEdit?.status || "").toLowerCase() === "paid") {
+      toast.error("Paid invoices cannot be edited.");
+      return;
+    }
+
     const payload: InvoicePayload = {
       customerId,
       invoiceNumber: finalInvoiceNumber,
       amount: grandTotal,
       taxPercent: Number(taxPercent) || 0,
       taxAmount,
+      taxOnCharges,
       discountType,
       discountValue: Number(discountValue) || 0,
       discountAmount,
@@ -749,51 +766,23 @@ export function CreateInvoiceModal({
                 <Label htmlFor="invNumber" className="text-xs font-semibold">
                   Invoice Number <span className="text-destructive">*</span>
                 </Label>
-                {!isEditing && (
-                  <div className="flex items-center gap-1.5 select-none">
-                    <Checkbox
-                      id="autoGenNumber"
-                      checked={autoGenerateNumber}
-                      onCheckedChange={(val) => {
-                        const enabled = Boolean(val);
-                        setAutoGenerateNumber(enabled);
-                        setNumberError("");
-                        if (enabled) {
-                          void loadNextInvoiceNumber();
-                        } else {
-                          numberRequestRef.current += 1;
-                          setIsNumberLoading(false);
-                        }
-                      }}
-                    />
-                    <Label
-                      htmlFor="autoGenNumber"
-                      className="text-[11px] text-muted-foreground font-normal cursor-pointer select-none"
-                    >
-                      Auto-generate
-                    </Label>
-                  </div>
-                )}
+                <span className="text-[11px] text-muted-foreground font-normal select-none">
+                  Locked (Sequential)
+                </span>
               </div>
               <Input
                 id="invNumber"
                 value={invoiceNumber}
-                onChange={(e) => {
-                  setInvoiceNumber(e.target.value);
-                  setFormErrors((current) => ({
-                    ...current,
-                    invoiceNumber: undefined,
-                  }));
-                }}
-                disabled={autoGenerateNumber && !isEditing}
+                readOnly
+                disabled
                 placeholder={
-                  autoGenerateNumber && !isEditing
+                  !isEditing
                     ? isNumberLoading
                       ? "Loading next number..."
                       : "Auto-generated"
                     : "INV-001"
                 }
-                className="font-mono text-xs"
+                className="font-mono text-xs bg-muted/40 cursor-not-allowed"
                 error={formErrors.invoiceNumber || numberError}
               />
               {formErrors.invoiceNumber && (
@@ -902,6 +891,8 @@ export function CreateInvoiceModal({
                     date: undefined,
                     dueDate: undefined,
                   }));
+                  const derived = computePaymentTermsFromDates(value, dueDate);
+                  if (derived) setTerms(derived);
                 }}
               />
               {formErrors.date && (
@@ -921,6 +912,8 @@ export function CreateInvoiceModal({
                     ...current,
                     dueDate: undefined,
                   }));
+                  const derived = computePaymentTermsFromDates(date, value);
+                  if (derived) setTerms(derived);
                 }}
               />
               {formErrors.dueDate && (
@@ -1049,42 +1042,69 @@ export function CreateInvoiceModal({
             )}
 
             {catalogItems.length > 0 ? (
-              <div className="grid grid-cols-1 gap-2">
-                {catalogItems.slice(0, 3).map((item) => (
-                  <div
-                    key={item.id}
-                    onClick={() => addItemToInvoice(item)}
-                    className="p-2.5 bg-card/60 rounded-xl border border-border/80 flex items-center justify-between hover:bg-muted/50 hover:border-primary/40 transition-all cursor-pointer shadow-2xs group"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="size-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                        <Package className="size-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                          {item.name}
-                        </p>
-                        <p className="text-[11px] text-muted-foreground font-mono">
-                          {formatCurrency(
-                            Number(item.sellingPrice ?? item.unitPrice ?? 0),
-                            currencyCode,
-                          )}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary font-medium">
-                      <Plus className="size-3.5" />
-                      <span>Add</span>
-                    </div>
-                  </div>
-                ))}
-
+              <div className="space-y-2">
                 {catalogItems.length > 3 && (
-                  <p className="text-[11px] text-center text-muted-foreground italic">
-                    +{catalogItems.length - 3} more items in catalog
-                  </p>
+                  <Input
+                    value={catalogSearch}
+                    onChange={(e) => setCatalogSearch(e.target.value)}
+                    placeholder={`Search all ${catalogItems.length} catalog items...`}
+                    className="h-8 text-xs"
+                  />
                 )}
+                <div className="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
+                  {catalogItems
+                    .filter((item) => {
+                      const q = catalogSearch.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        String(item.name || "").toLowerCase().includes(q) ||
+                        String(item.sku || "").toLowerCase().includes(q) ||
+                        String(item.description || "").toLowerCase().includes(q)
+                      );
+                    })
+                    .map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => addItemToInvoice(item)}
+                        className="p-2.5 bg-card/60 rounded-xl border border-border/80 flex items-center justify-between hover:bg-muted/50 hover:border-primary/40 transition-all cursor-pointer shadow-2xs group"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="size-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                            <Package className="size-4" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
+                              {item.name}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground font-mono">
+                              {formatCurrency(
+                                Number(item.sellingPrice ?? item.unitPrice ?? 0),
+                                currencyCode,
+                              )}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary font-medium">
+                          <Plus className="size-3.5" />
+                          <span>Add</span>
+                        </div>
+                      </div>
+                    ))}
+                  {catalogSearch.trim() !== "" &&
+                    catalogItems.filter((item) => {
+                      const q = catalogSearch.trim().toLowerCase();
+                      return (
+                        String(item.name || "").toLowerCase().includes(q) ||
+                        String(item.sku || "").toLowerCase().includes(q) ||
+                        String(item.description || "").toLowerCase().includes(q)
+                      );
+                    }).length === 0 && (
+                      <p className="text-xs text-center text-muted-foreground py-3">
+                        No items match "{catalogSearch}"
+                      </p>
+                    )}
+                </div>
               </div>
             ) : (
               <div className="text-center py-5 border-2 border-dashed border-border/60 rounded-xl">
@@ -1136,7 +1156,13 @@ export function CreateInvoiceModal({
                     <Label className="text-xs font-medium">Payment Terms</Label>
                     <Input
                       value={terms}
-                      onChange={(e) => setTerms(e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setTerms(val);
+                        if (/^(due on receipt|due_on_receipt|immediate|net\s*\d+)$/i.test(val.trim())) {
+                          setDueDate(computeDueDateFromPaymentTerms(date, val, 30));
+                        }
+                      }}
                       placeholder="Net 30"
                       className="text-xs"
                     />
@@ -1362,22 +1388,6 @@ export function CreateInvoiceModal({
               </div>
             )}
 
-            {Boolean(discountType && discountAmount > 0) && (
-              <div className="flex items-center justify-between font-medium text-muted-foreground">
-                <span>Taxable Base</span>
-                <span className="font-mono text-foreground">
-                  {formatCurrency(taxableAmount, currencyCode)}
-                </span>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between font-medium text-muted-foreground">
-              <span>GST / Tax ({taxPercent || 0}%)</span>
-              <span className="font-mono text-foreground font-semibold">
-                {formatCurrency(taxAmount, currencyCode)}
-              </span>
-            </div>
-
             {Number(shippingCharges) > 0 && (
               <div className="flex items-center justify-between font-medium text-muted-foreground">
                 <span>Shipping Charges</span>
@@ -1395,6 +1405,23 @@ export function CreateInvoiceModal({
                 </span>
               </div>
             )}
+
+            {(Boolean(discountType && discountAmount > 0) ||
+              (totals.taxOnCharges && (Number(shippingCharges) > 0 || Number(packagingCharges) > 0))) && (
+              <div className="flex items-center justify-between font-medium text-muted-foreground">
+                <span>Taxable Value</span>
+                <span className="font-mono text-foreground font-semibold">
+                  {formatCurrency(totals.taxableValue, currencyCode)}
+                </span>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between font-medium text-muted-foreground">
+              <span>GST / Tax ({taxPercent || 0}%)</span>
+              <span className="font-mono text-foreground font-semibold">
+                {formatCurrency(taxAmount, currencyCode)}
+              </span>
+            </div>
 
             {totals.roundOff !== 0 && (
               <div className="flex items-center justify-between font-medium text-muted-foreground">

@@ -26,7 +26,9 @@ import {
 } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
+  calculateDocumentTotals,
   formatCurrency,
+  getDocumentSummaryDetails,
   isDuplicateDocumentNumberError,
   type CreditNoteStatus,
 } from '@accountiva/shared';
@@ -122,6 +124,10 @@ export function CreateCreditNoteModal({
   const [discountType, setDiscountType] = useState<'percentage' | 'fixed'>('percentage');
   const [discountValue, setDiscountValue] = useState('');
   const [taxPercent, setTaxPercent] = useState('');
+  const [shippingCharges, setShippingCharges] = useState('');
+  const [packagingCharges, setPackagingCharges] = useState('');
+  const [taxOnCharges, setTaxOnCharges] = useState(true);
+  const [autoRoundOff, setAutoRoundOff] = useState(true);
   const [adjustment, setAdjustment] = useState('');
   const [notes, setNotes] = useState('');
   const [termsConditions, setTermsConditions] = useState('');
@@ -181,9 +187,28 @@ export function CreateCreditNoteModal({
       setBillingAddress(initialCreditNote.billingAddress || '');
       setShippingAddress(initialCreditNote.shippingAddress || '');
       setDiscountType(initialCreditNote.discountType === 'fixed' ? 'fixed' : 'percentage');
-      setDiscountValue(initialCreditNote.discountValue != null ? String(initialCreditNote.discountValue) : '');
-      setTaxPercent(initialCreditNote.taxPercent != null ? String(initialCreditNote.taxPercent) : '');
-      setAdjustment(initialCreditNote.adjustment != null ? String(initialCreditNote.adjustment) : '');
+      setDiscountValue(initialCreditNote.discountValue != null && initialCreditNote.discountValue !== '' ? String(initialCreditNote.discountValue) : '');
+      setTaxPercent(initialCreditNote.taxPercent != null && initialCreditNote.taxPercent !== '' ? String(initialCreditNote.taxPercent) : '');
+      setShippingCharges(
+        initialCreditNote.shippingCharges != null && initialCreditNote.shippingCharges !== ''
+          ? String(initialCreditNote.shippingCharges)
+          : initialCreditNote.shipping_charges != null
+            ? String(initialCreditNote.shipping_charges)
+            : '',
+      );
+      setPackagingCharges(
+        initialCreditNote.packagingCharges != null && initialCreditNote.packagingCharges !== ''
+          ? String(initialCreditNote.packagingCharges)
+          : initialCreditNote.packaging_charges != null
+            ? String(initialCreditNote.packaging_charges)
+            : '',
+      );
+      const initTaxOnCharges =
+        initialCreditNote.taxOnCharges ?? initialCreditNote.tax_on_charges;
+      setTaxOnCharges(typeof initTaxOnCharges === 'boolean' ? initTaxOnCharges : true);
+      const initAdj = Number(initialCreditNote.roundOff ?? initialCreditNote.adjustment) || 0;
+      setAdjustment(initAdj !== 0 ? String(initAdj) : '');
+      setAutoRoundOff(initAdj === 0 || Math.abs(initAdj) <= 1);
       setNotes(initialCreditNote.notes || initialCreditNote.reason || '');
       setTermsConditions(initialCreditNote.termsConditions || '');
       setCustomFields(initialCreditNote.customFields || initialCreditNote.custom_fields || {});
@@ -214,6 +239,10 @@ export function CreateCreditNoteModal({
       setDiscountType('percentage');
       setDiscountValue('');
       setTaxPercent('');
+      setShippingCharges('');
+      setPackagingCharges('');
+      setTaxOnCharges(true);
+      setAutoRoundOff(true);
       setAdjustment('');
       setNotes('');
       setTermsConditions('');
@@ -236,17 +265,69 @@ export function CreateCreditNoteModal({
   );
   const selectedInvoice = customerInvoices.find((invoice) => invoice.id === referenceInvoiceId);
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.quantity * item.rate, 0),
-    [items],
-  );
-  const numericDiscount = Math.max(0, Number(discountValue) || 0);
-  const discountAmount = discountType === 'percentage'
-    ? subtotal * (numericDiscount / 100)
-    : Math.min(numericDiscount, subtotal);
-  const taxableAmount = Math.max(0, subtotal - discountAmount);
-  const taxAmount = taxableAmount * (Math.max(0, Number(taxPercent) || 0) / 100);
-  const total = Math.max(0, taxableAmount + taxAmount + (Number(adjustment) || 0));
+  const totals = useMemo(() => {
+    return calculateDocumentTotals({
+      items,
+      discountType,
+      discountValue,
+      taxPercent,
+      taxOnCharges,
+      shippingCharges,
+      packagingCharges,
+      adjustment,
+      roundOff: adjustment,
+      autoRoundOff,
+    });
+  }, [
+    items,
+    discountType,
+    discountValue,
+    taxPercent,
+    taxOnCharges,
+    shippingCharges,
+    packagingCharges,
+    adjustment,
+    autoRoundOff,
+  ]);
+  const subtotal = totals.subtotal;
+  const total = totals.total;
+
+  const applyReferenceInvoice = (inv: any) => {
+    setReferenceInvoiceId(inv.id);
+    const invSummary = getDocumentSummaryDetails(inv);
+    if (inv.invoiceNumber) setReferenceNumber(inv.invoiceNumber);
+    if (inv.billingAddress || inv.billing_address) {
+      setBillingAddress(inv.billingAddress || inv.billing_address);
+    }
+    if (inv.shippingAddress || inv.shipping_address) {
+      setShippingAddress(inv.shippingAddress || inv.shipping_address);
+    }
+    if (inv.termsConditions || inv.terms_conditions) {
+      setTermsConditions(inv.termsConditions || inv.terms_conditions);
+    }
+    setDiscountType(invSummary.discountType === 'fixed' ? 'fixed' : 'percentage');
+    setDiscountValue(invSummary.discountValue ? String(invSummary.discountValue) : '');
+    setTaxPercent(invSummary.taxPercent ? String(invSummary.taxPercent) : '');
+    setShippingCharges(invSummary.shippingCharges ? String(invSummary.shippingCharges) : '');
+    setPackagingCharges(invSummary.packagingCharges ? String(invSummary.packagingCharges) : '');
+    const invTaxOnCharges = inv.taxOnCharges ?? inv.tax_on_charges;
+    setTaxOnCharges(typeof invTaxOnCharges === 'boolean' ? invTaxOnCharges : true);
+    setAdjustment(invSummary.roundOff ? String(invSummary.roundOff) : '');
+    setAutoRoundOff(invSummary.roundOff === 0 || Math.abs(invSummary.roundOff) <= 1);
+    if (Array.isArray(inv.items) && inv.items.length > 0) {
+      setItems(
+        inv.items.map((item: any) => ({
+          id: nextLocalItemId(),
+          itemId: item.itemId || item.item_id || undefined,
+          name: item.itemName || item.name || 'Item',
+          description: item.description || '',
+          quantity: Number(item.quantity) || 1,
+          rate: Number(item.rate) || 0,
+        })),
+      );
+    }
+    setInvoiceModalOpen(false);
+  };
 
   const selectCustomer = (selected: any) => {
     setCustomer(selected.name || 'Customer');
@@ -259,6 +340,8 @@ export function CreateCreditNoteModal({
 
   const addCatalogItem = (catalogItem: any) => {
     const rate = Number(catalogItem.sellingPrice) || Number(catalogItem.unitPrice) || 0;
+    const itemTax =
+      Number(catalogItem.salesTaxRate ?? catalogItem.taxRate ?? catalogItem.tax_rate) || 0;
     setItems((previous) => [
       ...previous,
       {
@@ -270,6 +353,9 @@ export function CreateCreditNoteModal({
         rate,
       },
     ]);
+    if ((!taxPercent || taxPercent === '0') && itemTax > 0) {
+      setTaxPercent(String(itemTax));
+    }
     setErrors((previous) => ({ ...previous, items: '' }));
     setItemModalOpen(false);
   };
@@ -319,8 +405,13 @@ export function CreateCreditNoteModal({
         shippingAddress,
         discountType,
         discountValue,
+        shippingCharges,
+        packagingCharges,
         adjustment,
+        roundOff: totals.roundOff,
+        autoRoundOff,
         taxPercent,
+        taxOnCharges,
         notes,
         termsConditions,
         customFields,
@@ -578,12 +669,55 @@ export function CreateCreditNoteModal({
               <TextInput value={discountValue} onChangeText={setDiscountValue} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
             </View>
             <View style={styles.summaryInputRow}>
-              <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Tax %</Text>
-              <TextInput value={taxPercent} onChangeText={setTaxPercent} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
+              <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Shipping Charges</Text>
+              <TextInput value={shippingCharges} onChangeText={setShippingCharges} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
             </View>
             <View style={styles.summaryInputRow}>
-              <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Adjustment</Text>
-              <TextInput value={adjustment} onChangeText={setAdjustment} keyboardType="numbers-and-punctuation" placeholder="0" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
+              <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Packaging / Packing</Text>
+              <TextInput value={packagingCharges} onChangeText={setPackagingCharges} keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
+            </View>
+            {(Number(shippingCharges) > 0 || Number(packagingCharges) > 0) ? (
+              <TouchableOpacity
+                onPress={() => setTaxOnCharges((prev) => !prev)}
+                activeOpacity={0.7}
+                style={styles.summaryInputRow}
+              >
+                <Text style={[styles.summaryLabel, { color: colors.mutedForeground, fontSize: 11 }]}>
+                  Apply GST/Tax on Shipping &amp; Packing
+                </Text>
+                <View style={[styles.toggleButton, { borderRadius: 6, borderWidth: 1, borderColor: taxOnCharges ? colors.primary : colors.border, backgroundColor: taxOnCharges ? colors.primary : colors.surfaceSubtle }]}>
+                  <Text style={[styles.toggleText, { color: taxOnCharges ? colors.primaryForeground : colors.mutedForeground }]}>
+                    {taxOnCharges ? 'ON' : 'OFF'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ) : null}
+            <View style={styles.summaryInputRow}>
+              <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>GST / Tax %</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <TextInput value={taxPercent} onChangeText={setTaxPercent} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { width: 58, borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
+                <Text style={[styles.summaryValue, { color: colors.foreground }]}>{formatCurrency(totals.taxAmount, currency)}</Text>
+              </View>
+            </View>
+            <View style={styles.summaryInputRow}>
+              <View style={styles.discountLabelRow}>
+                <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Round Off</Text>
+                <TouchableOpacity
+                  onPress={() => setAutoRoundOff((prev) => !prev)}
+                  style={[styles.toggleButton, { borderRadius: 6, borderWidth: 1, borderColor: autoRoundOff ? colors.primary : colors.border, backgroundColor: autoRoundOff ? colors.primary : colors.surfaceSubtle }]}
+                >
+                  <Text style={[styles.toggleText, { color: autoRoundOff ? colors.primaryForeground : colors.mutedForeground }]}>
+                    {autoRoundOff ? 'Auto ON' : 'Auto OFF'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              {autoRoundOff ? (
+                <Text style={[styles.summaryValue, { color: totals.roundOff < 0 ? colors.destructive : colors.foreground }]}>
+                  {totals.roundOff >= 0 ? `+${formatCurrency(totals.roundOff, currency)}` : `-${formatCurrency(Math.abs(totals.roundOff), currency)}`}
+                </Text>
+              ) : (
+                <TextInput value={adjustment} onChangeText={setAdjustment} keyboardType="numbers-and-punctuation" placeholder="0.00" placeholderTextColor={colors.mutedForeground} style={[styles.smallInput, { borderColor: colors.border, backgroundColor: colors.surfaceSubtle, color: colors.foreground }]} />
+              )}
             </View>
             <View style={[styles.totalRow, { borderTopColor: colors.border }]}>
               <Text style={[styles.totalLabel, { color: colors.foreground }]}>Credit Total</Text>
@@ -672,7 +806,7 @@ export function CreateCreditNoteModal({
                 ListHeaderComponent={referenceInvoiceId ? <TouchableOpacity onPress={() => { setReferenceInvoiceId(''); setInvoiceModalOpen(false); }} style={[styles.pickerRow, { borderBottomColor: colors.border }]}><Text style={[styles.pickerText, { color: colors.mutedForeground }]}>Clear reference</Text></TouchableOpacity> : null}
                 ListEmptyComponent={<View style={styles.emptyPicker}><Text style={[styles.emptySubtitle, { color: colors.mutedForeground }]}>No invoices found for this customer.</Text></View>}
                 renderItem={({ item }) => (
-                  <TouchableOpacity onPress={() => { setReferenceInvoiceId(item.id); setInvoiceModalOpen(false); }} style={[styles.pickerRow, { borderBottomColor: colors.border }]}>
+                  <TouchableOpacity onPress={() => applyReferenceInvoice(item)} style={[styles.pickerRow, { borderBottomColor: colors.border }]}>
                     <View><Text style={[styles.pickerText, { color: colors.foreground }]}>{item.invoiceNumber || 'Invoice'}</Text><Text style={[styles.pickerSubtext, { color: colors.mutedForeground }]}>{formatCurrency(Number(item.amount) || 0, currency)}</Text></View>
                     {referenceInvoiceId === item.id ? <Check size={18} color={colors.primary} /> : null}
                   </TouchableOpacity>

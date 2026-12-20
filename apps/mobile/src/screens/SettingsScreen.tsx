@@ -30,7 +30,6 @@ import {
   Bell,
   Shield,
   Briefcase,
-  Sparkles,
   Receipt,
   FileText,
   Calculator,
@@ -424,7 +423,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
               value={isDark}
               onValueChange={toggleTheme}
               trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor={isDark ? colors.primaryForeground : '#f4f3f4'}
+              thumbColor={isDark ? colors.primaryForeground : colors.card}
             />
           </View>
         </Card>
@@ -446,7 +445,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
               value={pushEnabled}
               onValueChange={setPushEnabled}
               trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor={pushEnabled ? colors.primaryForeground : '#f4f3f4'}
+              thumbColor={pushEnabled ? colors.primaryForeground : colors.card}
             />
           </View>
         </Card>

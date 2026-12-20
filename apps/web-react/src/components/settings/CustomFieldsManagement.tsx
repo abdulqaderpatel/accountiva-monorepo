@@ -15,10 +15,11 @@ import {
   Building2,
   Package,
   Calculator,
-  Sparkles,
+  FileMinus,
   X,
   Loader2,
 } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,7 +68,7 @@ export interface CustomFieldRecord {
 const ALL_ENTITY_OPTIONS = [
   { id: "invoice", label: "Invoices", feature: "invoices", icon: FileText },
   { id: "estimate", label: "Estimates", feature: "estimates", icon: Calculator },
-  { id: "credit_note", label: "Credit Notes", feature: "creditNotes", icon: Sparkles },
+  { id: "credit_note", label: "Credit Notes", feature: "creditNotes", icon: FileMinus },
   { id: "customer", label: "Customers", feature: "customers", icon: Building2 },
   { id: "item", label: "Items / Catalog", feature: "items", icon: Package },
 ];
@@ -99,6 +100,8 @@ export function CustomFieldsManagement() {
   const [isSaving, setIsSaving] = useState(false);
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
   const [customFieldPlanError, setCustomFieldPlanError] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Form State
   const [formName, setFormName] = useState("");
@@ -240,14 +243,22 @@ export function CustomFieldsManagement() {
     }
   };
 
-  const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete custom field "${name}"?`)) return;
+  const handleDelete = (id: string, name: string) => {
+    setPendingDelete({ id, name });
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setIsDeleting(true);
     try {
-      await api.delete(`/custom-fields/${id}`);
+      await api.delete(`/custom-fields/${pendingDelete.id}`);
       toast.success("Custom field deleted");
+      setPendingDelete(null);
       fetchFields();
     } catch (err: any) {
       toast.error(err.response?.data?.message || err.message || "Failed to delete custom field");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -693,6 +704,19 @@ export function CustomFieldsManagement() {
           customFieldPlanError ||
           "Custom fields are exclusive to the Professional plan. Upgrade now to capture unique business data across your invoices, items, and customers."
         }
+      />
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete custom field?"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete custom field "${pendingDelete.name}"?`
+            : ""
+        }
+        confirmLabel="Delete"
+        loading={isDeleting}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={confirmDelete}
       />
     </Card>
   );

@@ -41,6 +41,8 @@ import {
 import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { Badge } from "@/components/ui/badge";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
@@ -137,6 +139,10 @@ export function CreditNotes() {
   const [emailTo, setEmailTo] = useState("");
   const [emailSubject, setEmailSubject] = useState("");
   const [emailMessage, setEmailMessage] = useState("");
+  const [pendingAction, setPendingAction] = useState<{
+    type: "delete" | "void";
+    creditNote: CreditNoteRecord;
+  } | null>(null);
 
   React.useEffect(() => {
     if (quickCreate.consume("creditNote" as any)) {
@@ -285,11 +291,11 @@ export function CreditNotes() {
     Number(creditNote.remainingAmount ?? creditNote.amount) < Number(creditNote.amount) ||
     Boolean(creditNote.applications?.length);
 
-  const handleDelete = async (creditNote: CreditNoteRecord) => {
-    const warning = isApplied(creditNote)
-      ? "This credit note is applied to invoice(s). Moving it to trash will release those credits and increase the related invoice balances. Proceed?"
-      : `Credit Note ${creditNote.creditNoteNumber} will be moved to Recently Deleted. Proceed?`;
-    if (!window.confirm(warning)) return;
+  const handleDelete = (creditNote: CreditNoteRecord) => {
+    setPendingAction({ type: "delete", creditNote });
+  };
+
+  const executeDelete = async (creditNote: CreditNoteRecord) => {
     try {
       await deleteCreditNoteMutation.mutateAsync(creditNote.id);
       toast.success(`Credit Note ${creditNote.creditNoteNumber} moved to Trash`);
@@ -300,6 +306,7 @@ export function CreditNotes() {
         setIsPreviewOpen(false);
         setSelectedDetail(null);
       }
+      setPendingAction(null);
       refetch();
     } catch (err: any) {
       toast.error(err.response?.data?.message || err.message || "Failed to delete credit note");
@@ -337,10 +344,11 @@ export function CreditNotes() {
     }
   };
 
-  const handleVoid = async (creditNote: CreditNoteRecord) => {
-    if (!window.confirm(`Are you sure you want to void Credit Note ${creditNote.creditNoteNumber}?`)) {
-      return;
-    }
+  const handleVoid = (creditNote: CreditNoteRecord) => {
+    setPendingAction({ type: "void", creditNote });
+  };
+
+  const executeVoid = async (creditNote: CreditNoteRecord) => {
     setActionLoading(`${creditNote.id}-void`);
     try {
       await updateCreditNoteStatusMutation.mutateAsync({ id: creditNote.id, status: "Void" });
@@ -348,6 +356,7 @@ export function CreditNotes() {
       if (selectedDetail?.id === creditNote.id) {
         setSelectedDetail({ ...selectedDetail, status: "Void" });
       }
+      setPendingAction(null);
     } catch (error: any) {
       toast.error(
         error.response?.data?.error ||
@@ -487,27 +496,27 @@ export function CreditNotes() {
     switch (s) {
       case "closed":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <Badge variant="success" size="sm" className="gap-1">
             <CheckCircle2 className="size-3" /> Closed
-          </span>
+          </Badge>
         );
       case "open":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+          <Badge variant="info" size="sm">
             Open
-          </span>
+          </Badge>
         );
       case "void":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+          <Badge variant="destructive" size="sm">
             Void
-          </span>
+          </Badge>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-muted text-muted-foreground border border-border">
+          <Badge variant="secondary" size="sm">
             Draft
-          </span>
+          </Badge>
         );
     }
   };
@@ -569,24 +578,23 @@ export function CreditNotes() {
               return (
                 <Card
                   key={stat.title}
-                  className="border-border/60 shadow-2xs overflow-hidden relative group hover:border-primary/40 hover:shadow-xs transition-all duration-300 py-0 gap-0 bg-card/50 backdrop-blur-xs"
+                  className="border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
                 >
-                  <div className={`h-[2.5px] w-full ${stat.accentBar}`} />
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.18em]">
+                  <CardContent className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-medium text-muted-foreground">
                         {stat.title}
                       </span>
                       <div
-                        className={`size-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${stat.bg} ${stat.color}`}
+                        className={`size-8 rounded-lg flex items-center justify-center ${stat.bg} ${stat.color}`}
                       >
                         <Icon className="size-4" />
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-foreground mb-1 tracking-tight font-mono">
+                    <div className="text-2xl font-semibold text-foreground tracking-tight font-mono mb-0.5">
                       {stat.amount}
                     </div>
-                    <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                    <p className="text-xs text-muted-foreground">
                       {stat.subText}
                     </p>
                   </CardContent>
@@ -885,6 +893,37 @@ export function CreditNotes() {
         isPending={isBulkDeleting}
         onClose={() => setShowBulkDeleteConfirm(false)}
         onConfirm={handleBulkDeleteConfirm}
+      />
+
+      {/* Single Credit Note Action Confirm Dialog */}
+      <ConfirmDialog
+        open={Boolean(pendingAction)}
+        title={
+          pendingAction?.type === "void"
+            ? `Void ${pendingAction.creditNote.creditNoteNumber}?`
+            : "Move credit note to trash?"
+        }
+        description={
+          pendingAction?.type === "void"
+            ? `Credit Note ${pendingAction.creditNote.creditNoteNumber} will be marked as Void and can no longer be applied.`
+            : pendingAction && isApplied(pendingAction.creditNote)
+              ? "This credit note is applied to invoice(s). Moving it to trash will release those credits and increase the related invoice balances."
+              : pendingAction
+                ? `Credit Note ${pendingAction.creditNote.creditNoteNumber} will be moved to Recently Deleted.`
+                : ""
+        }
+        confirmLabel={pendingAction?.type === "void" ? "Void Credit Note" : "Move to Trash"}
+        loading={
+          deleteCreditNoteMutation.isPending ||
+          updateCreditNoteStatusMutation.isPending
+        }
+        onCancel={() => setPendingAction(null)}
+        onConfirm={() => {
+          if (!pendingAction) return;
+          return pendingAction.type === "void"
+            ? executeVoid(pendingAction.creditNote)
+            : executeDelete(pendingAction.creditNote);
+        }}
       />
 
       {/* Create / Edit Credit Note Modal */}

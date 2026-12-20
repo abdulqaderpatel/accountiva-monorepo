@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/Select";
 import { GstTreatmentSelect } from "@/components/ui/GstTreatmentSelect";
 import { CustomFieldRenderer } from "@/components/ui/CustomFieldRenderer";
 import { UpgradePlanModal } from "@/components/ui/UpgradePlanModal";
-import { User, Copy, Check, Sparkles, Building2, Globe, Mail, Phone, Hash, CreditCard, X } from "lucide-react";
+import { User, Copy, Check, Search, Building2, Globe, Mail, Phone, Hash, CreditCard, X } from "lucide-react";
 import { customerSchema, COMMON_CURRENCIES } from "@accountiva/shared";
 import { useCreateCustomer, useUpdateCustomer } from "@accountiva/api";
 import { useAuth } from "@/context/AuthContext";
@@ -581,7 +581,7 @@ export function AddCustomerModal({
                       disabled={isFetchingGst}
                       className="text-xs text-primary font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                     >
-                      {isFetchingGst ? <Spinner className="size-3" /> : <Sparkles className="size-3" />}
+                      {isFetchingGst ? <Spinner className="size-3" /> : <Search className="size-3" />}
                       <span>Verify & Fill</span>
                     </button>
                   )}

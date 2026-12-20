@@ -13,11 +13,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   CircleCheck,
   CircleAlert,
-  Sparkles,
+  Info,
   Trash,
   LogOut,
   X,
-  Info,
 } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { fonts } from '../theme/typography';
@@ -236,7 +235,7 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
         return <CircleAlert size={18} color={colors.warning} strokeWidth={2.2} />;
       case 'info':
       default:
-        return <Sparkles size={18} color={colors.primary} strokeWidth={2.2} />;
+        return <Info size={18} color={colors.primary} strokeWidth={2.2} />;
     }
   };
 

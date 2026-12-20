@@ -21,7 +21,7 @@ import {
   ArrowRight,
   ArrowLeft,
   Share2,
-  Sparkles,
+  Check,
   Layers,
   RotateCcw,
 } from 'lucide-react-native';
@@ -365,7 +365,7 @@ export function BulkImportModal({
                       style={[styles.smallActionBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
                       activeOpacity={0.7}
                     >
-                      <Sparkles size={12} color={colors.primary} />
+                      <Check size={12} color={colors.primary} />
                       <Text style={[styles.smallActionBtnText, { color: colors.primary }]}>Load Sample</Text>
                     </TouchableOpacity>
                     {pastedCsv ? (

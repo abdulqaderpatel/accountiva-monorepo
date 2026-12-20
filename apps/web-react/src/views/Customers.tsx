@@ -31,6 +31,7 @@ import {
 import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { formatCurrency, exportToCsv, exportToJson } from "@accountiva/shared";
@@ -74,6 +75,7 @@ export function Customers() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showBulkDeleteConfirm, setShowBulkDeleteConfirm] = useState(false);
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null);
 
   React.useEffect(() => {
     if (quickCreate.consume("customer")) {
@@ -170,8 +172,13 @@ export function Customers() {
     setSelectedIds(next);
   };
 
-  const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete "${name}"?`)) return;
+  const handleDelete = (id: string, name: string) => {
+    setPendingDelete({ id, name });
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    const { id, name } = pendingDelete;
     try {
       await deleteCustomerMutation.mutateAsync(id);
       toast.success("Customer deleted", {
@@ -180,6 +187,7 @@ export function Customers() {
       const next = new Set(selectedIds);
       next.delete(id);
       setSelectedIds(next);
+      setPendingDelete(null);
       refetch();
     } catch (err: any) {
       toast.error("Failed to delete customer", {
@@ -539,6 +547,20 @@ export function Customers() {
         isPending={isBulkDeleting}
         onClose={() => setShowBulkDeleteConfirm(false)}
         onConfirm={handleBulkDeleteConfirm}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete customer?"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete "${pendingDelete.name}"?`
+            : ""
+        }
+        confirmLabel="Delete"
+        loading={deleteCustomerMutation.isPending}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={confirmDelete}
       />
 
       {/* Bulk Upload Modal */}

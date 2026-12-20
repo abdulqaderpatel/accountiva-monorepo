@@ -13,7 +13,7 @@ import {
   Camera,
   Check,
   RotateCcw,
-  Sparkles,
+  Crown,
   Info,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -335,7 +335,7 @@ export function OrganizationBrandingSettings() {
                       </div>
                       {smallFile && (
                         <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 shadow-2xs">
-                          <Sparkles className="w-2.5 h-2.5" />
+                          <Crown className="w-2.5 h-2.5" />
                           Pending Save
                         </span>
                       )}
@@ -484,7 +484,7 @@ export function OrganizationBrandingSettings() {
                       </div>
                       {largeFile && (
                         <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 shadow-2xs">
-                          <Sparkles className="w-2.5 h-2.5" />
+                          <Crown className="w-2.5 h-2.5" />
                           Pending Save
                         </span>
                       )}

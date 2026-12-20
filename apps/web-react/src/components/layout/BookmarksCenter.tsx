@@ -14,6 +14,7 @@ import {
   Package,
 } from "lucide-react";
 import { useBookmarks, Bookmark } from "@/context/BookmarkContext";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -22,6 +23,7 @@ export function BookmarksCenter() {
   const { bookmarks, totalCount, removeBookmark, clearAll, fetchBookmarks } = useBookmarks();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("all");
 
@@ -235,9 +237,7 @@ export function BookmarksCenter() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to remove all saved bookmarks?")) {
-      clearAll();
-    }
+    setConfirmClearOpen(true);
   };
 
   const formatCurrency = (amount: number) => {
@@ -510,6 +510,17 @@ export function BookmarksCenter() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={confirmClearOpen}
+        title="Clear all bookmarks?"
+        description="Are you sure you want to remove all saved bookmarks?"
+        confirmLabel="Clear all"
+        onCancel={() => setConfirmClearOpen(false)}
+        onConfirm={() => {
+          clearAll();
+          setConfirmClearOpen(false);
+        }}
+      />
     </div>
   );
 }

@@ -12,7 +12,6 @@ import {
   TrendingUp,
   Receipt,
   Clock,
-  Sparkles,
   ChevronDown,
   Building2,
 } from 'lucide-react-native';

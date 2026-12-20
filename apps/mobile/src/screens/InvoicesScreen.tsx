@@ -286,7 +286,7 @@ export function InvoicesScreen({ onNavigate }: InvoicesScreenProps) {
 
       {/* Invoice Edit Modal */}
       {editingInvoice && (
-        <Modal visible={Boolean(editingInvoice)} animationType="slide">
+        <Modal visible={Boolean(editingInvoice)} animationType="slide" onRequestClose={() => setEditingInvoice(null)}>
           <CreateInvoiceScreen
             onNavigate={onNavigate}
             initialInvoice={editingInvoice}

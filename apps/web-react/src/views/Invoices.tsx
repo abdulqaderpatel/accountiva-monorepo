@@ -44,6 +44,8 @@ import {
 import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { Badge } from "@/components/ui/badge";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { ImportSourceModal } from "@/components/invoices/ImportSourceModal";
 import { ZohoImportModal } from "@/components/invoices/ZohoImportModal";
@@ -135,6 +137,7 @@ export function Invoices() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showBulkDeleteConfirm, setShowBulkDeleteConfirm] = useState(false);
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; num: string } | null>(null);
 
   React.useEffect(() => {
     if (quickCreate.consume("invoice")) {
@@ -370,14 +373,20 @@ export function Invoices() {
     setSelectedIds(next);
   };
 
-  const handleDeleteInvoice = async (id: string, num: string) => {
-    if (!window.confirm(`Move invoice ${num} to trash?`)) return;
+  const handleDeleteInvoice = (id: string, num: string) => {
+    setPendingDelete({ id, num });
+  };
+
+  const confirmDeleteInvoice = async () => {
+    if (!pendingDelete) return;
+    const { id, num } = pendingDelete;
     try {
       await deleteInvoiceMutation.mutateAsync(id);
       toast.success(`Invoice ${num} deleted`);
       const next = new Set(selectedIds);
       next.delete(id);
       setSelectedIds(next);
+      setPendingDelete(null);
       refetch();
     } catch (err: any) {
       toast.error(err.response?.data?.message || err.message || "Failed to delete invoice");
@@ -461,27 +470,27 @@ export function Invoices() {
     switch (s) {
       case "paid":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <Badge variant="success" size="sm" className="gap-1">
             <CheckCircle2 className="size-3" /> Paid
-          </span>
+          </Badge>
         );
       case "outstanding":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          <Badge variant="warning" size="sm" className="gap-1">
             <Clock className="size-3" /> Outstanding
-          </span>
+          </Badge>
         );
       case "overdue":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+          <Badge variant="destructive" size="sm" className="gap-1">
             <AlertCircle className="size-3" /> Overdue
-          </span>
+          </Badge>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-muted text-muted-foreground border border-border">
+          <Badge variant="secondary" size="sm">
             Draft
-          </span>
+          </Badge>
         );
     }
   };
@@ -541,24 +550,23 @@ export function Invoices() {
               return (
                 <Card
                   key={stat.title}
-                  className={`border-border/60 shadow-2xs overflow-hidden relative group hover:border-primary/40 hover:shadow-xs transition-all duration-300 py-0 gap-0 bg-card/50 backdrop-blur-xs ${stat.containerClass}`}
+                  className="border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
                 >
-                  <div className={`h-[2.5px] w-full ${stat.accentBar}`} />
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.18em]">
+                  <CardContent className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-medium text-muted-foreground">
                         {stat.title}
                       </span>
                       <div
-                        className={`size-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${stat.bg} ${stat.color}`}
+                        className={`size-8 rounded-lg flex items-center justify-center ${stat.bg} ${stat.color}`}
                       >
                         <Icon className="size-4" />
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-foreground mb-1 tracking-tight font-mono">
+                    <div className="text-2xl font-semibold text-foreground tracking-tight font-mono mb-0.5">
                       {stat.amount}
                     </div>
-                    <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                    <p className="text-xs text-muted-foreground">
                       {stat.subText}
                     </p>
                   </CardContent>
@@ -889,6 +897,21 @@ export function Invoices() {
         isPending={isBulkDeleting}
         onClose={() => setShowBulkDeleteConfirm(false)}
         onConfirm={handleBulkDeleteConfirm}
+      />
+
+      {/* Single Invoice Delete Confirm Dialog */}
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete invoice?"
+        description={
+          pendingDelete
+            ? `Move invoice ${pendingDelete.num} to trash? You can restore it from Recently Deleted.`
+            : ""
+        }
+        confirmLabel="Move to Trash"
+        loading={deleteInvoiceMutation.isPending}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={confirmDeleteInvoice}
       />
 
       {/* Import Source Selector Modal */}

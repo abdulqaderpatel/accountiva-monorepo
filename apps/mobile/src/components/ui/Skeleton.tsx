@@ -40,7 +40,7 @@ export function Skeleton({
     };
   }, [opacityAnim]);
 
-  const baseBg = isDark ? '#27272a' : '#e4e4e7';
+  const baseBg = colors.muted;
 
   return (
     <Animated.View

@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Lock, ArrowUpRight, X, Sparkles } from "lucide-react";
+import { Lock, ArrowUpRight, X, Crown } from "lucide-react";
 
 interface PlanUpgradeCardProps {
   title?: string;
@@ -49,7 +49,7 @@ export function PlanUpgradeCard({
                 {title}
               </h4>
               <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-primary border border-primary/20">
-                <Sparkles className="h-2.5 w-2.5" />
+                <Crown className="h-2.5 w-2.5" />
                 Pro
               </span>
             </div>

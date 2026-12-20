@@ -126,7 +126,7 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
 
   return (
     <>
-    <Modal visible={visible} animationType="slide" transparent>
+    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
           {/* Header */}

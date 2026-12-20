@@ -13,7 +13,6 @@ import {
   Settings,
   ArrowRight,
   Clock,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";

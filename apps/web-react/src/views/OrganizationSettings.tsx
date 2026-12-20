@@ -22,7 +22,6 @@ import {
   BookmarkCheck,
   AlertTriangle,
   ArrowUpRight,
-  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
@@ -709,7 +708,7 @@ export function OrganizationSettings() {
                               {isFetchingGst ? (
                                 <Loader2 className="mr-1 h-3 w-3 animate-spin" />
                               ) : (
-                                <Sparkles className="mr-1 h-3 w-3 text-primary" />
+                                <Crown className="mr-1 h-3 w-3 text-primary" />
                               )}
                               {isFetchingGst ? "Fetching..." : "Fetch Details"}
                             </Button>

@@ -7,7 +7,7 @@ import {
   ChevronRight,
   ChevronLeft,
   X,
-  Sparkles,
+  Compass,
   Layers,
 } from "lucide-react";
 import api from "@/lib/api";
@@ -422,7 +422,7 @@ export function ProductTour() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20">
-                <Sparkles className="size-4" />
+                <Compass className="size-4" />
               </div>
               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
                 Step {currentStep + 1} of {steps.length}

@@ -11,7 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { X, Sparkles, CircleAlert } from 'lucide-react-native';
+import { X, Search, CircleAlert } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeContext';
 import api, { useCreateCustomer, useUpdateCustomer } from '@accountiva/api';
@@ -386,7 +386,7 @@ export function AddCustomerModal({ visible, onClose, onSuccess, initialCustomer 
                   <ActivityIndicator size="small" color={colors.primaryForeground} />
                 ) : (
                   <>
-                    <Sparkles
+                    <Search
                       size={14}
                       color={gstNumber.length === 15 ? colors.primaryForeground : colors.mutedForeground}
                     />

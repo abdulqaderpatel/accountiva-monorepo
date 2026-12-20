@@ -293,24 +293,23 @@ export function CustomerDetail() {
             return (
               <Card
                 key={stat.title}
-                className={`border-border/60 shadow-2xs overflow-hidden relative group hover:border-primary/40 hover:shadow-xs transition-all duration-300 py-0 gap-0 bg-card/50 backdrop-blur-xs ${stat.containerClass}`}
+                className="border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
               >
-                <div className={`h-[2.5px] w-full ${stat.accentBar}`} />
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.18em]">
+                <CardContent className="p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {stat.title}
                     </span>
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${stat.bgColor} ${stat.color}`}
+                      className={`size-8 rounded-lg flex items-center justify-center ${stat.bgColor} ${stat.color}`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="size-4" />
                     </div>
                   </div>
-                  <div className="text-2xl font-bold text-foreground mb-1 tracking-tight font-mono">
+                  <div className="text-2xl font-semibold text-foreground tracking-tight font-mono mb-0.5">
                     {stat.amount}
                   </div>
-                  <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                  <p className="text-xs text-muted-foreground">
                     Total Lifetime Value
                   </p>
                 </CardContent>

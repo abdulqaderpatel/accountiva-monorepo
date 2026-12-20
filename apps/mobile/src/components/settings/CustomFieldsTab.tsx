@@ -29,7 +29,6 @@ import {
   Building2,
   Package,
   Calculator,
-  Sparkles,
 } from 'lucide-react-native';
 import api from '@accountiva/api';
 import { useTheme } from '../../theme/ThemeContext';
@@ -257,13 +256,13 @@ export function CustomFieldsTab() {
   const renderDataTypeIcon = (type: string) => {
     switch (type) {
       case 'number':
-        return <Hash size={14} color="#3b82f6" />;
+        return <Hash size={14} color={colors.primary} />;
       case 'date':
-        return <Calendar size={14} color="#f59e0b" />;
+        return <Calendar size={14} color={colors.warning} />;
       case 'dropdown':
-        return <ListFilter size={14} color="#8b5cf6" />;
+        return <ListFilter size={14} color={colors.mutedForeground} />;
       case 'checkbox':
-        return <CheckSquare2 size={14} color="#10b981" />;
+        return <CheckSquare2 size={14} color={colors.success} />;
       default:
         return <Type size={14} color={colors.mutedForeground} />;
     }

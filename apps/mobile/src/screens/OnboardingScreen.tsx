@@ -20,7 +20,6 @@ import {
   ArrowLeft,
   Check,
   LogOut,
-  Sparkles,
 } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../context/AuthContext';
@@ -312,7 +311,7 @@ export function OnboardingScreen() {
                   <ActivityIndicator size="small" color={colors.primaryForeground} />
                 ) : (
                   <>
-                    <Sparkles size={16} color={colors.primaryForeground} />
+                    <ArrowRight size={16} color={colors.primaryForeground} />
                     <Text style={[styles.submitBtnText, { color: colors.primaryForeground }]}>
                       Create Workspace
                     </Text>

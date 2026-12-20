@@ -302,29 +302,28 @@ export function Dashboard() {
             return (
               <Card
                 key={stat.title}
-                className={`rounded-2xl border-border/60 shadow-2xs overflow-hidden relative group hover:shadow-xs transition-all duration-300 py-0 gap-0 bg-card/50 backdrop-blur-xs ${stat.tone}`}
+                className="rounded-xl border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
               >
-                <div className={`h-[2.5px] w-full ${stat.accent}`} />
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                <CardContent className="p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {stat.title}
                     </span>
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 ${stat.iconBg}`}
+                      className={`size-8 rounded-lg flex items-center justify-center ${stat.iconBg}`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="size-4" />
                     </div>
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     {(metricsLoading && !metricsData) || (invoicesLoading && rawInvoices.length === 0) ? (
                       <Skeleton className="h-8 w-28" />
                     ) : (
-                      <h3 className="text-2xl font-bold font-mono text-foreground tracking-tight">
+                      <h3 className="text-2xl font-semibold font-mono text-foreground tracking-tight">
                         {stat.amount}
                       </h3>
                     )}
-                    <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                    <p className="text-xs text-muted-foreground">
                       {stat.description}
                     </p>
                   </div>

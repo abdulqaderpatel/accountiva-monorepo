@@ -17,7 +17,6 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Alert,
 } from "react-native";
 import {
   X,
@@ -36,6 +35,7 @@ import {
 } from "lucide-react-native";
 import { useTheme } from "../theme/ThemeContext";
 import { useAuth } from "../context/AuthContext";
+import { confirm } from "../context/FeedbackContext";
 import { Card } from "../components/ui/Card";
 import {
   calculateDocumentTotals,
@@ -504,26 +504,20 @@ export function CreateInvoiceScreen({
         setSavedInvoiceToSend(invoiceForSending);
         setIsSendInvoiceModalVisible(true);
       } else {
-        Alert.alert(
-          "Invoice Saved",
-          resolvedEmail
+        confirm({
+          title: "Invoice Saved",
+          message: resolvedEmail
             ? `Would you like to email this invoice to ${resolvedCustomerName} (${resolvedEmail}) now?`
             : "Would you like to email this invoice to your client now?",
-          [
-            {
-              text: "Not Now",
-              style: "cancel",
-              onPress: () => handleClose(),
-            },
-            {
-              text: "Send Email",
-              onPress: () => {
-                setSavedInvoiceToSend(invoiceForSending);
-                setIsSendInvoiceModalVisible(true);
-              },
-            },
-          ],
-        );
+          confirmText: "Send Email",
+          cancelText: "Not Now",
+          icon: "check",
+          onConfirm: () => {
+            setSavedInvoiceToSend(invoiceForSending);
+            setIsSendInvoiceModalVisible(true);
+          },
+          onCancel: () => handleClose(),
+        });
       }
     } catch (err: any) {
       const msg =

@@ -13,7 +13,6 @@ import {
   Share2,
   FileText,
   Printer,
-  Sparkles,
   Building2,
   Check,
   Calendar,

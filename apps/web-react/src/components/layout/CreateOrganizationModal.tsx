@@ -6,7 +6,7 @@ import {
   Upload,
   Briefcase,
   Layers,
-  Sparkles,
+  Crown,
   Loader2,
   X,
 } from "lucide-react";
@@ -388,7 +388,7 @@ export function CreateOrganizationModal({
                         {isFetchingGst ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
                         ) : (
-                          <Sparkles className="w-3 h-3" />
+                          <Crown className="w-3 h-3" />
                         )}
                         <span>{isFetchingGst ? "Fetching..." : "Fetch Details"}</span>
                       </Button>

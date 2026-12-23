@@ -22,12 +22,12 @@ export const fonts = {
     default: 'PlusJakartaSans_800ExtraBold',
   }),
   display: Platform.select({
-    web: "'Outfit', 'Plus Jakarta Sans', sans-serif",
-    default: 'Outfit_700Bold',
+    web: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    default: 'PlusJakartaSans_700Bold',
   }),
   mono: Platform.select({
-    web: "monospace, Courier",
-    default: Platform.OS === 'ios' ? 'Courier' : 'monospace',
+    web: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    default: 'PlusJakartaSans_500Medium',
   }),
 };
 

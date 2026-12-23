@@ -102,38 +102,38 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile }: Sideba
       <aside
         id="sidebar"
         className={cn(
-          "fixed top-14 bottom-0 left-0 z-40 md:relative md:top-auto md:bottom-auto md:left-auto md:z-auto flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out shrink-0 select-none md:h-full print:hidden",
-          isCollapsed ? "w-20" : "w-56 shadow-2xl md:shadow-none"
+          "fixed top-14 bottom-0 left-0 z-40 md:relative md:top-auto md:bottom-auto md:left-auto md:z-auto flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all duration-200 ease-in-out shrink-0 select-none md:h-full print:hidden",
+          isCollapsed ? "w-16" : "w-60 shadow-lg md:shadow-none"
         )}
       >
-      {/* Collapse Toggle (Desktop only) positioned at top-20 matching Vue */}
+      {/* Collapse Toggle (Desktop) */}
       <button
         type="button"
         onClick={onToggleCollapse}
         className={cn(
-          "absolute -right-3 top-20 w-6 h-6 bg-sidebar border border-sidebar-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground z-50 transition-transform duration-300 shadow-2xs cursor-pointer",
+          "absolute -right-3 top-16 flex size-6 items-center justify-center rounded-full border border-sidebar-border bg-sidebar text-muted-foreground shadow-xs transition-transform duration-200 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground z-50 cursor-pointer",
           isCollapsed && "rotate-180"
         )}
         title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
       >
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="size-3.5" />
       </button>
 
       {/* Organization Switcher at the top of Sidebar */}
-      <div id="org-switcher" className="py-2 px-2 border-b border-sidebar-border/80 transition-all duration-300 shrink-0">
+      <div id="org-switcher" className="border-b border-sidebar-border p-2 shrink-0">
         <OrganizationSwitcher isCollapsed={isCollapsed} />
       </div>
 
       {/* Navigation List */}
-      <nav id="sidebar-nav" className="flex-1 overflow-y-auto px-2 py-2 space-y-5 custom-scrollbar">
+      <nav id="sidebar-nav" className="flex-1 overflow-y-auto px-2 py-3 space-y-4 custom-scrollbar">
         {visibleSections.map((section) => (
           <div key={section.title} className="space-y-1">
             {!isCollapsed ? (
-              <h3 className="px-2 text-[10px] font-bold text-muted-foreground/50 uppercase tracking-[0.2em] mb-2 transition-opacity duration-300">
+              <h3 className="px-2 pb-1 text-xs font-medium text-sidebar-foreground/70">
                 {section.title}
               </h3>
             ) : (
-              <div className="h-px bg-sidebar-border/80 mx-2 my-4" />
+              <div className="mx-2 my-3 h-px bg-sidebar-border" />
             )}
 
             {section.items.map((item) => {
@@ -149,29 +149,24 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile }: Sideba
                   to={item.route}
                   onClick={handleNavClick}
                   className={cn(
-                    "w-full flex items-center rounded-xl group text-left transition-all duration-200 border cursor-pointer",
-                    isCollapsed ? "justify-center px-0 py-2.5" : "gap-3 px-2.5 py-2",
+                    "group flex w-full items-center rounded-md text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring cursor-pointer",
+                    isCollapsed ? "justify-center p-2" : "gap-2.5 px-2 py-1.5",
                     isActive
-                      ? "bg-primary/12 text-primary border-primary/25 font-semibold shadow-2xs"
-                      : "border-transparent text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/60"
+                      ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground"
                   )}
                   title={isCollapsed ? `${item.name}${item.shortcut ? ` (${item.shortcut})` : ""}` : undefined}
                 >
                   <Icon
                     className={cn(
-                      "w-4 h-4 shrink-0 transition-colors",
+                      "size-4 shrink-0",
                       isActive
-                        ? "text-primary"
-                        : "text-sidebar-foreground/70 group-hover:text-sidebar-foreground"
+                        ? "text-sidebar-primary"
+                        : "text-sidebar-foreground/60 group-hover:text-sidebar-accent-foreground"
                     )}
                   />
                   {!isCollapsed && (
-                    <span className="text-sm font-medium truncate transition-opacity duration-200">
-                      {item.name}
-                    </span>
-                  )}
-                  {isActive && !isCollapsed && (
-                    <ChevronRight className="w-3.5 h-3.5 ml-auto text-primary/70 shrink-0 transition-opacity duration-200" />
+                    <span className="truncate">{item.name}</span>
                   )}
                 </Link>
               );

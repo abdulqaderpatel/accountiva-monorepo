@@ -106,9 +106,9 @@ export const StickyPageHeader: React.FC<StickyPageHeaderProps> = ({
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-20 w-full transition-[background-color,border-color,box-shadow] duration-200 select-none py-3.5 md:py-4",
+        "sticky top-0 z-20 w-full transition-[background-color,border-color] duration-200 select-none py-4 md:py-5",
         isScrolled
-          ? "bg-background/85 dark:bg-background/90 backdrop-blur-md border-b border-border shadow-2xs"
+          ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border"
           : "bg-transparent border-b border-transparent",
         className
       )}
@@ -124,19 +124,17 @@ export const StickyPageHeader: React.FC<StickyPageHeaderProps> = ({
         {left ? (
           left
         ) : (
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             {Icon && (
-              <div
-                className="size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-2xs"
-              >
-                <Icon className="size-5" />
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground">
+                <Icon className="size-4" />
               </div>
             )}
 
             <div className="space-y-0.5 min-w-0">
-              <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
                 {title && (
-                  <h1 className="ui-page-title text-2xl md:text-3xl font-bold tracking-tight text-foreground truncate">
+                  <h1 className="text-2xl font-semibold tracking-tight text-foreground truncate">
                     {title}
                   </h1>
                 )}
@@ -145,7 +143,7 @@ export const StickyPageHeader: React.FC<StickyPageHeaderProps> = ({
               </div>
 
               {subtitle && (
-                <p className="ui-page-description text-xs md:text-sm text-muted-foreground truncate">
+                <p className="text-sm text-muted-foreground truncate">
                   {subtitle}
                 </p>
               )}
@@ -155,7 +153,7 @@ export const StickyPageHeader: React.FC<StickyPageHeaderProps> = ({
 
         {/* Right side (Actions buttons) */}
         {actions && (
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {actions}
           </div>
         )}

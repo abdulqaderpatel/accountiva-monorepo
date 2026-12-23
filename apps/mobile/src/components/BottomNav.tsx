@@ -58,7 +58,7 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
             styles.label,
             {
               color: currentScreen === 'dashboard' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'dashboard' ? '700' : '500',
+              fontWeight: currentScreen === 'dashboard' ? '600' : '400',
             },
           ]}
         >
@@ -81,7 +81,7 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
             styles.label,
             {
               color: currentScreen === 'invoices' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'invoices' ? '700' : '500',
+              fontWeight: currentScreen === 'invoices' ? '600' : '400',
             },
           ]}
         >
@@ -95,13 +95,12 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
           styles.centerButton,
           {
             backgroundColor: colors.primary,
-            borderColor: colors.background,
           },
         ]}
         onPress={() => onSelectScreen('create_invoice')}
         activeOpacity={0.8}
       >
-        <Plus size={24} color={colors.primaryForeground} strokeWidth={2.5} />
+        <Plus size={20} color={colors.primaryForeground} strokeWidth={2.25} />
       </TouchableOpacity>
 
       {/* Customers */}
@@ -119,7 +118,7 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
             styles.label,
             {
               color: currentScreen === 'customers' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'customers' ? '700' : '500',
+              fontWeight: currentScreen === 'customers' ? '600' : '400',
             },
           ]}
         >
@@ -142,7 +141,7 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
             styles.label,
             {
               color: currentScreen === 'settings' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'settings' ? '700' : '500',
+              fontWeight: currentScreen === 'settings' ? '600' : '400',
             },
           ]}
         >
@@ -156,7 +155,7 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    height: 64,
+    height: 60,
     borderTopWidth: 1,
     alignItems: 'center',
     justifyContent: 'space-around',
@@ -166,26 +165,21 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
+    paddingVertical: 6,
   },
   label: {
-    fontSize: 10,
-    marginTop: 4,
-    fontFamily: fonts.semiBold,
+    fontSize: 11,
+    marginTop: 3,
+    fontFamily: fonts.medium,
   },
   centerButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    borderWidth: 3,
+    width: 40,
+    height: 40,
+    borderRadius: 8,
+    borderWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 5,
-    elevation: 4,
+    marginHorizontal: 4,
   },
 });
 

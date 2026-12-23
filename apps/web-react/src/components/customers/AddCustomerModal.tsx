@@ -290,12 +290,12 @@ export function AddCustomerModal({
       header={
         <div className="shrink-0 border-b border-border bg-background">
           {/* Header Title Bar */}
-          <div className="px-6 py-5 flex items-center justify-between">
+          <div className="px-6 py-4 flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-foreground">
+              <h2 className="text-lg font-semibold leading-none tracking-tight text-foreground">
                 {customer ? "Edit Customer" : "New Customer"}
               </h2>
-              <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-0.5">
+              <p className="text-sm text-muted-foreground mt-1">
                 {customer ? "Update customer billing details" : "Record a new business or consumer client"}
               </p>
             </div>
@@ -303,74 +303,37 @@ export function AddCustomerModal({
               type="button"
               aria-label="Close dialog"
               onClick={onClose}
-              className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer"
+              className="rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring cursor-pointer"
             >
-              <X className="size-5" />
+              <X className="size-4" />
             </button>
           </div>
 
           {/* Form Tabs Bar */}
-          <div className="px-6 border-t border-border bg-muted/10 flex gap-2 overflow-x-auto py-1">
-            <button
-              type="button"
-              onClick={() => setActiveTab("contact")}
-              className={cn(
-                "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all whitespace-nowrap cursor-pointer",
-                activeTab === "contact"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Primary Details
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("address")}
-              className={cn(
-                "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all whitespace-nowrap cursor-pointer",
-                activeTab === "address"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Addresses
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("accounting")}
-              className={cn(
-                "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all whitespace-nowrap cursor-pointer",
-                activeTab === "accounting"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Tax & Accounting
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("notes")}
-              className={cn(
-                "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all whitespace-nowrap cursor-pointer",
-                activeTab === "notes"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Notes
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("custom-fields")}
-              className={cn(
-                "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all whitespace-nowrap cursor-pointer",
-                activeTab === "custom-fields"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Custom Fields
-            </button>
+          <div className="px-6 border-t border-border flex gap-4 overflow-x-auto">
+            {(
+              [
+                { id: "contact", label: "Primary Details" },
+                { id: "address", label: "Addresses" },
+                { id: "accounting", label: "Tax & Accounting" },
+                { id: "notes", label: "Notes" },
+                { id: "custom-fields", label: "Custom Fields" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={cn(
+                  "py-2.5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer -mb-px",
+                  activeTab === tab.id
+                    ? "border-foreground text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
       }
@@ -401,76 +364,70 @@ export function AddCustomerModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* TAB 1: Primary Details */}
         {activeTab === "contact" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
+          <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="custCode" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                Customer Code
-              </Label>
+              <Label htmlFor="custCode">Customer Code</Label>
               <Input
                 id="custCode"
                 value={customerCode}
                 onChange={(e) => setCustomerCode(e.target.value.toUpperCase())}
                 placeholder="Auto-generated"
-                className="h-11 rounded-xl font-mono uppercase"
+                className="uppercase tabular-nums"
               />
-              <p className="text-[10px] text-muted-foreground ml-1">
+              <p className="text-xs text-muted-foreground">
                 Leave blank to use the next configured sequence number.
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="custName" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+              <Label htmlFor="custName">
                 Customer Name <span className="text-destructive">*</span>
               </Label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                 <Input
                   id="custName"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Acme Corporation or John Doe"
-                  className={cn("h-11 rounded-xl pl-10", errors.name && "border-destructive")}
+                  className={cn("pl-9", errors.name && "border-destructive")}
                   required
                 />
               </div>
               {errors.name && (
-                <p className="text-[10px] text-destructive font-semibold mt-1">{errors.name}</p>
+                <p className="text-xs text-destructive">{errors.name}</p>
               )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="custEmail" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Email Address
-                </Label>
+                <Label htmlFor="custEmail">Email Address</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                   <Input
                     id="custEmail"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="billing@company.com"
-                    className={cn("h-11 rounded-xl pl-10", errors.email && "border-destructive")}
+                    className={cn("pl-9", errors.email && "border-destructive")}
                   />
                 </div>
                 {errors.email && (
-                  <p className="text-[10px] text-destructive font-semibold mt-1">{errors.email}</p>
+                  <p className="text-xs text-destructive">{errors.email}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="custPhone" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Phone Number
-                </Label>
+                <Label htmlFor="custPhone">Phone Number</Label>
                 <div className="relative">
-                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                   <Input
                     id="custPhone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="h-11 rounded-xl pl-10"
+                    className="pl-9"
                   />
                 </div>
               </div>
@@ -478,33 +435,29 @@ export function AddCustomerModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="custCompany" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Company / Organization
-                </Label>
+                <Label htmlFor="custCompany">Company / Organization</Label>
                 <div className="relative">
-                  <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                   <Input
                     id="custCompany"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Legal trade name"
-                    className="h-11 rounded-xl pl-10"
+                    className="pl-9"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="custWebsite" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Website
-                </Label>
+                <Label htmlFor="custWebsite">Website</Label>
                 <div className="relative">
-                  <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Globe className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                   <Input
                     id="custWebsite"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     placeholder="https://company.com"
-                    className="h-11 rounded-xl pl-10"
+                    className="pl-9"
                   />
                 </div>
               </div>
@@ -514,33 +467,28 @@ export function AddCustomerModal({
 
         {/* TAB 2: Addresses */}
         {activeTab === "address" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
+          <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="custBilling" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                Billing Address
-              </Label>
+              <Label htmlFor="custBilling">Billing Address</Label>
               <Textarea
                 id="custBilling"
                 rows={3}
                 value={billingAddress}
                 onChange={(e) => setBillingAddress(e.target.value)}
                 placeholder="Street address, building, suite, city, postal code..."
-                className="text-xs font-sans leading-relaxed"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="custShipping" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Shipping Address
-                </Label>
+                <Label htmlFor="custShipping">Shipping Address</Label>
                 <button
                   type="button"
                   onClick={copyBillingToShipping}
-                  className="text-xs text-primary font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-medium text-foreground underline-offset-4 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="size-3" />
-                  <span>Copy from Billing</span>
+                  <span>Copy from billing</span>
                 </button>
               </div>
               <Textarea
@@ -549,7 +497,6 @@ export function AddCustomerModal({
                 value={shippingAddress}
                 onChange={(e) => setShippingAddress(e.target.value)}
                 placeholder="Delivery address for physical orders and items..."
-                className="text-xs font-sans leading-relaxed"
               />
             </div>
           </div>
@@ -557,11 +504,9 @@ export function AddCustomerModal({
 
         {/* TAB 3: Tax & Accounting */}
         {activeTab === "accounting" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
+          <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                GST Treatment
-              </Label>
+              <Label>GST Treatment</Label>
               <GstTreatmentSelect
                 value={gstTreatment}
                 onChange={setGstTreatment}
@@ -571,18 +516,16 @@ export function AddCustomerModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="custGst" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                    GSTIN / Tax ID
-                  </Label>
+                  <Label htmlFor="custGst">GSTIN / Tax ID</Label>
                   {gstNumber.trim().length >= 15 && (
                     <button
                       type="button"
                       onClick={handleFetchGstin}
                       disabled={isFetchingGst}
-                      className="text-xs text-primary font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-medium text-foreground underline-offset-4 hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       {isFetchingGst ? <Spinner className="size-3" /> : <Search className="size-3" />}
-                      <span>Verify & Fill</span>
+                      <span>Verify &amp; fill</span>
                     </button>
                   )}
                 </div>
@@ -591,21 +534,19 @@ export function AddCustomerModal({
                   value={gstNumber}
                   onChange={(e) => handleGstChange(e.target.value)}
                   placeholder="27AAAAA0000A1Z5"
-                  className="h-11 rounded-xl font-mono uppercase"
+                  className="uppercase tabular-nums"
                   maxLength={15}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="custPan" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  PAN
-                </Label>
+                <Label htmlFor="custPan">PAN</Label>
                 <Input
                   id="custPan"
                   value={pan}
                   onChange={(e) => handlePanInput(e.target.value)}
                   placeholder="AAAAA0000A"
-                  className="h-11 rounded-xl font-mono uppercase"
+                  className="uppercase tabular-nums"
                   maxLength={10}
                 />
               </div>
@@ -613,9 +554,7 @@ export function AddCustomerModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Payment Terms
-                </Label>
+                <Label>Payment Terms</Label>
                 <Select
                   value={paymentTerms}
                   onChange={setPaymentTerms}
@@ -624,9 +563,7 @@ export function AddCustomerModal({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                  Currency
-                </Label>
+                <Label>Currency</Label>
                 <Select
                   value={currency}
                   onChange={setCurrency}
@@ -636,16 +573,14 @@ export function AddCustomerModal({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="custOpeningBalance" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                Opening Balance ({currency})
-              </Label>
+              <Label htmlFor="custOpeningBalance">Opening Balance ({currency})</Label>
               <Input
                 id="custOpeningBalance"
                 type="number"
                 value={openingBalance}
                 onChange={(e) => setOpeningBalance(e.target.value)}
                 placeholder="0.00"
-                className="h-11 rounded-xl font-mono"
+                className="tabular-nums"
               />
             </div>
           </div>
@@ -653,18 +588,15 @@ export function AddCustomerModal({
 
         {/* TAB 4: Notes */}
         {activeTab === "notes" && (
-          <div className="space-y-4 animate-in fade-in duration-200">
+          <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="custNotes" className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                Private Internal Notes
-              </Label>
+              <Label htmlFor="custNotes">Private Internal Notes</Label>
               <Textarea
                 id="custNotes"
                 rows={6}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Private notes visible only to organization members (payment habits, contact preferences, special terms)..."
-                className="text-xs font-sans leading-relaxed"
               />
             </div>
           </div>

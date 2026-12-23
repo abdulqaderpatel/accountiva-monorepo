@@ -42,7 +42,7 @@ export function AppLayout() {
           onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
           onCloseMobile={() => setIsCollapsed(true)}
         />
-        <main className="flex-1 pl-20 md:pl-0 overflow-y-auto bg-background custom-scrollbar flex flex-col scroll-pb-36 print:overflow-visible print:h-auto print:bg-white print:pl-0">
+        <main className="flex-1 pl-16 md:pl-0 overflow-y-auto bg-background custom-scrollbar flex flex-col scroll-pb-36 print:overflow-visible print:h-auto print:bg-white print:pl-0">
           <Outlet />
         </main>
       </div>

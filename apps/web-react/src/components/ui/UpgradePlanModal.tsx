@@ -118,84 +118,84 @@ export function UpgradePlanModal({
 
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
-      <DialogContent className="sm:max-w-[480px] p-0 overflow-hidden bg-card border border-border/60 rounded-3xl">
+      <DialogContent className="sm:max-w-[460px] p-0 overflow-hidden gap-0">
         {/* Header Section */}
-        <div className="relative bg-muted/20 p-8 text-center border-b border-border/40">
-          <div className="size-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto text-primary mb-4 border border-primary/20">
-            <Lock className="size-6" />
+        <div className="border-b border-border bg-muted/30 p-6 text-center">
+          <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-lg border border-border bg-background text-foreground">
+            <Lock className="size-5" />
           </div>
 
-          <DialogTitle className="text-2xl font-black tracking-tight text-foreground mb-1">
+          <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
             {title || "Upgrade to Accountiva Pro"}
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
+          <DialogDescription className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
             {defaultDescription}
           </DialogDescription>
         </div>
 
         {/* Feature List Section */}
-        <div className="p-8 space-y-6">
-          <div className="space-y-4">
-            <h4 className="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
-              What's Included in Pro
+        <div className="space-y-5 p-6">
+          <div className="space-y-3">
+            <h4 className="text-xs font-medium text-muted-foreground">
+              What&apos;s included in Pro
             </h4>
 
-            <div className="flex items-start gap-3">
-              <div className="p-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                <Check className="size-3.5 font-bold" />
+            <div className="flex items-start gap-2.5">
+              <div className="mt-0.5 rounded-full bg-success/10 p-0.5 text-success">
+                <Check className="size-3.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Multi-User Collaboration</p>
-                <p className="text-[10px] text-muted-foreground">Invite team members with role-based and granular permissions</p>
+                <p className="text-sm font-medium text-foreground">Multi-User Collaboration</p>
+                <p className="text-xs text-muted-foreground">Invite team members with role-based and granular permissions</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="p-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                <Check className="size-3.5 font-bold" />
+            <div className="flex items-start gap-2.5">
+              <div className="mt-0.5 rounded-full bg-success/10 p-0.5 text-success">
+                <Check className="size-3.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Remove Watermark &amp; Custom Branding</p>
-                <p className="text-[10px] text-muted-foreground">Send white-labeled invoices with your company logos and colors</p>
+                <p className="text-sm font-medium text-foreground">Remove Watermark &amp; Custom Branding</p>
+                <p className="text-xs text-muted-foreground">Send white-labeled invoices with your company logos and colors</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="p-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                <Check className="size-3.5 font-bold" />
+            <div className="flex items-start gap-2.5">
+              <div className="mt-0.5 rounded-full bg-success/10 p-0.5 text-success">
+                <Check className="size-3.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Automated GST Verification</p>
-                <p className="text-[10px] text-muted-foreground">Live business name and PAN auto-extraction from GSTIN numbers</p>
+                <p className="text-sm font-medium text-foreground">Automated GST Verification</p>
+                <p className="text-xs text-muted-foreground">Live business name and PAN auto-extraction from GSTIN numbers</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="p-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                <Check className="size-3.5 font-bold" />
+            <div className="flex items-start gap-2.5">
+              <div className="mt-0.5 rounded-full bg-success/10 p-0.5 text-success">
+                <Check className="size-3.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Unlimited Custom Fields</p>
-                <p className="text-[10px] text-muted-foreground">Tailor documents and invoices with custom drop-downs, dates, and text</p>
+                <p className="text-sm font-medium text-foreground">Unlimited Custom Fields</p>
+                <p className="text-xs text-muted-foreground">Tailor documents and invoices with custom drop-downs, dates, and text</p>
               </div>
             </div>
           </div>
 
           {/* Price Banner */}
-          <div className="bg-muted/30 border border-border/50 rounded-2xl p-4 flex items-center justify-between">
+          <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 p-4">
             <div>
-              <span className="text-[9px] font-extrabold uppercase tracking-widest text-muted-foreground block mb-0.5">
+              <span className="block text-xs font-medium text-muted-foreground">
                 Pro Plan
               </span>
-              <span className="text-lg font-black text-foreground">
+              <span className="text-xl font-semibold tabular-nums text-foreground">
                 ₹199{" "}
-                <span className="text-[10px] font-medium text-muted-foreground">
+                <span className="text-sm font-normal text-muted-foreground">
                   / month
                 </span>
               </span>
             </div>
-            <span className="text-[9px] font-bold text-primary bg-primary/10 px-2 py-1 rounded-lg uppercase tracking-wider border border-primary/20">
-              Save 20% on Annual
+            <span className="rounded-md border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+              Save 20% annually
             </span>
           </div>
 
@@ -204,7 +204,7 @@ export function UpgradePlanModal({
             <Button
               disabled={isUpgrading}
               onClick={handleUpgrade}
-              className="w-full h-11 rounded-2xl font-bold uppercase tracking-widest text-[10px] gap-2 cursor-pointer shadow-sm"
+              className="w-full"
             >
               {isUpgrading ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -217,7 +217,7 @@ export function UpgradePlanModal({
             <Button
               variant="outline"
               onClick={handleViewPlans}
-              className="w-full h-11 rounded-2xl font-bold uppercase tracking-widest text-[10px] border-border/60 hover:bg-muted cursor-pointer"
+              className="w-full"
             >
               Compare All Plans
             </Button>

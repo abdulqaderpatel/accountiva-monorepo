@@ -209,7 +209,7 @@ export function ReportsScreen({ onNavigate }: ReportsScreenProps) {
                     styles.tabChipText,
                     {
                       color: isSelected ? colors.primaryForeground : colors.mutedForeground,
-                      fontWeight: isSelected ? '700' : '500',
+                      fontWeight: isSelected ? '600' : '500',
                     },
                   ]}
                 >
@@ -479,13 +479,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 18,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    letterSpacing: -0.3,
   },
   subtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
-    marginTop: 1,
+    marginTop: 2,
   },
   shareBtn: {
     flexDirection: 'row',
@@ -498,8 +499,8 @@ const styles = StyleSheet.create({
   },
   shareBtnText: {
     fontSize: 12,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   tabWrapper: {
     paddingVertical: 10,
@@ -513,7 +514,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 20,
+    borderRadius: 8,
     borderWidth: 1,
   },
   tabChipText: {
@@ -537,14 +538,16 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   heroLabel: {
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    textTransform: 'uppercase',
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   heroAmount: {
     fontSize: 24,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
+    letterSpacing: -0.5,
   },
   heroMetaRow: {
     flexDirection: 'row',
@@ -559,11 +562,12 @@ const styles = StyleSheet.create({
   },
   metaBadgeText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   metaSub: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
   },
   twoColRow: {
@@ -575,25 +579,24 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.medium,
   },
   statValue: {
     fontSize: 15,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   statSub: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
   sectionTitle: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
     marginTop: 4,
   },
   breakdownRow: {
@@ -603,8 +606,8 @@ const styles = StyleSheet.create({
   },
   breakdownTitle: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   divider: {
     height: 1,

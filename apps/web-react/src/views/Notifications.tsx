@@ -118,25 +118,25 @@ export function Notifications() {
   const getSeverityStyle = (severity: string) => {
     switch (severity) {
       case "error":
-        return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20";
+        return "bg-destructive/10 text-destructive border-destructive/20";
       case "warning":
-        return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
+        return "bg-warning/10 text-warning border-warning/20";
       case "success":
-        return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
+        return "bg-success/10 text-success border-success/20";
       default:
-        return "bg-primary/10 text-primary border-primary/20";
+        return "bg-muted text-foreground border-border";
     }
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 space-y-6 max-w-5xl mx-auto w-full">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Notification Center
           </h1>
-          <p className="text-xs text-muted-foreground font-medium">
+          <p className="text-sm text-muted-foreground">
             {unreadCount} unread &middot; {notifications.length} total
           </p>
         </div>
@@ -148,9 +148,8 @@ export function Notifications() {
               size="sm"
               onClick={handleMarkAllRead}
               disabled={markAllReadMutation.isPending}
-              className="gap-2 font-semibold text-xs"
             >
-              <Check className="size-3.5" />
+              <Check className="size-4" />
               <span>Mark all as read</span>
             </Button>
           )}
@@ -159,7 +158,6 @@ export function Notifications() {
             <Button
               variant="outline"
               size="icon-sm"
-              className="text-muted-foreground hover:text-foreground"
               title="Notification Settings"
             >
               <Settings className="size-4" />
@@ -169,7 +167,7 @@ export function Notifications() {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-6 border-b border-border/60 pb-px">
+      <div className="flex items-center gap-6 border-b border-border pb-px">
         {[
           { id: "all" as FilterTab, label: "All", count: notifications.length },
           { id: "activity" as FilterTab, label: "Activity", count: activityCount },
@@ -180,16 +178,16 @@ export function Notifications() {
             type="button"
             onClick={() => setActiveFilter(id)}
             className={cn(
-              "pb-3 text-xs font-bold transition-all relative flex items-center gap-2 cursor-pointer",
+              "pb-2.5 text-sm font-medium transition-colors relative flex items-center gap-2 cursor-pointer",
               activeFilter === id
-                ? "text-primary border-b-2 border-primary -mb-px"
+                ? "text-foreground border-b-2 border-primary -mb-px"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
             <span>{label}</span>
             <span
               className={cn(
-                "text-[10px] px-1.5 py-0.5 rounded-full font-bold",
+                "text-xs px-1.5 py-0.5 rounded-full font-medium tabular-nums",
                 activeFilter === id
                   ? "bg-primary/10 text-primary"
                   : "bg-muted text-muted-foreground"
@@ -205,22 +203,16 @@ export function Notifications() {
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3">
           <Spinner size="lg" />
-          <p className="text-xs text-muted-foreground font-medium">Loading notifications...</p>
+          <p className="text-sm text-muted-foreground">Loading notifications...</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center space-y-4 max-w-sm mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-muted/40 border border-border/60 flex items-center justify-center mx-auto text-muted-foreground">
-            <Bell className="size-6" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">All caught up!</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              No new notifications under this filter.
-            </p>
-          </div>
-        </div>
+        <EmptyState
+          icon={Bell}
+          title="All caught up"
+          description="No new notifications under this filter."
+        />
       ) : (
-        <div className="border border-border/60 divide-y divide-border/40 bg-card/60 backdrop-blur-sm rounded-2xl overflow-hidden shadow-2xs">
+        <div className="border border-border divide-y divide-border bg-card rounded-lg overflow-hidden shadow-xs">
           {filtered.map((notif) => {
             const Icon = getCategoryIcon(notif.category);
             const severityStyle = getSeverityStyle(notif.severity);
@@ -232,14 +224,14 @@ export function Notifications() {
                 className={cn(
                   "flex items-center gap-4 px-5 py-3.5 transition-colors cursor-pointer",
                   !notif.is_read
-                    ? "bg-primary/[0.03] hover:bg-muted/50"
-                    : "hover:bg-muted/30 opacity-85"
+                    ? "bg-muted/30 hover:bg-muted/50"
+                    : "hover:bg-muted/30 opacity-80"
                 )}
               >
                 {/* Category Icon */}
                 <div
                   className={cn(
-                    "size-9 rounded-xl border flex items-center justify-center shrink-0",
+                    "size-9 rounded-md border flex items-center justify-center shrink-0",
                     severityStyle
                   )}
                 >

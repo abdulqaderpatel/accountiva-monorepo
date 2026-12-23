@@ -184,8 +184,8 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
               {/* Document Banner / Header according to Template */}
               {selectedTemplate === 'modern' && (
                 <View style={[styles.modernTopBand, { backgroundColor: colors.primary }]}>
-                  <Text style={styles.modernTopBandText}>INVOICE</Text>
-                  <Text style={styles.modernTopBandSub}>{invoiceNum}</Text>
+                  <Text style={[styles.modernTopBandText, { color: colors.primaryForeground }]}>INVOICE</Text>
+                  <Text style={[styles.modernTopBandSub, { color: colors.primaryForeground }]}>{invoiceNum}</Text>
                 </View>
               )}
 
@@ -396,7 +396,7 @@ export function InvoicePreviewModal({ visible, invoice, onClose }: InvoicePrevie
               style={{ flex: 1, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' }}
             >
               <Share2 size={16} color={colors.primaryForeground} />
-              <Text style={{ color: colors.primaryForeground, fontWeight: '700', fontFamily: fonts.semiBold }}>
+              <Text style={{ color: colors.primaryForeground, fontWeight: '500', fontFamily: fonts.medium }}>
                 Share Formatted Invoice
               </Text>
             </Button>
@@ -414,8 +414,8 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
     borderWidth: 1,
     height: '92%',
   },
@@ -429,11 +429,11 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   headerSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -454,28 +454,28 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   templatePill: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 20,
+    borderRadius: 8,
     borderWidth: 1,
   },
   templatePillText: {
-    fontSize: 11,
-    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    fontFamily: fonts.medium,
   },
   previewCanvas: {
     padding: 16,
     paddingBottom: 24,
   },
   paperDocument: {
-    borderRadius: 16,
+    borderRadius: 12,
     borderWidth: 1,
     padding: 18,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
   },
   docStandard: {},
   docModern: {
@@ -493,24 +493,23 @@ const styles = StyleSheet.create({
     marginTop: -18,
     paddingHorizontal: 18,
     paddingVertical: 12,
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 15,
+    borderTopLeftRadius: 11,
+    borderTopRightRadius: 11,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
   },
   modernTopBandText: {
-    color: '#fff',
-    fontWeight: '900',
-    letterSpacing: 2,
+    fontWeight: '700',
+    letterSpacing: 1.5,
     fontSize: 13,
-    fontFamily: fonts.display,
+    fontFamily: fonts.bold,
   },
   modernTopBandSub: {
-    color: '#fff',
     fontSize: 12,
     fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   docHeaderRow: {
     flexDirection: 'row',
@@ -519,8 +518,8 @@ const styles = StyleSheet.create({
   },
   docOrgName: {
     fontSize: 17,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   docOrgSub: {
     fontSize: 11,
@@ -529,14 +528,15 @@ const styles = StyleSheet.create({
   },
   docTypeHeading: {
     fontSize: 14,
-    fontWeight: '900',
-    letterSpacing: 1.5,
-    fontFamily: fonts.display,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    fontFamily: fonts.bold,
   },
   docNumberText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
     marginTop: 2,
   },
   docDivider: {
@@ -548,9 +548,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   docSectionLabel: {
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 1,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 0.5,
     fontFamily: fonts.semiBold,
     marginBottom: 3,
   },
@@ -678,13 +678,14 @@ const styles = StyleSheet.create({
   },
   grandTotalLabel: {
     fontSize: 13,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   grandTotalValue: {
     fontSize: 15,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   docFooterBox: {
     marginTop: 16,

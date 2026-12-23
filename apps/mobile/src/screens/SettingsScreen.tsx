@@ -37,6 +37,7 @@ import {
   TrendingUp,
 } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { accentPalettes, AccentName } from '../theme/colors';
 import { useAuth, MobileOrganization } from '../context/AuthContext';
 import { toast, confirm } from '../context/FeedbackContext';
 import { Card } from '../components/ui/Card';
@@ -53,7 +54,7 @@ interface SettingsScreenProps {
 }
 
 export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
-  const { colors, isDark, toggleTheme } = useTheme();
+  const { colors, isDark, toggleTheme, accent, setAccent } = useTheme();
   const {
     user,
     currentOrg,
@@ -422,9 +423,58 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
             <Switch
               value={isDark}
               onValueChange={toggleTheme}
-              trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor={isDark ? colors.primaryForeground : colors.card}
+              trackColor={{ false: colors.input, true: colors.primary }}
+              thumbColor={isDark ? colors.primaryForeground : colors.background}
             />
+          </View>
+
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+          <View style={{ gap: 10 }}>
+            <View>
+              <Text style={[styles.rowLabel, { color: colors.foreground }]}>Accent Color</Text>
+              <Text style={[styles.rowSub, { color: colors.mutedForeground }]}>
+                Matches the shadcn Neutral accent palette on web
+              </Text>
+            </View>
+            <View style={styles.accentGrid}>
+              {(Object.keys(accentPalettes) as AccentName[]).map((key) => {
+                const pal = accentPalettes[key];
+                const isSelected = accent === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    onPress={() => setAccent(key)}
+                    activeOpacity={0.75}
+                    style={[
+                      styles.accentChip,
+                      {
+                        backgroundColor: isSelected ? colors.accent : colors.background,
+                        borderColor: isSelected ? colors.foreground : colors.border,
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.accentSwatch,
+                        {
+                          backgroundColor: key === 'neutral' ? colors.foreground : pal.swatch,
+                        },
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        styles.accentLabel,
+                        { color: colors.foreground },
+                      ]}
+                    >
+                      {pal.label}
+                    </Text>
+                    {isSelected && <Check size={13} color={colors.foreground} />}
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
         </Card>
 
@@ -492,7 +542,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
 
         {/* Sign Out Action */}
         <TouchableOpacity
-          style={[styles.logoutBtn, { borderColor: colors.destructive + '40', backgroundColor: colors.destructive + '10' }]}
+          style={[styles.logoutBtn, { borderColor: colors.destructiveBorder, backgroundColor: colors.destructiveBg }]}
           onPress={handleLogout}
           activeOpacity={0.7}
         >
@@ -618,11 +668,11 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 18,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   subTitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -632,12 +682,34 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   sectionTitle: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
     marginTop: 6,
+  },
+  accentGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  accentChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 8,
+    borderWidth: 1,
+  },
+  accentSwatch: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  },
+  accentLabel: {
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   card: {
     padding: 14,
@@ -648,24 +720,24 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   orgAvatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
+    width: 40,
+    height: 40,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
   orgAvatarText: {
-    fontSize: 18,
-    fontWeight: '800',
-    fontFamily: fonts.bold,
+    fontSize: 16,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   orgName: {
     fontSize: 14,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   orgCurrency: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -680,27 +752,27 @@ const styles = StyleSheet.create({
   orgActionBtn: {
     flex: 1.3,
     height: 38,
-    borderRadius: 10,
+    borderRadius: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
   orgActionBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   orgActionBtnSecondary: {
     flex: 1,
     height: 38,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   orgActionBtnTextSecondary: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
+    fontWeight: '500',
     fontFamily: fonts.medium,
   },
   shortcutsGrid: {
@@ -719,8 +791,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   shortcutText: {
-    fontSize: 11,
-    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    fontFamily: fonts.medium,
   },
   shortcutDivider: {
     width: 1,
@@ -746,12 +818,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   rowLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontSize: 14,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   rowSub: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -765,30 +837,30 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
-    height: 46,
+    borderRadius: 8,
+    height: 42,
     borderWidth: 1,
     marginTop: 8,
   },
   logoutText: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   appVersion: {
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 12,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
   },
   modalSheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
     borderWidth: 1,
     paddingBottom: 24,
   },
@@ -802,8 +874,8 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   modalBody: {
     padding: 16,
@@ -813,15 +885,14 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   fieldLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   input: {
-    height: 44,
+    height: 42,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 14,
     fontFamily: fonts.regular,
@@ -829,21 +900,21 @@ const styles = StyleSheet.create({
   currencyChip: {
     flex: 1,
     paddingVertical: 8,
-    borderRadius: 8,
+    borderRadius: 6,
     borderWidth: 1,
     alignItems: 'center',
   },
   submitBtn: {
-    height: 44,
-    borderRadius: 10,
+    height: 42,
+    borderRadius: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
   },
   submitBtnText: {
-    fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontSize: 14,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
 });

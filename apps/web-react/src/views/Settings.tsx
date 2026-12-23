@@ -224,21 +224,21 @@ export function Settings() {
   return (
     <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 flex flex-col h-full overflow-hidden min-h-0">
       {/* Header (Fixed) */}
-      <div className="pt-4 pb-3 shrink-0">
+      <div className="pt-5 pb-4 shrink-0 border-b border-border">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground font-display">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Settings
           </h1>
-          <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+          <p className="text-sm text-muted-foreground mt-0.5">
             Manage your preferences, account details, and appearance
           </p>
         </div>
       </div>
 
       {/* Body with independent scroll */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden md:gap-8 pt-2 md:pt-4 min-h-0">
+      <div className="flex-1 flex flex-col md:flex-row overflow-hidden md:gap-8 pt-6 min-h-0">
         {/* Sidebar Navigation */}
-        <nav className="shrink-0 flex gap-1 pb-4 md:pb-0 scrollbar-hide md:w-48 lg:w-52 flex-row md:flex-col overflow-x-auto md:overflow-x-visible">
+        <nav className="shrink-0 flex gap-1 pb-3 md:pb-0 scrollbar-hide md:w-52 flex-row md:flex-col md:space-y-0.5 overflow-x-auto md:overflow-x-visible border-b md:border-b-0 border-border">
           {settingsSections.map((section) => {
             const Icon = section.icon;
             const isActive = activeTab === section.id;
@@ -248,53 +248,45 @@ export function Settings() {
                 type="button"
                 onClick={() => setActiveTab(section.id)}
                 className={cn(
-                  "flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all text-left shrink-0 cursor-pointer",
+                  "flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left shrink-0 cursor-pointer",
                   isActive
-                    ? "bg-primary/12 text-primary border border-primary/25 shadow-2xs font-bold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent"
+                    ? "bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 )}
               >
-                <Icon
-                  className={cn(
-                    "size-4 shrink-0 transition-colors",
-                    isActive ? "text-primary" : "text-muted-foreground/70"
-                  )}
-                />
+                <Icon className="size-4 shrink-0" />
                 <span className="whitespace-nowrap">{section.label}</span>
-                {isActive && (
-                  <span className="hidden md:inline-block size-1.5 rounded-full bg-primary shrink-0 ml-auto" />
-                )}
               </button>
             );
           })}
         </nav>
 
         {/* Scrollable Content Area */}
-        <div className="flex-1 overflow-y-auto pb-6 pt-4 md:pt-0 pr-4 -mr-4 min-h-0 custom-scrollbar">
-          <div className="space-y-6">
+        <div className="flex-1 overflow-y-auto pb-8 pt-4 md:pt-0 pr-2 -mr-2 min-h-0 custom-scrollbar">
+          <div className="space-y-6 max-w-3xl">
             {/* Account Section */}
             {activeTab === "Account" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <Card className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/60 bg-card/30">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
+              <div className="space-y-6">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-6 border-b border-border">
+                    <CardTitle className="text-base">
                       Personal Profile
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardDescription>
                       Your identity and contact information across the platform.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="p-6">
                     <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start">
                       {/* Profile Picture Upload */}
-                      <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-muted/20 p-4 lg:flex-col lg:items-center lg:text-center">
+                      <div className="flex items-center gap-4 rounded-lg border border-border bg-muted/30 p-4 lg:flex-col lg:items-center lg:text-center">
                         <button
                           type="button"
                           className="group relative shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card cursor-pointer"
                           aria-label="Upload profile picture"
                           onClick={() => fileInputRef.current?.click()}
                         >
-                          <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border-2 border-border/70 bg-primary/10 text-primary transition-colors group-hover:border-primary/60 shadow-2xs">
+                          <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-foreground transition-colors group-hover:border-foreground/40">
                             {profilePreviewUrl ? (
                               <img
                                 src={profilePreviewUrl}
@@ -302,7 +294,7 @@ export function Settings() {
                                 className="size-full object-cover"
                               />
                             ) : (
-                              <span className="text-2xl font-bold select-none">
+                              <span className="text-2xl font-semibold select-none">
                                 {(fullName.trim().charAt(0) || user?.email?.charAt(0) || "U").toUpperCase()}
                               </span>
                             )}
@@ -310,7 +302,7 @@ export function Settings() {
                               <Camera className="size-5 text-white" />
                             </span>
                           </span>
-                          <span className="absolute -bottom-0.5 -right-0.5 flex size-7 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground shadow-2xs">
+                          <span className="absolute -bottom-0.5 -right-0.5 flex size-7 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground shadow-xs">
                             <Camera className="size-3.5" />
                           </span>
                         </button>
@@ -321,57 +313,55 @@ export function Settings() {
                           accept="image/jpeg,image/png,image/webp"
                           onChange={handleFileChange}
                         />
-                        <div className="min-w-0 space-y-1.5 text-left lg:text-center">
-                          <h4 className="text-sm font-bold text-foreground">Profile Photo</h4>
+                        <div className="min-w-0 space-y-1 text-left lg:text-center">
+                          <h4 className="text-sm font-medium text-foreground">Profile Photo</h4>
                           <p className="text-xs leading-relaxed text-muted-foreground">
                             JPG, PNG or WebP under 5MB.
                           </p>
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline cursor-pointer"
                           >
                             Change photo
                           </button>
                         </div>
                       </div>
 
-                      <div className="grid min-w-0 gap-5 text-left">
+                      <div className="grid min-w-0 gap-4 text-left">
                         <div className="grid gap-1.5">
-                          <Label className="ml-0.5 text-xs font-bold text-foreground">
-                            Public Name <span className="text-destructive ml-0.5">*</span>
+                          <Label>
+                            Public Name <span className="text-destructive">*</span>
                           </Label>
                           <Input
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
                             placeholder="Your full name"
-                            className="h-10 rounded-xl border-border/70 bg-field/90 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-2xs"
                           />
                         </div>
 
                         <div className="grid gap-1.5">
-                          <Label className="ml-0.5 text-xs font-bold text-foreground">
-                            Email Address
-                          </Label>
+                          <Label>Email Address</Label>
                           <div className="relative">
                             <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                             <Input
                               value={user?.email || ""}
                               disabled
-                              className="h-10 cursor-not-allowed rounded-xl border-border/60 bg-muted/40 pl-9 pr-20 text-sm text-muted-foreground disabled:opacity-100 shadow-2xs"
+                              className="cursor-not-allowed bg-muted/50 pl-9 pr-20 text-muted-foreground disabled:opacity-100"
                             />
-                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-success/25 bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">
                               Linked
                             </span>
                           </div>
-                          <p className="text-[11px] text-muted-foreground ml-1">
+                          <p className="text-xs text-muted-foreground">
                             Managed by your authentication provider.
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-end border-t border-border/60 pt-5">
+                        <div className="flex items-center justify-end border-t border-border pt-4">
                           <Button
                             type="button"
+                            size="sm"
                             onClick={() => handleUpdateProfile()}
                             loading={isSavingProfile}
                             disabled={
@@ -379,7 +369,6 @@ export function Settings() {
                               !fullName.trim() ||
                               fullName.trim() === (profile?.full_name || user?.name || "").trim()
                             }
-                            className="h-9 min-w-32 gap-2 rounded-lg px-4 text-xs font-semibold bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 active:scale-[0.99] transition-all cursor-pointer"
                           >
                             <span>{isSavingProfile ? "Saving..." : "Save Changes"}</span>
                           </Button>
@@ -390,19 +379,19 @@ export function Settings() {
                 </Card>
 
                 {/* Record Numbering Card */}
-                <Card className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/60 bg-card/30 text-left">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground flex items-center gap-2">
-                      <Hash className="size-4 text-primary" />
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-6 border-b border-border text-left">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Hash className="size-4 text-muted-foreground" />
                       <span>Record Numbering</span>
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardDescription>
                       Configure automatic serial codes for customers, vendors, and products.
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="p-6 space-y-4">
+                  <CardContent className="p-6 space-y-3">
                     {isLoadingSequences ? (
-                      <div className="text-xs text-muted-foreground font-medium py-4 text-center">
+                      <div className="text-sm text-muted-foreground py-4 text-center">
                         Loading numbering sequences...
                       </div>
                     ) : (
@@ -415,19 +404,19 @@ export function Settings() {
                         return (
                           <div
                             key={sequence.module}
-                            className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_1fr_1fr_auto_auto] gap-3 items-end rounded-xl border border-border/60 bg-muted/20 p-4 hover:border-primary/30 transition-colors text-left"
+                            className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_1fr_1fr_auto_auto] gap-3 items-end rounded-lg border border-border bg-muted/30 p-4 text-left"
                           >
                             <div className="space-y-1">
-                              <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                {sequence.module} Sequence
+                              <Label className="text-xs text-muted-foreground capitalize">
+                                {sequence.module} sequence
                               </Label>
-                              <div className="text-xs text-foreground font-mono font-bold">
+                              <div className="text-sm text-foreground font-medium tabular-nums">
                                 {preview || "Manual only"}
                               </div>
                             </div>
 
                             <div className="space-y-1.5">
-                              <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <Label className="text-xs text-muted-foreground">
                                 Prefix
                               </Label>
                               <Input
@@ -438,12 +427,12 @@ export function Settings() {
                                     prev.map((s, i) => (i === idx ? { ...s, prefix: val } : s))
                                   );
                                 }}
-                                className="h-10 rounded-xl font-mono uppercase bg-field/90 border-border/70 shadow-2xs"
+                                className="uppercase tabular-nums"
                               />
                             </div>
 
                             <div className="space-y-1.5">
-                              <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <Label className="text-xs text-muted-foreground">
                                 Next No.
                               </Label>
                               <Input
@@ -456,12 +445,12 @@ export function Settings() {
                                     prev.map((s, i) => (i === idx ? { ...s, nextNumber: val } : s))
                                   );
                                 }}
-                                className="h-10 rounded-xl font-mono bg-field/90 border-border/70 shadow-2xs"
+                                className="tabular-nums"
                               />
                             </div>
 
                             <div className="space-y-1.5">
-                              <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <Label className="text-xs text-muted-foreground">
                                 Digits
                               </Label>
                               <Input
@@ -475,15 +464,15 @@ export function Settings() {
                                     prev.map((s, i) => (i === idx ? { ...s, padding: val } : s))
                                   );
                                 }}
-                                className="h-10 rounded-xl font-mono bg-field/90 border-border/70 shadow-2xs"
+                                className="tabular-nums"
                               />
                             </div>
 
                             <div className="space-y-1.5">
-                              <Label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <Label className="text-xs text-muted-foreground">
                                 Auto
                               </Label>
-                              <div className="h-10 flex items-center">
+                              <div className="h-9 flex items-center">
                                 <Switch
                                   checked={sequence.enabled}
                                   onCheckedChange={(val) => {
@@ -500,7 +489,6 @@ export function Settings() {
                               onClick={() => handleSaveSequence(sequence)}
                               loading={isSaving}
                               size="sm"
-                              className="h-10 px-4 rounded-xl font-bold uppercase tracking-wider text-[11px] bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 active:scale-[0.99] transition-all cursor-pointer"
                             >
                               <span>{isSaving ? "Saving..." : "Save"}</span>
                             </Button>
@@ -515,24 +503,24 @@ export function Settings() {
 
             {/* Notifications Section */}
             {activeTab === "Notifications" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <Card className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/60 bg-card/30 text-left">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
+              <div className="space-y-6">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-6 border-b border-border text-left">
+                    <CardTitle className="text-base">
                       Notification Preferences
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardDescription>
                       Configure automated reports and digest schedules.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="p-6 space-y-4">
-                    <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/60">
+                    <div className="flex items-center justify-between p-4 rounded-lg bg-muted/30 border border-border">
                       <div className="space-y-0.5 pr-4 text-left">
-                        <Label className="text-xs font-bold text-foreground">
+                        <Label className="text-sm font-medium text-foreground">
                           Weekly Financial Summary Email
                         </Label>
-                        <p className="text-[11px] text-muted-foreground leading-normal">
-                          Receive automated Monday morning summaries of your organization's revenue and invoice statuses.
+                        <p className="text-xs text-muted-foreground leading-normal">
+                          Receive automated Monday morning summaries of your organization&apos;s revenue and invoice statuses.
                         </p>
                       </div>
                       <Switch
@@ -542,19 +530,19 @@ export function Settings() {
                       />
                     </div>
 
-                    <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 rounded-lg border border-border bg-muted/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-0.5 text-left">
-                        <span className="text-xs font-bold text-foreground block">
+                        <span className="text-sm font-medium text-foreground block">
                           In-App Notification Center
                         </span>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Review workspace alerts, role invitations, and real-time updates.
                         </p>
                       </div>
                       <Link to="/notifications">
-                        <Button variant="outline" size="sm" className="gap-1.5 text-xs shrink-0 cursor-pointer">
+                        <Button variant="outline" size="sm" className="shrink-0">
                           <span>Open Notifications</span>
-                          <ArrowRight className="size-3" />
+                          <ArrowRight className="size-3.5" />
                         </Button>
                       </Link>
                     </div>
@@ -565,57 +553,57 @@ export function Settings() {
 
             {/* Display Section */}
             {activeTab === "Display" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <Card className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/60 bg-card/30 text-left">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                      Display & Interface Appearance
+              <div className="space-y-6">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-6 border-b border-border text-left">
+                    <CardTitle className="text-base">
+                      Display &amp; Interface Appearance
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardDescription>
                       Customize how the application looks and feels across your devices.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="p-6 space-y-6 text-left">
-                    {/* Theme Mode Selector with 1:1 Aspect-Video Mockups */}
-                    <div className="space-y-2">
-                      <Label className="text-xs font-bold text-foreground">Theme Mode</Label>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* Theme Mode Selector */}
+                    <div className="space-y-2.5">
+                      <Label>Theme Mode</Label>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {(["light", "dark", "system"] as const).map((t) => (
                           <button
                             key={t}
                             type="button"
                             onClick={() => setTheme(t)}
                             className={cn(
-                              "p-4 rounded-xl border text-left space-y-3 transition-all relative overflow-hidden group shadow-2xs cursor-pointer",
+                              "p-3 rounded-lg border text-left space-y-2.5 transition-colors relative overflow-hidden cursor-pointer",
                               theme === t
-                                ? "border-primary bg-primary/5 shadow-xs"
-                                : "border-border/60 bg-muted/20 hover:border-primary/40"
+                                ? "border-foreground bg-accent"
+                                : "border-border bg-background hover:bg-muted/50"
                             )}
                           >
                             {t === "light" && (
-                              <div className="w-full aspect-video bg-white rounded-lg border border-border flex items-center justify-center shadow-2xs">
-                                <Sun className="size-6 text-foreground" />
+                              <div className="w-full aspect-video bg-white rounded-md border border-border flex items-center justify-center">
+                                <Sun className="size-5 text-neutral-900" />
                               </div>
                             )}
                             {t === "dark" && (
-                              <div className="w-full aspect-video bg-zinc-950 rounded-lg border border-zinc-800 flex items-center justify-center shadow-2xs">
-                                <Moon className="size-6 text-zinc-100" />
+                              <div className="w-full aspect-video bg-neutral-950 rounded-md border border-neutral-800 flex items-center justify-center">
+                                <Moon className="size-5 text-neutral-100" />
                               </div>
                             )}
                             {t === "system" && (
-                              <div className="w-full aspect-video rounded-lg border border-border flex relative overflow-hidden shadow-2xs">
+                              <div className="w-full aspect-video rounded-md border border-border flex relative overflow-hidden">
                                 <div className="flex-1 bg-white" />
-                                <div className="flex-1 bg-zinc-950" />
+                                <div className="flex-1 bg-neutral-950" />
                                 <div className="absolute inset-0 flex items-center justify-center">
-                                  <div className="size-10 rounded-xl bg-card border border-border flex items-center justify-center shadow-none">
-                                    <Laptop className="size-5 text-foreground" />
+                                  <div className="size-9 rounded-md bg-card border border-border flex items-center justify-center">
+                                    <Laptop className="size-4 text-foreground" />
                                   </div>
                                 </div>
                               </div>
                             )}
 
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-xs capitalize">{t}</span>
+                              <span className="font-medium text-sm capitalize">{t}</span>
                               {theme === t && (
                                 <div className="size-4 rounded-full bg-primary flex items-center justify-center">
                                   <div className="size-1.5 rounded-full bg-primary-foreground" />
@@ -627,18 +615,18 @@ export function Settings() {
                       </div>
                     </div>
 
-                    {/* Accent Color Selection Pill */}
-                    <div className="pt-6 border-t border-border/60 space-y-4">
+                    {/* Accent Color Selection */}
+                    <div className="pt-6 border-t border-border space-y-3">
                       <div className="space-y-1">
-                        <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                          <Palette className="size-4 text-primary" />
+                        <Label className="flex items-center gap-1.5">
+                          <Palette className="size-4 text-muted-foreground" />
                           <span>Accent Color</span>
                         </Label>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Choose an accent color that coordinates with your brand identity.
                         </p>
                       </div>
-                      <div className="flex items-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-2xl border border-border/50 bg-muted/20 w-fit">
+                      <div className="inline-flex items-center gap-2.5 p-2 rounded-lg border border-border bg-muted/30">
                         {ACCENT_COLORS.map((color) => (
                           <button
                             key={color.id}
@@ -647,15 +635,15 @@ export function Settings() {
                             aria-label={color.name}
                             onClick={() => setAccentColor(color.id)}
                             className={cn(
-                              "relative flex items-center justify-center size-9 sm:size-10 rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:scale-110 active:scale-95 cursor-pointer shadow-xs",
+                              "relative flex items-center justify-center size-8 rounded-full transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:scale-105 cursor-pointer",
                               accentColor === color.id
-                                ? "ring-2 ring-offset-2 ring-offset-background ring-foreground scale-105 shadow-sm"
+                                ? "ring-2 ring-offset-2 ring-offset-background ring-foreground"
                                 : "opacity-85 hover:opacity-100"
                             )}
                             style={{ backgroundColor: color.colorHex }}
                           >
                             {accentColor === color.id && (
-                              <Check className="size-4 sm:size-4.5 text-white stroke-[3] drop-shadow-xs" />
+                              <Check className="size-4 text-white stroke-[2.5]" />
                             )}
                           </button>
                         ))}
@@ -663,17 +651,17 @@ export function Settings() {
                     </div>
 
                     {/* Language Selection Grid */}
-                    <div className="pt-6 border-t border-border/60 space-y-4">
+                    <div className="pt-6 border-t border-border space-y-3">
                       <div className="space-y-1">
-                        <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                          <Globe className="size-4 text-primary" />
+                        <Label className="flex items-center gap-1.5">
+                          <Globe className="size-4 text-muted-foreground" />
                           <span>Display Language</span>
                         </Label>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Set your preferred language for navigation, labels, and formatting.
                         </p>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md">
                         {[
                           { code: "en", name: "English", flag: "🇺🇸" },
                           { code: "hi", name: "हिन्दी (Hindi)", flag: "🇮🇳" },
@@ -685,18 +673,18 @@ export function Settings() {
                             type="button"
                             onClick={() => handleLanguageChange(lang.code, lang.name)}
                             className={cn(
-                              "flex items-center justify-between p-3 rounded-xl border text-left transition-all relative overflow-hidden group shadow-2xs h-11 cursor-pointer",
+                              "flex items-center justify-between px-3 py-2 rounded-md border text-left transition-colors h-10 cursor-pointer",
                               selectedLanguage === lang.code
-                                ? "border-primary bg-primary/10 shadow-xs"
-                                : "border-border/60 bg-muted/20 hover:border-primary/40"
+                                ? "border-foreground bg-accent"
+                                : "border-border bg-background hover:bg-muted/50"
                             )}
                           >
-                            <div className="flex items-center gap-2.5">
+                            <div className="flex items-center gap-2">
                               <span className="text-sm">{lang.flag}</span>
-                              <span className="font-bold text-xs">{lang.name}</span>
+                              <span className="font-medium text-sm">{lang.name}</span>
                             </div>
                             {selectedLanguage === lang.code && (
-                              <div className="size-4 rounded-full bg-primary flex items-center justify-center shadow-none">
+                              <div className="size-4 rounded-full bg-primary flex items-center justify-center">
                                 <div className="size-1.5 rounded-full bg-primary-foreground" />
                               </div>
                             )}
@@ -711,13 +699,13 @@ export function Settings() {
 
             {/* Security Section */}
             {activeTab === "Security" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <Card className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/60 bg-card/30 text-left">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                      Security & Authentication
+              <div className="space-y-6">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-6 border-b border-border text-left">
+                    <CardTitle className="text-base">
+                      Security &amp; Authentication
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardDescription>
                       Manage password access and account protection settings.
                     </CardDescription>
                   </CardHeader>
@@ -725,14 +713,14 @@ export function Settings() {
                     <Button
                       variant="outline"
                       onClick={() => toast.info("Password reset link sent to your registered email.")}
-                      className="w-full h-10 px-5 rounded-xl border-border/70 hover:bg-muted/50 justify-start font-bold uppercase tracking-wider text-[11px] shadow-none cursor-pointer"
+                      className="w-full justify-start"
                     >
                       Change Password
                     </Button>
                     <Button
                       variant="outline"
                       onClick={() => toast.warning("To delete your account, please contact team support.")}
-                      className="w-full h-10 px-5 rounded-xl border-border/70 justify-start text-destructive hover:text-destructive hover:bg-destructive/10 font-bold uppercase tracking-wider text-[11px] shadow-none cursor-pointer"
+                      className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
                     >
                       Delete Account
                     </Button>

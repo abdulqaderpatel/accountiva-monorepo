@@ -26,24 +26,24 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center p-8 text-center rounded-2xl border border-dashed border-border/80 bg-card/40 my-4",
+        "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card p-8 text-center my-4",
         className
       )}
     >
       {Icon && (
-        <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 shadow-2xs">
-          <Icon className="size-6" />
+        <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+          <Icon className="size-5" />
         </div>
       )}
-      <h3 className="text-base font-bold text-foreground tracking-tight font-display mb-1">
+      <h3 className="mb-1 text-base font-semibold tracking-tight text-foreground">
         {title}
       </h3>
-      <p className="text-xs text-muted-foreground max-w-sm leading-relaxed mb-6">
+      <p className="mb-5 max-w-sm text-sm text-muted-foreground leading-relaxed">
         {description}
       </p>
-      <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {actionLabel && onAction && (
-          <Button size="sm" onClick={onAction} className="font-semibold shadow-xs">
+          <Button size="sm" onClick={onAction}>
             {actionLabel}
           </Button>
         )}

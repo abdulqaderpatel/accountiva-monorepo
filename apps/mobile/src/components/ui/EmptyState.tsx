@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { LucideIcon } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { fonts } from '../../theme/typography';
@@ -37,12 +37,11 @@ export function EmptyState({
         style={[
           styles.iconContainer,
           {
-            backgroundColor: colors.surfaceSubtle,
-            borderColor: colors.border,
+            backgroundColor: colors.muted,
           },
         ]}
       >
-        <Icon size={28} color={colors.primary} />
+        <Icon size={22} color={colors.mutedForeground} />
       </View>
 
       {/* Title & Description */}
@@ -54,115 +53,81 @@ export function EmptyState({
       </View>
 
       {/* Action Buttons */}
-      <View style={styles.actionsContainer}>
-        {actionLabel && onAction ? (
-          <TouchableOpacity
-            style={[styles.primaryButton, { backgroundColor: colors.primary }]}
-            onPress={onAction}
-            activeOpacity={0.8}
-          >
-            {ActionIcon && (
-              <ActionIcon
-                size={16}
-                color={colors.primaryForeground}
-                style={{ marginRight: 6 }}
-              />
-            )}
-            <Text
-              style={[
-                styles.primaryButtonText,
-                { color: colors.primaryForeground },
-              ]}
+      {(actionLabel && onAction) || (secondaryActionLabel && onSecondaryAction) ? (
+        <View style={styles.actionsContainer}>
+          {actionLabel && onAction ? (
+            <Button
+              size="sm"
+              onPress={onAction}
+              style={{ width: '100%' }}
             >
-              {actionLabel}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
+              {ActionIcon && (
+                <ActionIcon size={15} color={colors.primaryForeground} />
+              )}
+              <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
+                {actionLabel}
+              </Text>
+            </Button>
+          ) : null}
 
-        {secondaryActionLabel && onSecondaryAction ? (
-          <TouchableOpacity
-            style={[styles.secondaryButton, { borderColor: colors.border }]}
-            onPress={onSecondaryAction}
-            activeOpacity={0.7}
-          >
-            <Text
-              style={[
-                styles.secondaryButtonText,
-                { color: colors.foreground },
-              ]}
+          {secondaryActionLabel && onSecondaryAction ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onPress={onSecondaryAction}
             >
               {secondaryActionLabel}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
-      </View>
+            </Button>
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: 48,
+    paddingVertical: 40,
     paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    borderWidth: 1,
+    width: 44,
+    height: 44,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 16,
+    marginBottom: 14,
   },
   textContainer: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 18,
     maxWidth: 280,
   },
   title: {
     fontSize: 16,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semiBold,
+    fontWeight: '600',
     textAlign: 'center',
-    marginBottom: 6,
+    marginBottom: 4,
   },
   description: {
     fontSize: 13,
     fontFamily: fonts.regular,
     textAlign: 'center',
-    lineHeight: 18,
+    lineHeight: 19,
   },
   actionsContainer: {
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     width: '100%',
     maxWidth: 220,
   },
-  primaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 40,
-    paddingHorizontal: 20,
-    borderRadius: 12,
-    width: '100%',
-  },
   primaryButtonText: {
     fontSize: 13,
-    fontFamily: fonts.semiBold,
-  },
-  secondaryButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 36,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    borderWidth: 1,
-  },
-  secondaryButtonText: {
-    fontSize: 12,
     fontFamily: fonts.medium,
+    fontWeight: '500',
   },
 });
 

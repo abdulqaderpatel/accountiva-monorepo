@@ -446,15 +446,15 @@ export function OrganizationSettings() {
     currentOrganization?.logo_url;
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-6 md:px-8 flex flex-col h-full overflow-hidden min-h-0 select-none">
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 flex flex-col h-full overflow-hidden min-h-0">
       {/* Header */}
-      <div className="pt-5 pb-4 shrink-0 border-b border-border/50">
+      <div className="pt-5 pb-4 shrink-0 border-b border-border">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Organization Settings
             </h1>
-            <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Manage your workspace profile, tax configuration, branding assets, and team collaboration.
             </p>
           </div>
@@ -462,9 +462,9 @@ export function OrganizationSettings() {
       </div>
 
       {/* Body with sidebar navigation & content */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden md:gap-8 pt-4 min-h-0">
+      <div className="flex-1 flex flex-col md:flex-row overflow-hidden md:gap-8 pt-6 min-h-0">
         {/* Tab Navigation */}
-        <nav className="shrink-0 flex gap-1 pb-3 md:pb-0 overflow-x-auto md:w-48 lg:w-52 md:flex-col md:space-y-1 scrollbar-hide border-b md:border-b-0 border-border/60 px-1 md:px-0">
+        <nav className="shrink-0 flex gap-1 pb-3 md:pb-0 overflow-x-auto md:w-52 md:flex-col md:space-y-0.5 scrollbar-hide border-b md:border-b-0 border-border">
           {settingsSections.map((section) => {
             const Icon = section.icon;
             const isActive = activeTab === section.id;
@@ -473,21 +473,14 @@ export function OrganizationSettings() {
                 key={section.id}
                 type="button"
                 onClick={() => handleSelectTab(section.id)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left shrink-0 cursor-pointer ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left shrink-0 cursor-pointer ${
                   isActive
-                    ? "bg-primary/12 text-primary border border-primary/25 shadow-2xs font-bold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40 border border-transparent"
+                    ? "bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 }`}
               >
-                <Icon
-                  className={`w-4 h-4 shrink-0 transition-colors ${
-                    isActive ? "text-primary" : "text-muted-foreground/70"
-                  }`}
-                />
+                <Icon className="size-4 shrink-0" />
                 <span className="whitespace-nowrap">{section.label}</span>
-                {isActive && (
-                  <span className="hidden md:inline-block w-1.5 h-1.5 rounded-full bg-primary shrink-0 ml-auto" />
-                )}
               </button>
             );
           })}

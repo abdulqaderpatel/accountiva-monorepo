@@ -293,7 +293,7 @@ export function BulkImportModal({
                     styles.tabItemText,
                     {
                       color: inputTab === 'file' ? colors.foreground : colors.mutedForeground,
-                      fontWeight: inputTab === 'file' ? '700' : '500',
+                      fontWeight: inputTab === 'file' ? '600' : '500',
                     },
                   ]}
                 >
@@ -315,7 +315,7 @@ export function BulkImportModal({
                     styles.tabItemText,
                     {
                       color: inputTab === 'paste' ? colors.foreground : colors.mutedForeground,
-                      fontWeight: inputTab === 'paste' ? '700' : '500',
+                      fontWeight: inputTab === 'paste' ? '600' : '500',
                     },
                   ]}
                 >
@@ -482,7 +482,7 @@ export function BulkImportModal({
 
             {/* Invalid Rows Warning */}
             {parseResult.invalidRows > 0 && (
-              <View style={[styles.warningBox, { backgroundColor: colors.warningBg, borderColor: colors.warning }]}>
+              <View style={[styles.warningBox, { backgroundColor: colors.warningBg, borderColor: colors.warningBorder }]}>
                 <AlertCircle size={16} color={colors.warning} style={{ marginTop: 2 }} />
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.warningTitle, { color: colors.warning }]}>
@@ -709,8 +709,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   subtitle: {
     fontSize: 12,
@@ -732,9 +732,9 @@ const styles = StyleSheet.create({
   },
   tabBar: {
     flexDirection: 'row',
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
-    padding: 4,
+    padding: 3,
     gap: 4,
   },
   tabItem: {
@@ -742,14 +742,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingVertical: 7,
+    borderRadius: 6,
     gap: 6,
   },
   tabItemActive: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
+    shadowOpacity: 0.04,
     shadowRadius: 1,
     elevation: 1,
   },
@@ -758,26 +758,26 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   },
   dropzone: {
-    borderWidth: 2,
+    borderWidth: 1,
     borderStyle: 'dashed',
-    borderRadius: 14,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 36,
+    paddingVertical: 32,
     paddingHorizontal: 20,
     gap: 8,
   },
   dropzoneIconCircle: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 56,
+    height: 56,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 4,
   },
   dropzoneTitle: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 14,
+    fontWeight: '600',
     fontFamily: fonts.semiBold,
     textAlign: 'center',
   },
@@ -788,14 +788,14 @@ const styles = StyleSheet.create({
   },
   selectFilePill: {
     marginTop: 10,
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 20,
+    borderRadius: 8,
   },
   selectFilePillText: {
     fontSize: 12,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   pasteContainer: {
     gap: 10,
@@ -824,7 +824,7 @@ const styles = StyleSheet.create({
   },
   csvTextInput: {
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     padding: 12,
     fontSize: 12,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
@@ -835,14 +835,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
+    height: 40,
+    borderRadius: 8,
     gap: 6,
   },
   previewBtnText: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   templateCard: {
     padding: 12,
@@ -900,21 +900,22 @@ const styles = StyleSheet.create({
   },
   statBoxVal: {
     fontSize: 18,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
     marginTop: 2,
   },
   warningBox: {
     flexDirection: 'row',
     gap: 8,
     padding: 12,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
   },
   warningTitle: {
     fontSize: 12,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
     marginBottom: 4,
   },
   warningItem: {
@@ -926,8 +927,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   sectionSubtitle: {
     fontSize: 11,
@@ -985,8 +986,8 @@ const styles = StyleSheet.create({
   },
   completeTitle: {
     fontSize: 18,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   completeSubtitle: {
     fontSize: 13,
@@ -1003,14 +1004,15 @@ const styles = StyleSheet.create({
   summaryStatBox: {
     width: 90,
     padding: 12,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
   },
   summaryStatVal: {
     fontSize: 20,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   summaryStatLabel: {
     fontSize: 11,
@@ -1030,28 +1032,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 10,
+    height: 40,
+    borderRadius: 8,
     borderWidth: 1,
   },
   backBtnText: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
+    height: 40,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 8,
     gap: 6,
   },
   actionBtnText: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
 });
 

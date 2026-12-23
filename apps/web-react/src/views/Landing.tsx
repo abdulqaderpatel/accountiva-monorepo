@@ -226,15 +226,15 @@ export function Landing() {
             onClick={() => navigate({ to: "/" as any })}
             aria-label="Accountiva Home"
           >
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center transition-transform duration-200 group-hover:scale-105 shadow-sm border border-border/60 bg-card">
+            <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center border border-border bg-card">
               <img
                 src={accountivaLogoSrc}
                 alt="Accountiva Logo"
                 className="w-full h-full object-contain p-1"
               />
             </div>
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Accountiva<span className="text-primary text-xs ml-0.5 align-super">™</span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              Accountiva<span className="text-muted-foreground text-[10px] ml-0.5 align-super">™</span>
             </span>
           </button>
 
@@ -293,7 +293,7 @@ export function Landing() {
             <Button
               size="sm"
               onClick={() => navigateToAuth("/signup")}
-              className="h-9 px-4 rounded-lg font-semibold text-sm shadow-xs"
+              className="h-9 px-4"
             >
               Get Started Free
             </Button>
@@ -379,26 +379,26 @@ export function Landing() {
       <section className="relative pt-12 md:pt-20 pb-16 md:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Reassuring Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground border border-border text-xs font-semibold mb-6 shadow-xs animate-in fade-in duration-500">
-            <span>Accounting & Invoicing for Growing Businesses</span>
-          </div>
+          <Badge variant="secondary" className="mb-6 px-3 py-1 text-xs font-medium">
+            Accounting & Invoicing for Growing Businesses
+          </Badge>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground max-w-4xl mx-auto leading-[1.15] text-balance">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground max-w-4xl mx-auto leading-[1.12] text-balance">
             Invoicing and accounting that actually feels clear.
           </h1>
 
           {/* Plain English Subtitle */}
-          <p className="mt-6 text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-normal leading-relaxed text-balance">
+          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-normal leading-relaxed text-balance">
             Create client invoices, convert estimates, issue credit notes, and manage customer catalogs with automated GST compliance. Plus, an AI assistant to answer questions about your sales and receivables.
           </p>
 
           {/* CTA Action Buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button
               size="lg"
               onClick={() => navigateToAuth("/signup")}
-              className="w-full sm:w-auto h-12 px-7 text-sm font-semibold rounded-xl gap-2 shadow-sm"
+              className="w-full sm:w-auto h-11 px-6 text-sm font-medium gap-2"
             >
               Create Free Account
               <ArrowRight className="w-4 h-4" />
@@ -407,7 +407,7 @@ export function Landing() {
               <Button
                 variant="outline"
                 size="lg"
-                className="w-full sm:w-auto h-12 px-6 text-sm font-medium rounded-xl border-border bg-card/60 hover:bg-muted/80"
+                className="w-full sm:w-auto h-11 px-6 text-sm font-medium"
               >
                 See AI Assistant in Action
               </Button>
@@ -417,42 +417,42 @@ export function Landing() {
           {/* Trust Badges */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground font-medium">
             <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="w-3.5 h-3.5 text-success" />
               Free to get started
             </span>
             <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="w-3.5 h-3.5 text-success" />
               No credit card required
             </span>
             <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="w-3.5 h-3.5 text-success" />
               Export your data anytime
             </span>
           </div>
 
           {/* REALISTIC SHADCN PRODUCT HERO MOCKUP */}
           <div className="mt-14 max-w-5xl mx-auto">
-            <div className="rounded-2xl border border-border bg-card text-card-foreground shadow-2xl overflow-hidden transition-all text-left">
+            <div className="rounded-xl border border-border bg-card text-card-foreground shadow-lg overflow-hidden text-left">
               {/* App Window Top Chrome Bar */}
               <div className="border-b border-border bg-muted/40 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-destructive/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-warning/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-success/70" />
                   </div>
                   <div className="h-4 w-px bg-border mx-2" />
-                  <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                  <div className="flex items-center gap-2 text-xs font-medium text-foreground">
                     <Building2 className="w-3.5 h-3.5 text-muted-foreground" />
                     <span>Apex Technologies Ltd.</span>
-                    <span className="text-[11px] font-normal text-muted-foreground bg-muted px-2 py-0.5 rounded-md">
+                    <span className="text-[11px] font-normal text-muted-foreground bg-muted px-2 py-0.5 rounded-md border border-border">
                       Invoicing Active
                     </span>
                   </div>
                 </div>
 
                 <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
                   <span>Live Workspace</span>
                 </div>
               </div>
@@ -461,35 +461,35 @@ export function Landing() {
               <div className="p-5 sm:p-6 space-y-6">
                 {/* KPI Metric Strip */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-muted/30 border border-border/70 space-y-1">
+                  <div className="p-4 rounded-lg bg-muted/30 border border-border space-y-1">
                     <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
                       <span>Total Receivables</span>
-                      <ArrowUpRight className="w-4 h-4 text-emerald-500" />
+                      <ArrowUpRight className="w-4 h-4 text-success" />
                     </div>
-                    <div className="text-2xl font-bold text-foreground tracking-tight">₹3,42,800</div>
-                    <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                    <div className="text-2xl font-semibold text-foreground tracking-tight tabular-nums">₹3,42,800</div>
+                    <div className="text-xs text-success font-medium">
                       +14.2% collected this month
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-muted/30 border border-border/70 space-y-1">
+                  <div className="p-4 rounded-lg bg-muted/30 border border-border space-y-1">
                     <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
                       <span>Outstanding Invoices</span>
-                      <Clock className="w-4 h-4 text-amber-500" />
+                      <Clock className="w-4 h-4 text-warning" />
                     </div>
-                    <div className="text-2xl font-bold text-foreground tracking-tight">₹48,250</div>
-                    <div className="text-xs text-muted-foreground font-medium">
+                    <div className="text-2xl font-semibold text-foreground tracking-tight tabular-nums">₹48,250</div>
+                    <div className="text-xs text-muted-foreground">
                       2 client invoices due next week
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-muted/30 border border-border/70 space-y-1">
+                  <div className="p-4 rounded-lg bg-muted/30 border border-border space-y-1">
                     <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
                       <span>Net Profit Margin</span>
                       <TrendingUp className="w-4 h-4 text-primary" />
                     </div>
-                    <div className="text-2xl font-bold text-foreground tracking-tight">64.8%</div>
-                    <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                    <div className="text-2xl font-semibold text-foreground tracking-tight tabular-nums">64.8%</div>
+                    <div className="text-xs text-success font-medium">
                       Healthy financial balance
                     </div>
                   </div>
@@ -498,68 +498,68 @@ export function Landing() {
                 {/* Main Split: Invoices Table + AI Assistant Live Card */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left: Recent Invoices Table (7 cols) */}
-                  <div className="lg:col-span-7 rounded-xl border border-border/70 bg-card overflow-hidden">
-                    <div className="p-3.5 border-b border-border/70 flex items-center justify-between bg-muted/20">
+                  <div className="lg:col-span-7 rounded-lg border border-border bg-card overflow-hidden">
+                    <div className="p-3.5 border-b border-border flex items-center justify-between bg-muted/30">
                       <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-primary" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Recent Invoices</span>
+                        <FileText className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-xs font-medium text-foreground">Recent invoices</span>
                       </div>
-                      <span className="text-xs font-medium text-muted-foreground">Sales Ledger</span>
+                      <span className="text-xs text-muted-foreground">Sales ledger</span>
                     </div>
 
-                    <div className="divide-y divide-border/60 text-xs">
+                    <div className="divide-y divide-border text-xs">
                       {/* Invoice Row 1 */}
-                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/20 transition-colors">
+                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">
+                          <div className="w-8 h-8 rounded-md bg-success/10 text-success flex items-center justify-center font-medium text-xs border border-success/20">
                             AC
                           </div>
                           <div>
-                            <div className="font-semibold text-foreground">Acme Innovations Inc</div>
-                            <div className="text-[11px] text-muted-foreground font-mono">INV-2026-042 • GST 18%</div>
+                            <div className="font-medium text-foreground">Acme Innovations Inc</div>
+                            <div className="text-[11px] text-muted-foreground tabular-nums">INV-2026-042 • GST 18%</div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="font-bold text-foreground">₹85,000</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          <div className="font-semibold text-foreground tabular-nums">₹85,000</div>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-success/10 text-success border border-success/20">
                             Paid
                           </span>
                         </div>
                       </div>
 
                       {/* Invoice Row 2 */}
-                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/20 transition-colors">
+                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xs">
+                          <div className="w-8 h-8 rounded-md bg-warning/10 text-warning flex items-center justify-center font-medium text-xs border border-warning/20">
                             BL
                           </div>
                           <div>
-                            <div className="font-semibold text-foreground">Blue Horizon Labs</div>
-                            <div className="text-[11px] text-muted-foreground font-mono">INV-2026-043 • Due in 4 days</div>
+                            <div className="font-medium text-foreground">Blue Horizon Labs</div>
+                            <div className="text-[11px] text-muted-foreground tabular-nums">INV-2026-043 • Due in 4 days</div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="font-bold text-foreground">₹42,500</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                          <div className="font-semibold text-foreground tabular-nums">₹42,500</div>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-warning/10 text-warning border border-warning/20">
                             Pending
                           </span>
                         </div>
                       </div>
 
                       {/* Invoice Row 3 */}
-                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/20 transition-colors">
+                      <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-muted text-muted-foreground flex items-center justify-center font-bold text-xs">
+                          <div className="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center font-medium text-xs border border-border">
                             NV
                           </div>
                           <div>
-                            <div className="font-semibold text-foreground">Nova Ventures</div>
-                            <div className="text-[11px] text-muted-foreground font-mono">EST-2026-019 • Converted to Invoice</div>
+                            <div className="font-medium text-foreground">Nova Ventures</div>
+                            <div className="text-[11px] text-muted-foreground tabular-nums">EST-2026-019 • Converted to Invoice</div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="font-bold text-foreground">₹1,15,000</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-muted text-muted-foreground border border-border">
+                          <div className="font-semibold text-foreground tabular-nums">₹1,15,000</div>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-muted text-muted-foreground border border-border">
                             Draft
                           </span>
                         </div>
@@ -568,33 +568,33 @@ export function Landing() {
                   </div>
 
                   {/* Right: Accountiva Assistant Preview (5 cols) */}
-                  <div className="lg:col-span-5 rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3 relative">
-                    <div className="flex items-center justify-between pb-2 border-b border-primary/20">
+                  <div className="lg:col-span-5 rounded-lg border border-border bg-muted/30 p-4 space-y-3 relative">
+                    <div className="flex items-center justify-between pb-2 border-b border-border">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center bg-card border border-border">
                           <img src={aiMascotSrc} alt="AI Mascot" className="w-full h-full object-cover" />
                         </div>
-                        <span className="text-xs font-bold text-foreground">Accountiva AI Assistant</span>
+                        <span className="text-xs font-medium text-foreground">Accountiva AI Assistant</span>
                       </div>
-                      <Badge variant="secondary" className="text-[10px] font-semibold">Ready</Badge>
+                      <Badge variant="secondary" className="text-[10px] font-medium">Ready</Badge>
                     </div>
 
                     {/* Prompt Bubble */}
                     <div className="flex justify-end">
-                      <div className="bg-primary text-primary-foreground text-xs rounded-2xl rounded-tr-xs px-3.5 py-2 max-w-[85%] shadow-xs">
+                      <div className="bg-primary text-primary-foreground text-xs rounded-lg rounded-tr-xs px-3.5 py-2 max-w-[85%]">
                         Who still owes us money this month?
                       </div>
                     </div>
 
                     {/* Response Bubble */}
                     <div className="flex justify-start">
-                      <div className="bg-card border border-border text-foreground text-xs rounded-2xl rounded-tl-xs p-3 max-w-[92%] space-y-2 shadow-xs">
+                      <div className="bg-card border border-border text-foreground text-xs rounded-lg rounded-tl-xs p-3 max-w-[92%] space-y-2">
                         <p className="leading-relaxed">
-                          You have <strong>1 pending invoice</strong> totaling <strong>₹42,500</strong> from <strong>Blue Horizon Labs</strong> due on March 25th.
+                          You have <strong>1 pending invoice</strong> totaling <strong className="tabular-nums">₹42,500</strong> from <strong>Blue Horizon Labs</strong> due on March 25th.
                         </p>
                         <div className="pt-1 flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                             Books Balanced
                           </span>
                           <span className="text-muted-foreground text-[10px]">•</span>
@@ -644,51 +644,51 @@ export function Landing() {
             </div>
 
             {/* Pillar 2 */}
-            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-xs flex flex-col justify-between hover:border-primary/40 transition-colors">
+            <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between hover:border-ring/50 transition-colors">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-success/10 text-success flex items-center justify-center">
                   <RotateCcw className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-foreground">Credit Notes & Adjustments</h3>
+                <h3 className="text-base font-semibold text-foreground">Credit Notes & Adjustments</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Manage sales returns, invoice revisions, and customer refunds easily. Keep your client balances accurate without messy manual bookkeeping corrections.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-border/50 text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <div className="pt-4 mt-4 border-t border-border text-xs font-medium text-success flex items-center gap-1">
                 <span>Linked invoice refunds</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </div>
             </div>
 
             {/* Pillar 3 */}
-            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-xs flex flex-col justify-between hover:border-primary/40 transition-colors">
+            <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between hover:border-ring/50 transition-colors">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center">
                   <Scale className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-foreground">Customer & Product Catalog</h3>
+                <h3 className="text-base font-semibold text-foreground">Customer & Product Catalog</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Save recurring items, prices, HSN/SAC codes, and customer tax profiles. Auto-populate invoice lines and calculate GST in one click.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-border/50 text-xs font-medium text-amber-600 dark:text-amber-400 flex items-center gap-1">
+              <div className="pt-4 mt-4 border-t border-border text-xs font-medium text-warning flex items-center gap-1">
                 <span>HSN/SAC & Tax profiles</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </div>
             </div>
 
             {/* Pillar 4 */}
-            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-xs flex flex-col justify-between hover:border-primary/40 transition-colors">
+            <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between hover:border-ring/50 transition-colors">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-info/10 text-info flex items-center justify-center">
                   <BarChart3 className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-foreground">Instant Reports & GST</h3>
+                <h3 className="text-base font-semibold text-foreground">Instant Reports & GST</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Generate real-time Profit & Loss statements, Tax/GST summaries (input tax credit vs output liability), and export raw data to CSV or JSON with one click.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-border/50 text-xs font-medium text-blue-600 dark:text-blue-400 flex items-center gap-1">
+              <div className="pt-4 mt-4 border-t border-border text-xs font-medium text-info flex items-center gap-1">
                 <span>One-click CSV & JSON export</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </div>
@@ -755,15 +755,15 @@ export function Landing() {
 
             {/* Right Column: Interactive Chat Simulator */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-border bg-card shadow-xl overflow-hidden flex flex-col">
+              <div className="rounded-xl border border-border bg-card shadow-md overflow-hidden flex flex-col">
                 {/* Chat Header */}
                 <div className="border-b border-border bg-muted/40 p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center overflow-hidden shadow-xs">
+                    <div className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center overflow-hidden">
                       <img src={aiMascotSrc} alt="AI Mascot" className="w-full h-full object-cover" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-foreground">Accountiva Financial Copilot</h3>
+                      <h3 className="text-sm font-semibold text-foreground">Accountiva Financial Copilot</h3>
                       <p className="text-xs text-muted-foreground">Interactive Simulator • Click a prompt below</p>
                     </div>
                   </div>
@@ -774,16 +774,16 @@ export function Landing() {
                 </div>
 
                 {/* Interactive Prompt Selector Chips */}
-                <div className="p-3.5 bg-muted/20 border-b border-border/70 flex flex-wrap gap-2">
+                <div className="p-3.5 bg-muted/20 border-b border-border flex flex-wrap gap-2">
                   {aiScenarios.map((scenario, idx) => (
                     <button
                       key={scenario.id}
                       type="button"
                       onClick={() => selectScenario(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer border ${
                         selectedScenarioIndex === idx
-                          ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                          : "bg-background hover:bg-muted text-foreground/80 border-border"
+                          ? "bg-primary text-primary-foreground border-primary"
+                          : "bg-background hover:bg-accent text-foreground border-border"
                       }`}
                     >
                       &quot;{scenario.userPrompt}&quot;
@@ -808,7 +808,7 @@ export function Landing() {
                       {/* User Message */}
                       {displayedUserPrompt && (
                         <div className="flex justify-end animate-in fade-in slide-in-from-bottom-2 duration-300">
-                          <div className="bg-primary text-primary-foreground text-xs sm:text-sm rounded-2xl rounded-tr-xs px-4 py-2.5 max-w-[85%] shadow-xs font-medium">
+                          <div className="bg-primary text-primary-foreground text-xs sm:text-sm rounded-lg rounded-tr-xs px-3.5 py-2 max-w-[85%] font-medium">
                             {displayedUserPrompt}
                           </div>
                         </div>
@@ -817,11 +817,11 @@ export function Landing() {
                       {/* Simulating Thinking State */}
                       {simulationStage === "thinking" && (
                         <div className="flex items-start gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                          <div className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0 border border-border bg-card mt-0.5 shadow-xs">
+                          <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-border bg-card mt-0.5">
                             <img src={aiMascotSrc} alt="AI Mascot" className="w-full h-full object-cover" />
                           </div>
 
-                          <div className="bg-card border border-border rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs flex items-center gap-3">
+                          <div className="bg-card border border-border rounded-lg rounded-tl-xs px-3.5 py-2.5 flex items-center gap-3">
                             <div className="flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.3s]" />
                               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.15s]" />
@@ -836,14 +836,14 @@ export function Landing() {
                       {simulationStage === "answered" && (
                         <div className="space-y-3 animate-in fade-in slide-in-from-bottom-3 duration-300">
                           <div className="flex items-start gap-2.5">
-                            <div className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0 border border-border bg-card mt-0.5 shadow-xs">
+                            <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-border bg-card mt-0.5">
                               <img src={aiMascotSrc} alt="AI Mascot" className="w-full h-full object-cover" />
                             </div>
 
                             <div className="space-y-3 flex-1">
-                              <div className="bg-card border border-border rounded-2xl rounded-tl-xs p-4 text-xs sm:text-sm text-foreground shadow-xs space-y-2">
-                                <div className="font-bold text-foreground flex items-center gap-1.5">
-                                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                              <div className="bg-card border border-border rounded-lg rounded-tl-xs p-3.5 text-xs sm:text-sm text-foreground space-y-2">
+                                <div className="font-semibold text-foreground flex items-center gap-1.5">
+                                  <CheckCircle2 className="w-4 h-4 text-success" />
                                   {displayedScenario.responseHeadline}
                                 </div>
                                 <p className="text-muted-foreground text-xs leading-relaxed">
@@ -854,36 +854,36 @@ export function Landing() {
                               {/* Dynamic Rich Interactive Card matching the selected scenario */}
                               {/* Scenario: Overdue Invoices */}
                               {displayedScenario.actionType === "overdue" && (
-                                <div className="p-3.5 rounded-xl border border-border bg-muted/30 space-y-2.5">
-                                  <div className="flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                                    <span>Overdue Invoices</span>
-                                    <span className="text-rose-500 font-bold">2 Records</span>
+                                <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-2.5">
+                                  <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                                    <span>Overdue invoices</span>
+                                    <span className="text-destructive font-medium">2 records</span>
                                   </div>
                                   <div className="space-y-2">
-                                    <div className="p-2.5 rounded-lg bg-card border border-border/80 flex items-center justify-between text-xs">
+                                    <div className="p-2.5 rounded-md bg-card border border-border flex items-center justify-between text-xs">
                                       <div>
-                                        <div className="font-semibold text-foreground">Stark Enterprises</div>
-                                        <div className="text-[11px] text-muted-foreground">INV-2026-039 • Due 5 days ago</div>
+                                        <div className="font-medium text-foreground">Stark Enterprises</div>
+                                        <div className="text-[11px] text-muted-foreground tabular-nums">INV-2026-039 • Due 5 days ago</div>
                                       </div>
                                       <div className="text-right">
-                                        <span className="font-bold text-foreground">₹24,500</span>
-                                        <span className="block text-[10px] text-rose-500 font-medium">Overdue</span>
+                                        <span className="font-semibold text-foreground tabular-nums">₹24,500</span>
+                                        <span className="block text-[10px] text-destructive font-medium">Overdue</span>
                                       </div>
                                     </div>
 
-                                    <div className="p-2.5 rounded-lg bg-card border border-border/80 flex items-center justify-between text-xs">
+                                    <div className="p-2.5 rounded-md bg-card border border-border flex items-center justify-between text-xs">
                                       <div>
-                                        <div className="font-semibold text-foreground">Pixel Craft Studio</div>
-                                        <div className="text-[11px] text-muted-foreground">INV-2026-041 • Due 2 days ago</div>
+                                        <div className="font-medium text-foreground">Pixel Craft Studio</div>
+                                        <div className="text-[11px] text-muted-foreground tabular-nums">INV-2026-041 • Due 2 days ago</div>
                                       </div>
                                       <div className="text-right">
-                                        <span className="font-bold text-foreground">₹18,200</span>
-                                        <span className="block text-[10px] text-rose-500 font-medium">Overdue</span>
+                                        <span className="font-semibold text-foreground tabular-nums">₹18,200</span>
+                                        <span className="block text-[10px] text-destructive font-medium">Overdue</span>
                                       </div>
                                     </div>
                                   </div>
                                   <div className="pt-1 flex items-center justify-between">
-                                    <span className="text-xs text-muted-foreground font-medium">Total: ₹42,700</span>
+                                    <span className="text-xs text-muted-foreground font-medium tabular-nums">Total: ₹42,700</span>
                                     <Button size="sm" variant="outline" className="h-7 text-xs gap-1.5 cursor-default">
                                       <FileText className="w-3 h-3" /> View In Invoices
                                     </Button>
@@ -893,28 +893,28 @@ export function Landing() {
 
                               {/* Scenario: Draft Invoice Creation */}
                               {displayedScenario.actionType === "draftInvoice" && (
-                                <div className="p-3.5 rounded-xl border border-border bg-muted/30 space-y-3">
+                                <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-3">
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-bold text-muted-foreground uppercase tracking-wider">Prepared Draft Invoice</span>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Ready to Review</span>
+                                    <span className="font-medium text-muted-foreground">Prepared draft invoice</span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-success/10 text-success border border-success/20">Ready to Review</span>
                                   </div>
 
-                                  <div className="grid grid-cols-2 gap-2 text-xs p-3 bg-card rounded-lg border border-border">
+                                  <div className="grid grid-cols-2 gap-2 text-xs p-3 bg-card rounded-md border border-border">
                                     <div>
-                                      <span className="text-muted-foreground block text-[10px] uppercase">Customer</span>
-                                      <span className="font-bold text-foreground">Acme Corporation</span>
+                                      <span className="text-muted-foreground block text-[11px]">Customer</span>
+                                      <span className="font-medium text-foreground">Acme Corporation</span>
                                     </div>
                                     <div>
-                                      <span className="text-muted-foreground block text-[10px] uppercase">Tax Treatment</span>
-                                      <span className="font-mono font-semibold text-foreground">GST (18%)</span>
+                                      <span className="text-muted-foreground block text-[11px]">Tax Treatment</span>
+                                      <span className="tabular-nums font-medium text-foreground">GST (18%)</span>
                                     </div>
                                     <div className="mt-2">
-                                      <span className="text-muted-foreground block text-[10px] uppercase">Item Details</span>
-                                      <span className="font-semibold text-foreground">5x Cloud License @ ₹12,000</span>
+                                      <span className="text-muted-foreground block text-[11px]">Item Details</span>
+                                      <span className="font-medium text-foreground">5x Cloud License @ ₹12,000</span>
                                     </div>
                                     <div className="mt-2">
-                                      <span className="text-muted-foreground block text-[10px] uppercase">Total Invoiced</span>
-                                      <span className="font-extrabold text-foreground text-sm">₹70,800.00</span>
+                                      <span className="text-muted-foreground block text-[11px]">Total Invoiced</span>
+                                      <span className="font-semibold text-foreground text-sm tabular-nums">₹70,800.00</span>
                                     </div>
                                   </div>
 
@@ -929,24 +929,24 @@ export function Landing() {
 
                               {/* Scenario: Monthly Revenue */}
                               {displayedScenario.actionType === "pnl" && (
-                                <div className="p-3.5 rounded-xl border border-border bg-muted/30 space-y-3">
+                                <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-3">
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-bold text-muted-foreground uppercase tracking-wider">Current Month Sales</span>
-                                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">89% Collected</span>
+                                    <span className="font-medium text-muted-foreground">Current month sales</span>
+                                    <span className="text-xs font-medium text-success">89% Collected</span>
                                   </div>
 
                                   <div className="grid grid-cols-3 gap-2 text-xs text-center">
-                                    <div className="p-2.5 rounded-lg bg-card border border-border">
-                                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">Total Invoiced</div>
-                                      <div className="font-bold text-foreground mt-1">₹3,85,000</div>
+                                    <div className="p-2.5 rounded-md bg-card border border-border">
+                                      <div className="text-[11px] text-muted-foreground font-medium">Total Invoiced</div>
+                                      <div className="font-semibold text-foreground mt-1 tabular-nums">₹3,85,000</div>
                                     </div>
-                                    <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-                                      <div className="text-[10px] uppercase font-bold">Collected</div>
-                                      <div className="font-black text-foreground mt-1">₹3,42,800</div>
+                                    <div className="p-2.5 rounded-md bg-success/10 border border-success/20 text-success">
+                                      <div className="text-[11px] font-medium">Collected</div>
+                                      <div className="font-semibold text-foreground mt-1 tabular-nums">₹3,42,800</div>
                                     </div>
-                                    <div className="p-2.5 rounded-lg bg-card border border-border">
-                                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">Pending</div>
-                                      <div className="font-bold text-foreground mt-1">₹42,200</div>
+                                    <div className="p-2.5 rounded-md bg-card border border-border">
+                                      <div className="text-[11px] text-muted-foreground font-medium">Pending</div>
+                                      <div className="font-semibold text-foreground mt-1 tabular-nums">₹42,200</div>
                                     </div>
                                   </div>
 
@@ -1109,33 +1109,33 @@ export function Landing() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
-                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Invoice #INV-2026-088</span>
-                    <h4 className="text-base font-bold text-foreground">Acme Corporation</h4>
+                    <span className="text-xs font-medium text-muted-foreground tabular-nums">Invoice #INV-2026-088</span>
+                    <h4 className="text-base font-semibold text-foreground">Acme Corporation</h4>
                   </div>
-                  <Badge variant="secondary" className="font-semibold text-xs">Payment Pending</Badge>
+                  <Badge variant="secondary" className="font-medium text-xs">Payment Pending</Badge>
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="grid grid-cols-12 font-bold text-muted-foreground border-b border-border/60 pb-2">
+                  <div className="grid grid-cols-12 font-medium text-muted-foreground border-b border-border pb-2">
                     <span className="col-span-6">Description</span>
                     <span className="col-span-2 text-center">Qty</span>
                     <span className="col-span-2 text-right">Rate</span>
                     <span className="col-span-2 text-right">Amount</span>
                   </div>
-                  <div className="grid grid-cols-12 py-1.5 border-b border-border/40 text-foreground">
+                  <div className="grid grid-cols-12 py-1.5 border-b border-border/60 text-foreground">
                     <span className="col-span-6 font-medium">Enterprise Cloud Infrastructure Setup</span>
-                    <span className="col-span-2 text-center font-mono">1</span>
-                    <span className="col-span-2 text-right font-mono">₹65,000</span>
-                    <span className="col-span-2 text-right font-mono font-bold">₹65,000</span>
+                    <span className="col-span-2 text-center tabular-nums">1</span>
+                    <span className="col-span-2 text-right tabular-nums">₹65,000</span>
+                    <span className="col-span-2 text-right tabular-nums font-medium">₹65,000</span>
                   </div>
-                  <div className="grid grid-cols-12 py-1.5 border-b border-border/40 text-foreground">
+                  <div className="grid grid-cols-12 py-1.5 border-b border-border/60 text-foreground">
                     <span className="col-span-6 font-medium">Monthly Maintenance & SLA Support</span>
-                    <span className="col-span-2 text-center font-mono">3</span>
-                    <span className="col-span-2 text-right font-mono">₹10,000</span>
-                    <span className="col-span-2 text-right font-mono font-bold">₹30,000</span>
+                    <span className="col-span-2 text-center tabular-nums">3</span>
+                    <span className="col-span-2 text-right tabular-nums">₹10,000</span>
+                    <span className="col-span-2 text-right tabular-nums font-medium">₹30,000</span>
                   </div>
                 </div>
 
@@ -1143,15 +1143,15 @@ export function Landing() {
                   <div className="w-64 space-y-1.5 text-xs">
                     <div className="flex justify-between text-muted-foreground">
                       <span>Subtotal:</span>
-                      <span className="font-mono font-medium">₹95,000.00</span>
+                      <span className="tabular-nums font-medium">₹95,000.00</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>GST (18%):</span>
-                      <span className="font-mono font-medium">₹17,100.00</span>
+                      <span className="tabular-nums font-medium">₹17,100.00</span>
                     </div>
-                    <div className="flex justify-between text-sm font-bold text-foreground pt-2 border-t border-border">
+                    <div className="flex justify-between text-sm font-semibold text-foreground pt-2 border-t border-border">
                       <span>Total Amount:</span>
-                      <span className="font-mono font-black">₹1,12,100.00</span>
+                      <span className="tabular-nums font-semibold">₹1,12,100.00</span>
                     </div>
                   </div>
                 </div>
@@ -1185,45 +1185,45 @@ export function Landing() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div>
-                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Credit Note #CRN-2026-012</span>
-                    <h4 className="text-sm font-bold text-foreground">Acme Innovations Inc</h4>
+                    <span className="text-xs font-medium text-muted-foreground tabular-nums">Credit Note #CRN-2026-012</span>
+                    <h4 className="text-sm font-semibold text-foreground">Acme Innovations Inc</h4>
                   </div>
-                  <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/30">Applied</Badge>
+                  <Badge variant="outline" className="text-[11px] text-success border-success/30 bg-success/10">Applied</Badge>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="p-3 rounded-xl border border-border/80 bg-muted/20 flex items-center justify-between">
+                  <div className="p-3 rounded-lg border border-border bg-muted/20 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-md bg-primary/10 text-primary flex items-center justify-center font-medium text-xs">
                         AC
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-foreground">Refund on Cloud Setup</div>
+                        <div className="text-xs font-medium text-foreground">Refund on Cloud Setup</div>
                         <div className="text-[11px] text-muted-foreground">Linked to #INV-2026-042 • Scope reduction</div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs font-bold text-foreground">- ₹15,000.00</div>
-                      <span className="text-[10px] text-muted-foreground font-semibold">Credited to Account</span>
+                      <div className="text-xs font-semibold text-foreground tabular-nums">- ₹15,000.00</div>
+                      <span className="text-[10px] text-muted-foreground">Credited to Account</span>
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl border border-border/80 bg-muted/20 flex items-center justify-between">
+                  <div className="p-3 rounded-lg border border-border bg-muted/20 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-md bg-success/10 text-success flex items-center justify-center font-medium text-xs">
                         GST
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-foreground">GST Tax Adjustment (18%)</div>
+                        <div className="text-xs font-medium text-foreground">GST Tax Adjustment (18%)</div>
                         <div className="text-[11px] text-muted-foreground">IGST Reversed</div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs font-bold text-foreground">- ₹2,700.00</div>
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Tax Adjusted</span>
+                      <div className="text-xs font-semibold text-foreground tabular-nums">- ₹2,700.00</div>
+                      <span className="text-[10px] text-success font-medium">Tax Adjusted</span>
                     </div>
                   </div>
                 </div>
@@ -1257,36 +1257,36 @@ export function Landing() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <Scale className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-bold text-foreground">Manual Journal Entry #JRN-104</span>
+                    <Scale className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-sm font-semibold text-foreground">Manual Journal Entry #JRN-104</span>
                   </div>
-                  <Badge variant="outline" className="text-[10px] text-emerald-600 dark:text-emerald-400 border-emerald-500/30">Balanced</Badge>
+                  <Badge variant="outline" className="text-[11px] text-success border-success/30 bg-success/10">Balanced</Badge>
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="grid grid-cols-12 font-bold text-muted-foreground border-b border-border/60 pb-2">
+                  <div className="grid grid-cols-12 font-medium text-muted-foreground border-b border-border pb-2">
                     <span className="col-span-6">Account Name</span>
                     <span className="col-span-3 text-right">Debit (Dr)</span>
                     <span className="col-span-3 text-right">Credit (Cr)</span>
                   </div>
-                  <div className="grid grid-cols-12 py-1.5 border-b border-border/40 text-foreground">
+                  <div className="grid grid-cols-12 py-1.5 border-b border-border/60 text-foreground">
                     <span className="col-span-6 font-medium">Bank Account (Operating)</span>
-                    <span className="col-span-3 text-right font-mono font-bold text-foreground">₹50,000.00</span>
-                    <span className="col-span-3 text-right font-mono text-muted-foreground">—</span>
+                    <span className="col-span-3 text-right tabular-nums font-medium text-foreground">₹50,000.00</span>
+                    <span className="col-span-3 text-right tabular-nums text-muted-foreground">—</span>
                   </div>
-                  <div className="grid grid-cols-12 py-1.5 border-b border-border/40 text-foreground">
+                  <div className="grid grid-cols-12 py-1.5 border-b border-border/60 text-foreground">
                     <span className="col-span-6 font-medium">Accounts Receivable</span>
-                    <span className="col-span-3 text-right font-mono text-muted-foreground">—</span>
-                    <span className="col-span-3 text-right font-mono font-bold text-foreground">₹50,000.00</span>
+                    <span className="col-span-3 text-right tabular-nums text-muted-foreground">—</span>
+                    <span className="col-span-3 text-right tabular-nums font-medium text-foreground">₹50,000.00</span>
                   </div>
                 </div>
 
                 <div className="flex justify-between items-center pt-3 border-t border-border text-xs">
                   <span className="text-muted-foreground">Total Debits = Total Credits</span>
-                  <span className="font-mono font-black text-foreground">₹50,000.00</span>
+                  <span className="tabular-nums font-semibold text-foreground">₹50,000.00</span>
                 </div>
               </div>
             </div>
@@ -1318,31 +1318,31 @@ export function Landing() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-bold text-foreground">Sales & Tax Summary (Year-To-Date)</span>
+                    <BarChart3 className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-sm font-semibold text-foreground">Sales & Tax Summary (Year-To-Date)</span>
                   </div>
                   <span className="text-xs text-muted-foreground">Updated Live</span>
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex justify-between py-1.5 border-b border-border/40 font-medium">
+                  <div className="flex justify-between py-1.5 border-b border-border/60 font-medium">
                     <span className="text-foreground">Total Invoiced Sales</span>
-                    <span className="font-mono font-bold text-foreground">₹14,50,000.00</span>
+                    <span className="tabular-nums font-medium text-foreground">₹14,50,000.00</span>
                   </div>
-                  <div className="flex justify-between py-1.5 border-b border-border/40 font-medium text-muted-foreground">
+                  <div className="flex justify-between py-1.5 border-b border-border/60 text-muted-foreground">
                     <span>GST Collected (IGST + CGST/SGST)</span>
-                    <span className="font-mono text-foreground">+ ₹2,61,000.00</span>
+                    <span className="tabular-nums text-foreground">+ ₹2,61,000.00</span>
                   </div>
-                  <div className="flex justify-between py-1.5 border-b border-border/40 font-medium text-muted-foreground">
+                  <div className="flex justify-between py-1.5 border-b border-border/60 text-muted-foreground">
                     <span>Credit Note Adjustments</span>
-                    <span className="font-mono text-foreground">- ₹45,000.00</span>
+                    <span className="tabular-nums text-foreground">- ₹45,000.00</span>
                   </div>
-                  <div className="flex justify-between py-2 border-t-2 border-border text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  <div className="flex justify-between py-2 border-t border-border text-sm font-semibold text-success">
                     <span>Total Net Collected</span>
-                    <span className="font-mono font-black">₹16,66,000.00</span>
+                    <span className="tabular-nums font-semibold">₹16,66,000.00</span>
                   </div>
                 </div>
               </div>
@@ -1417,21 +1417,21 @@ export function Landing() {
               </p>
             </div>
 
-            <div className="p-6 rounded-xl border border-border bg-card shadow-xs space-y-2.5">
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="p-6 rounded-xl border border-border bg-card space-y-2.5">
+              <div className="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-foreground">Complete Audit Logs</h4>
+              <h4 className="text-base font-semibold text-foreground">Complete Audit Logs</h4>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Every invoice created, payment recorded, and journal entry posted is timestamped with user details for full traceability.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl border border-border bg-card shadow-xs space-y-2.5">
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="p-6 rounded-xl border border-border bg-card space-y-2.5">
+              <div className="w-9 h-9 rounded-lg bg-info/10 text-info flex items-center justify-center">
                 <Lock className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-foreground">Soft-Delete Recovery (Trash)</h4>
+              <h4 className="text-base font-semibold text-foreground">Soft-Delete Recovery (Trash)</h4>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Accidentally deleted a customer or invoice? The built-in Trash center allows instant restoration so you never lose valuable records.
               </p>
@@ -1489,7 +1489,7 @@ export function Landing() {
       {/* FINAL CALL TO ACTION BANNER */}
       <section className="py-16 md:py-24 border-t border-border/80 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-bold text-foreground tracking-tight">
             Ready for clean invoicing and calm accounting?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
@@ -1499,7 +1499,7 @@ export function Landing() {
             <Button
               size="lg"
               onClick={() => navigateToAuth("/signup")}
-              className="h-12 px-8 text-sm font-semibold rounded-xl gap-2 shadow-sm"
+              className="h-11 px-7 text-sm font-medium gap-2"
             >
               Create Your Free Account
               <ArrowRight className="w-4 h-4" />
@@ -1531,7 +1531,7 @@ export function Landing() {
 
           {/* Col 2: Navigation */}
           <div className="space-y-2.5">
-            <h4 className="font-bold text-foreground uppercase tracking-wider text-[11px]">Product</h4>
+            <h4 className="font-medium text-foreground text-xs">Product</h4>
             <ul className="space-y-1.5">
               <li><a href="#features" className="hover:text-foreground transition-colors">Features</a></li>
               <li><a href="#ai-assistant" className="hover:text-foreground transition-colors">AI Assistant</a></li>
@@ -1542,7 +1542,7 @@ export function Landing() {
 
           {/* Col 3: Resources */}
           <div className="space-y-2.5">
-            <h4 className="font-bold text-foreground uppercase tracking-wider text-[11px]">Access</h4>
+            <h4 className="font-medium text-foreground text-xs">Access</h4>
             <ul className="space-y-1.5">
               <li><a href="#faqs" className="hover:text-foreground transition-colors">FAQs</a></li>
               <li><button type="button" onClick={() => navigateToAuth("/login")} className="hover:text-foreground transition-colors text-left cursor-pointer">Sign In</button></li>

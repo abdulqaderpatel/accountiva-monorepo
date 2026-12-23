@@ -329,7 +329,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 pt-16 sm:pt-24 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200"
+        className="fixed inset-0 bg-black/50 transition-opacity duration-150"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -338,11 +338,11 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
       <div
         role="dialog"
         aria-modal="true"
-        className="relative z-50 w-full max-w-2xl rounded-2xl border border-border/80 bg-background shadow-2xl transition-all duration-200 animate-in fade-in-0 zoom-in-95 flex flex-col overflow-hidden"
+        className="relative z-50 w-full max-w-2xl rounded-lg border border-border bg-popover text-popover-foreground shadow-lg transition-all duration-150 animate-in fade-in-0 zoom-in-95 flex flex-col overflow-hidden"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-border/60 bg-muted/20 gap-3">
-          <Search className="size-5 text-muted-foreground shrink-0" />
+        <div className="flex items-center px-3 py-2.5 border-b border-border gap-2.5">
+          <Search className="size-4 text-muted-foreground shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -352,7 +352,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
               setSelectedIndex(0);
             }}
             placeholder="Search invoices, clients, items, or jump to page..."
-            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           {query ? (
             <button
@@ -360,22 +360,22 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
                 setQuery("");
                 setSelectedIndex(0);
               }}
-              className="text-muted-foreground hover:text-foreground transition-colors p-1"
+              className="text-muted-foreground hover:text-foreground transition-colors p-1 cursor-pointer"
             >
               <X className="size-4" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-muted border border-border rounded text-muted-foreground">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-medium bg-muted border border-border rounded text-muted-foreground">
               ESC
             </kbd>
           )}
         </div>
 
         {/* Results List */}
-        <div className="max-h-96 overflow-y-auto p-2 space-y-1">
+        <div className="max-h-96 overflow-y-auto p-1.5 space-y-0.5">
           {searchResults.length === 0 ? (
-            <div className="py-12 text-center text-xs text-muted-foreground">
-              No results found for &ldquo;<span className="font-semibold text-foreground">{query}</span>&rdquo;
+            <div className="py-12 text-center text-sm text-muted-foreground">
+              No results found for &ldquo;<span className="font-medium text-foreground">{query}</span>&rdquo;
             </div>
           ) : (
             searchResults.map((item, idx) => {
@@ -387,31 +387,24 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={cn(
-                    "flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors text-left group",
-                    isSelected ? "bg-primary text-primary-foreground shadow-xs" : "hover:bg-muted/50 text-foreground"
+                    "flex items-center justify-between px-2.5 py-2 rounded-sm cursor-pointer transition-colors text-left group",
+                    isSelected ? "bg-accent text-accent-foreground" : "hover:bg-accent/60 text-foreground"
                   )}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors",
-                        isSelected
-                          ? "bg-primary-foreground/20 text-primary-foreground"
-                          : "bg-muted text-muted-foreground group-hover:text-foreground"
+                        "flex size-8 items-center justify-center rounded-md border border-border bg-background shrink-0",
+                        isSelected ? "text-foreground" : "text-muted-foreground"
                       )}
                     >
                       <Icon className="size-4" />
                     </div>
                     <div className="min-w-0 truncate">
-                      <div className="text-xs font-semibold truncate leading-tight">
+                      <div className="text-sm font-medium truncate leading-tight">
                         {item.title}
                       </div>
-                      <div
-                        className={cn(
-                          "text-[11px] truncate leading-tight mt-0.5",
-                          isSelected ? "text-primary-foreground/80" : "text-muted-foreground"
-                        )}
-                      >
+                      <div className="text-xs text-muted-foreground truncate leading-tight mt-0.5">
                         {item.subtitle}
                       </div>
                     </div>
@@ -419,20 +412,20 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
 
                   <div className="flex items-center gap-2 shrink-0 ml-3">
                     {item.shortcut && (
-                      <span className="text-[9px] font-mono text-muted-foreground/80 bg-muted px-1.5 py-0.5 rounded border border-border/50">
+                      <span className="text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded border border-border">
                         {item.shortcut}
                       </span>
                     )}
                     <Badge
-                      variant={isSelected ? "secondary" : item.badgeVariant || "outline"}
-                      className="text-[10px] font-normal"
+                      variant={item.badgeVariant || "outline"}
+                      size="sm"
                     >
                       {item.type}
                     </Badge>
                     <ArrowRight
                       className={cn(
                         "size-3.5 transition-transform group-hover:translate-x-0.5",
-                        isSelected ? "text-primary-foreground" : "text-muted-foreground"
+                        isSelected ? "text-foreground" : "text-muted-foreground"
                       )}
                     />
                   </div>
@@ -443,7 +436,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="flex items-center justify-between px-4 py-2 border-t border-border/60 bg-muted/30 text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between px-3 py-2 border-t border-border bg-muted/40 text-xs text-muted-foreground">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
               <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] font-mono">↑</kbd>

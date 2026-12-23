@@ -314,21 +314,22 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontSize: 18,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   createBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 7,
     borderRadius: 8,
   },
   createBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   searchWrapper: {
     paddingHorizontal: 16,
@@ -338,13 +339,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 12,
-    height: 38,
+    height: 40,
   },
   searchInput: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 14,
   },
   filterWrapper: {
     paddingVertical: 10,
@@ -354,18 +355,18 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   chip: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 8,
+    borderRadius: 6,
     borderWidth: 1,
   },
   chipText: {
-    fontSize: 12,
+    fontSize: 13,
   },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 24,
-    gap: 12,
+    gap: 10,
   },
   loadingContainer: {
     paddingVertical: 40,
@@ -384,7 +385,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderWidth: 1,
-    borderRadius: 14,
+    borderRadius: 12,
     padding: 14,
   },
   cardTopRow: {
@@ -402,16 +403,16 @@ const styles = StyleSheet.create({
   invoiceAvatar: {
     width: 36,
     height: 36,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   customerName: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
     marginBottom: 2,
-    fontFamily: fonts.display,
+    fontFamily: fonts.semiBold,
   },
   invoiceMeta: {
     fontSize: 12,
@@ -431,6 +432,8 @@ const styles = StyleSheet.create({
   },
   totalAmount: {
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
 });

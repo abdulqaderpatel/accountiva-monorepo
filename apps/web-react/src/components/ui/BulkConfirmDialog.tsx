@@ -65,25 +65,25 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <div className="flex items-center gap-3">
+          <div className="flex items-start gap-3">
             <div
-              className={`size-10 rounded-full flex items-center justify-center shrink-0 ${
+              className={`flex size-9 shrink-0 items-center justify-center rounded-md border ${
                 variant === "destructive"
-                  ? "bg-destructive/10 text-destructive"
-                  : "bg-primary/10 text-primary"
+                  ? "border-destructive/20 bg-destructive/10 text-destructive"
+                  : "border-border bg-muted text-foreground"
               }`}
             >
               {variant === "destructive" ? (
-                <AlertTriangle className="size-5" />
+                <AlertTriangle className="size-4" />
               ) : (
-                <Info className="size-5" />
+                <Info className="size-4" />
               )}
             </div>
-            <div>
-              <DialogTitle className="text-base font-semibold">
+            <div className="space-y-1 text-left">
+              <DialogTitle>
                 {formattedTitle}
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-1">
+              <DialogDescription>
                 {description}
               </DialogDescription>
             </div>
@@ -92,21 +92,21 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
 
         {/* Preview of items to be affected */}
         {itemNames && itemNames.length > 0 && (
-          <div className="my-2 p-3 bg-muted/50 rounded-lg border border-border/60 text-xs">
-            <p className="font-medium text-muted-foreground mb-1.5">
+          <div className="my-2 rounded-md border border-border bg-muted/50 p-3 text-xs">
+            <p className="mb-1.5 font-medium text-muted-foreground">
               Selected {effectiveCount === 1 ? (itemLabel ? itemLabel.replace(/s$/, "") : "record") : (itemLabel || "records")} ({effectiveCount}):
             </p>
             <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
               {itemNames.slice(0, 10).map((name, idx) => (
                 <span
                   key={idx}
-                  className="px-2 py-0.5 rounded-md bg-background border border-border text-foreground font-mono text-[11px]"
+                  className="rounded-sm border border-border bg-background px-2 py-0.5 tabular-nums text-[11px] text-foreground"
                 >
                   {name}
                 </span>
               ))}
               {itemNames.length > 10 && (
-                <span className="text-muted-foreground text-[11px] self-center">
+                <span className="self-center text-[11px] text-muted-foreground">
                   +{itemNames.length - 10} more
                 </span>
               )}
@@ -114,12 +114,11 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
           </div>
         )}
 
-        <DialogFooter className="gap-2 sm:gap-0 mt-3">
+        <DialogFooter className="mt-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="text-xs cursor-pointer"
             disabled={effectiveLoading}
             onClick={handleCancel}
           >
@@ -129,7 +128,6 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
             type="button"
             variant={variant === "destructive" ? "destructive" : "default"}
             size="sm"
-            className="text-xs gap-1.5 cursor-pointer"
             disabled={effectiveLoading}
             onClick={onConfirm}
           >

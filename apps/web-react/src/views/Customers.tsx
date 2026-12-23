@@ -262,14 +262,13 @@ export function Customers() {
         subtitle="Manage your client relationships, contact information, and billing histories"
         icon={Users}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => setIsBulkUploadOpen(true)}
-            className="h-9 px-3.5 text-xs font-medium border-border shadow-2xs cursor-pointer"
           >
-            <FileUp className="size-3.5 mr-1.5 text-muted-foreground" />
+            <FileUp className="size-4 text-muted-foreground" />
             Import Customers
           </Button>
           <Button
@@ -278,19 +277,18 @@ export function Customers() {
               setEditingCustomer(null);
               setIsAddOpen(true);
             }}
-            className="h-9 px-4 text-xs font-semibold shadow-xs cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1.5" />
+            <Plus className="size-4" />
             New Customer
           </Button>
         </div>
       </StickyPageHeader>
 
-      <div className="px-8 pt-2 pb-36 max-w-7xl mx-auto space-y-8 flex-1 w-full">
+      <div className="px-4 sm:px-6 md:px-8 pt-2 pb-24 max-w-7xl mx-auto space-y-6 flex-1 w-full">
         {/* Search & Select All Toolbar */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div className="relative max-w-md w-full group">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground/60 group-focus-within:text-primary transition-colors duration-150" />
+          <div className="relative max-w-md w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
             <Input
               value={search}
               onChange={(e) => {
@@ -298,13 +296,13 @@ export function Customers() {
                 setPage(1);
               }}
               placeholder="Search by code, name, email or company..."
-              className="h-9 w-full pl-9 pr-8 bg-background/50 hover:bg-background/80 focus:bg-background/90 border-border/70 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary/30 rounded-lg text-xs font-medium placeholder:text-muted-foreground/60 shadow-none transition-colors"
+              className="pl-9 pr-8"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-md text-muted-foreground/50 hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-sm text-muted-foreground hover:text-foreground cursor-pointer"
                 title="Clear search"
               >
                 <X className="size-3.5" />
@@ -327,7 +325,7 @@ export function Customers() {
               />
               <label
                 htmlFor="select-all-customers"
-                className="text-xs font-medium text-muted-foreground cursor-pointer select-none"
+                className="text-sm text-muted-foreground cursor-pointer select-none"
               >
                 Select all on page ({paginatedCustomers.length})
               </label>
@@ -335,25 +333,22 @@ export function Customers() {
           )}
         </div>
 
-        {/* 3-Column Card Grid matching Vue */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 3-Column Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {isLoading && paginatedCustomers.length === 0 ? (
             [1, 2, 3, 4, 5, 6].map((i) => (
-              <Card
-                key={i}
-                className="bg-card/50 border-border/60 shadow-2xs rounded-2xl transition-all duration-300 py-0 gap-0 overflow-hidden"
-              >
-                <CardContent className="p-6">
+              <Card key={i} size="sm" className="gap-0 py-0">
+                <CardContent className="p-5">
                   <div className="flex items-start justify-between mb-4">
-                    <Skeleton className="size-12 rounded-2xl" />
-                    <Skeleton className="size-8 rounded-lg" />
+                    <Skeleton className="size-10 rounded-lg" />
+                    <Skeleton className="size-8 rounded-md" />
                   </div>
                   <div className="space-y-3">
                     <div className="space-y-2">
                       <Skeleton className="h-5 w-3/4" />
                       <Skeleton className="h-3 w-1/2" />
                     </div>
-                    <div className="space-y-1.5 pt-2 border-t border-border/50">
+                    <div className="space-y-1.5 pt-2 border-t border-border">
                       <Skeleton className="h-3 w-2/3" />
                       <Skeleton className="h-3 w-1/2" />
                     </div>
@@ -362,21 +357,19 @@ export function Customers() {
               </Card>
             ))
           ) : paginatedCustomers.length === 0 ? (
-            <div className="col-span-full py-16 text-center">
-              <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3">
-                <div className="size-14 rounded-2xl bg-muted/60 flex items-center justify-center">
-                  <Users className="size-7 text-muted-foreground/40" />
+            <div className="col-span-full py-16 text-center rounded-lg border border-dashed border-border bg-card">
+              <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-2">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                  <Users className="size-5" />
                 </div>
-                <div className="space-y-1 text-center">
-                  <h3 className="text-sm font-bold text-foreground">
-                    No customers found
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {search
-                      ? "No clients match the search keyword."
-                      : "Add clients to start creating invoices and estimates."}
-                  </p>
-                </div>
+                <h3 className="text-base font-semibold text-foreground">
+                  No customers found
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {search
+                    ? "No clients match the search keyword."
+                    : "Add clients to start creating invoices and estimates."}
+                </p>
               </div>
             </div>
           ) : (
@@ -395,15 +388,13 @@ export function Customers() {
                 <Card
                   key={cust.id}
                   onClick={() => navigate({ to: `/customers/${cust.id}` })}
-                  className={`bg-card/50 border-border/60 hover:border-primary/40 shadow-2xs hover:shadow-xs transition-all duration-300 group relative overflow-hidden cursor-pointer rounded-2xl backdrop-blur-xs py-0 gap-0 ${
+                  className={`group relative cursor-pointer py-0 gap-0 transition-colors hover:border-foreground/25 ${
                     isSelected
-                      ? "ring-2 ring-primary border-primary bg-primary/10 dark:bg-primary/15"
+                      ? "ring-2 ring-primary border-primary"
                       : ""
                   }`}
                 >
-                  <div className="h-[2.5px] w-full bg-primary/20 group-hover:bg-primary/50 transition-colors" />
-
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <div
@@ -421,7 +412,7 @@ export function Customers() {
                           />
                         </div>
 
-                        <div className="size-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-xl transition-transform duration-200 group-hover:scale-105 shadow-2xs">
+                        <div className="flex size-10 items-center justify-center rounded-lg bg-muted text-foreground font-semibold text-base border border-border">
                           {initials}
                         </div>
                       </div>
@@ -435,33 +426,30 @@ export function Customers() {
                             <Button
                               variant="ghost"
                               size="icon-sm"
-                              className="size-8 rounded-lg text-muted-foreground/70 hover:text-foreground hover:bg-primary/10 opacity-70 group-hover:opacity-100 transition-colors cursor-pointer"
+                              className="text-muted-foreground hover:text-foreground opacity-70 group-hover:opacity-100"
                             >
                               <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent
-                            align="end"
-                            className="w-40 rounded-xl p-1 shadow-xl"
-                          >
+                          <DropdownMenuContent align="end" className="w-40">
                             <DropdownMenuItem
                               onClick={() => {
                                 setEditingCustomer(cust);
                                 setIsAddOpen(true);
                               }}
-                              className="cursor-pointer gap-2 text-xs font-semibold"
+                              className="cursor-pointer"
                             >
-                              <Pencil className="size-3.5 text-muted-foreground" />
+                              <Pencil className="size-4 text-muted-foreground" />
                               Edit Customer
                             </DropdownMenuItem>
 
-                            <DropdownMenuSeparator className="my-1 bg-border/60" />
+                            <DropdownMenuSeparator />
 
                             <DropdownMenuItem
                               onClick={() => handleDelete(cust.id, cust.name)}
-                              className="cursor-pointer gap-2 text-xs font-semibold text-destructive hover:bg-destructive/10"
+                              className="cursor-pointer text-destructive focus:bg-destructive/10 focus:text-destructive"
                             >
-                              <Trash2 className="size-3.5" />
+                              <Trash2 className="size-4" />
                               Delete Customer
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -472,39 +460,39 @@ export function Customers() {
                     <div className="space-y-3">
                       <div>
                         <div className="flex justify-between items-start gap-2">
-                          <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors truncate">
+                          <h3 className="text-base font-semibold leading-tight text-foreground truncate">
                             {cust.name}
                           </h3>
                         </div>
                         {cust.company && (
-                          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1 truncate">
+                          <div className="flex items-center gap-1.5 text-sm text-muted-foreground mt-1 truncate">
                             <Building2 className="size-3.5 shrink-0" />
                             <span className="truncate">{cust.company}</span>
                           </div>
                         )}
                       </div>
 
-                      <div className="space-y-1.5 pt-2 border-t border-border/50 text-xs text-muted-foreground">
+                      <div className="space-y-1.5 pt-3 border-t border-border text-xs text-muted-foreground">
                         {cust.email && (
                           <div className="flex items-center gap-2 truncate">
-                            <Mail className="size-3.5 shrink-0 text-muted-foreground/60" />
+                            <Mail className="size-3.5 shrink-0" />
                             <span className="truncate">{cust.email}</span>
                           </div>
                         )}
                         {cust.phone && (
                           <div className="flex items-center gap-2 truncate">
-                            <Phone className="size-3.5 shrink-0 text-muted-foreground/60" />
+                            <Phone className="size-3.5 shrink-0" />
                             <span>{cust.phone}</span>
                           </div>
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-border/50 flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <div className="pt-3 border-t border-border flex items-center justify-between">
+                        <span className="text-xs text-muted-foreground">
                           Outstanding
                         </span>
                         <span
-                          className={`text-xs font-mono font-bold ${balance > 0 ? "text-amber-600 dark:text-amber-400" : "text-foreground"}`}
+                          className={`text-sm font-medium tabular-nums ${balance > 0 ? "text-warning" : "text-foreground"}`}
                         >
                           {formatCurrency(balance)}
                         </span>

@@ -50,32 +50,31 @@ export function PaginationBar({
   const pages = getPageNumbers();
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border-t border-border/70 bg-card/30">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border px-4 py-3">
       <div className="flex items-center gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Showing{" "}
-          <span className="font-mono text-foreground font-bold">{from}</span>
-          {" to "}
-          <span className="font-mono text-foreground font-bold">{to}</span>
+          <span className="font-medium tabular-nums text-foreground">{from}</span>
+          {"–"}
+          <span className="font-medium tabular-nums text-foreground">{to}</span>
           {" of "}
-          <span className="font-mono text-foreground font-bold">{total}</span>
+          <span className="font-medium tabular-nums text-foreground">{total}</span>
           {" "}
-          {label}
+          {label.toLowerCase()}
         </p>
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="icon-sm"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
             aria-label="Previous page"
-            className="h-8 w-8 rounded-xl border-border/70 hover:bg-muted/50 shadow-2xs disabled:opacity-40 cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="size-4" />
           </Button>
 
           <div className="flex items-center gap-1">
@@ -84,21 +83,21 @@ export function PaginationBar({
                 <Button
                   key={p}
                   type="button"
-                  variant="ghost"
-                  size="sm"
+                  variant={page === p ? "outline" : "ghost"}
+                  size="icon-sm"
                   onClick={() => onPageChange(p)}
-                  className={`h-8 w-8 rounded-xl font-bold text-xs transition-all cursor-pointer ${
+                  className={
                     page === p
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  }`}
+                      ? "font-medium tabular-nums"
+                      : "text-muted-foreground font-normal tabular-nums"
+                  }
                 >
                   {p}
                 </Button>
               ) : (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-1 text-xs text-muted-foreground select-none"
+                  className="px-1.5 text-sm text-muted-foreground select-none"
                 >
                   ...
                 </span>
@@ -109,13 +108,12 @@ export function PaginationBar({
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="icon-sm"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
             aria-label="Next page"
-            className="h-8 w-8 rounded-xl border-border/70 hover:bg-muted/50 shadow-2xs disabled:opacity-40 cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="size-4" />
           </Button>
         </div>
       )}

@@ -151,51 +151,51 @@ export function BookmarksCenter() {
         return {
           label: "Invoice",
           icon: FileText,
-          bgClass: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-          badgeClass: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20",
+          bgClass: "bg-info/10 text-info border-info/25",
+          badgeClass: "bg-info/10 text-info border-info/25",
         };
       case "expense":
         return {
           label: "Expense",
           icon: Receipt,
-          bgClass: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-          badgeClass: "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20",
+          bgClass: "bg-destructive/10 text-destructive border-destructive/25",
+          badgeClass: "bg-destructive/10 text-destructive border-destructive/25",
         };
       case "bill":
         return {
           label: "Bill",
           icon: FileText,
-          bgClass: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-          badgeClass: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20",
+          bgClass: "bg-warning/10 text-warning border-warning/25",
+          badgeClass: "bg-warning/10 text-warning border-warning/25",
         };
       case "estimate":
         return {
           label: "Estimate",
           icon: Calculator,
-          bgClass: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
-          badgeClass: "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/20",
+          bgClass: "bg-muted text-foreground border-border",
+          badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       case "customer":
       case "vendor":
         return {
           label: type === "customer" ? "Customer" : "Vendor",
           icon: Users,
-          bgClass: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-          badgeClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
+          bgClass: "bg-success/10 text-success border-success/25",
+          badgeClass: "bg-success/10 text-success border-success/25",
         };
       case "journal":
         return {
           label: "Journal",
           icon: BookOpen,
-          bgClass: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-          badgeClass: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20",
+          bgClass: "bg-muted text-foreground border-border",
+          badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       case "report":
         return {
           label: "Report",
           icon: BarChart3,
-          bgClass: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-          badgeClass: "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20",
+          bgClass: "bg-muted text-foreground border-border",
+          badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       default:
         return {
@@ -210,18 +210,18 @@ export function BookmarksCenter() {
   const getStatusBadgeClass = (status: string) => {
     const s = (status || "").toLowerCase();
     if (s === "paid" || s === "approved" || s === "completed") {
-      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25";
+      return "bg-success/10 text-success border-success/25";
     }
     if (s === "draft") {
-      return "bg-muted text-muted-foreground border-border/70";
+      return "bg-secondary text-secondary-foreground border-transparent";
     }
     if (s === "outstanding" || s === "pending" || s === "open" || s === "sent") {
-      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25";
+      return "bg-warning/10 text-warning border-warning/25";
     }
     if (s === "overdue" || s === "cancelled" || s === "void") {
-      return "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25";
+      return "bg-destructive/10 text-destructive border-destructive/25";
     }
-    return "bg-muted text-muted-foreground border-border/70";
+    return "bg-secondary text-secondary-foreground border-transparent";
   };
 
   const handleNavigate = (bookmark: Bookmark) => {
@@ -267,21 +267,21 @@ export function BookmarksCenter() {
         ref={triggerRef}
         variant="ghost"
         size="icon-sm"
-        className={`size-8 rounded-lg relative transition-all duration-150 cursor-pointer ${
+        className={`size-8 rounded-md relative transition-colors cursor-pointer ${
           isOpen
-            ? "bg-muted text-foreground ring-1 ring-border"
-            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+            ? "bg-accent text-accent-foreground"
+            : "text-muted-foreground hover:text-foreground hover:bg-accent"
         }`}
         title="Bookmarks"
         onClick={togglePanel}
       >
         <BookmarkIcon
-          className={`size-4 transition-colors stroke-[2] ${
+          className={`size-4 transition-colors ${
             totalCount > 0 ? "text-primary" : "text-muted-foreground"
           }`}
         />
         {totalCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 rounded-full bg-primary text-primary-foreground font-bold text-[9px] flex items-center justify-center px-1 ring-2 ring-sidebar select-none shadow-2xs">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 rounded-full bg-primary text-primary-foreground font-medium text-[10px] tabular-nums flex items-center justify-center px-1 ring-2 ring-background select-none">
             {totalCount > 99 ? "99+" : totalCount}
           </span>
         )}
@@ -291,17 +291,15 @@ export function BookmarksCenter() {
       {isOpen && (
         <div
           ref={panelRef}
-          className="absolute right-0 mt-2 w-[350px] sm:w-[420px] rounded-xl bg-popover text-popover-foreground border border-border shadow-xl z-50 overflow-hidden flex flex-col max-h-[540px] select-none animate-in fade-in slide-in-from-top-2 duration-150"
+          className="absolute right-0 mt-2 w-[350px] sm:w-[420px] rounded-md bg-popover text-popover-foreground border border-border shadow-md z-50 overflow-hidden flex flex-col max-h-[540px] select-none animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {/* Header */}
-          <div className="px-4 py-3 border-b border-border/70 flex items-center justify-between bg-card/60">
+          <div className="px-4 py-3 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                <BookmarkIcon className="w-3.5 h-3.5 text-primary stroke-[2]" />
-              </div>
-              <h3 className="text-xs font-semibold tracking-tight text-foreground">Bookmarks</h3>
+              <BookmarkIcon className="size-4 text-muted-foreground" />
+              <h3 className="text-sm font-medium text-foreground">Bookmarks</h3>
               {totalCount > 0 && (
-                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground border border-border/60">
+                <span className="text-xs font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground tabular-nums">
                   {totalCount}
                 </span>
               )}
@@ -310,30 +308,30 @@ export function BookmarksCenter() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
+              className="p-1 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
               title="Close (Esc)"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="size-3.5" />
             </button>
           </div>
 
           {/* Search & Tabs */}
-          <div className="p-3 border-b border-border/50 bg-background/50 space-y-2.5">
+          <div className="p-3 border-b border-border space-y-2.5">
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/60 pointer-events-none" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title, contact, or status..."
-                className="h-8 pl-8 pr-7 text-xs bg-muted/40 focus:bg-background border-border/60 rounded-md shadow-none"
+                className="h-8 pl-8 pr-7 text-xs"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                 >
-                  <X className="w-3 h-3" />
+                  <X className="size-3" />
                 </button>
               )}
             </div>
@@ -345,20 +343,14 @@ export function BookmarksCenter() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
                       activeTab === tab.id
-                        ? "bg-primary text-primary-foreground shadow-2xs font-semibold"
-                        : "bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/30"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
-                        activeTab === tab.id
-                          ? "bg-primary-foreground/20 text-primary-foreground"
-                          : "bg-background/80 text-muted-foreground border border-border/40"
-                      }`}
-                    >
+                    <span className="text-[11px] opacity-80 tabular-nums">
                       {getTabCount(tab.id)}
                     </span>
                   </button>
@@ -371,20 +363,20 @@ export function BookmarksCenter() {
           <div className="flex-1 overflow-y-auto p-2 space-y-1 custom-scrollbar min-h-[160px] max-h-[350px]">
             {bookmarks.length === 0 ? (
               <div className="py-12 text-center flex flex-col items-center justify-center px-6 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center text-muted-foreground/60">
+                <div className="w-10 h-10 rounded-lg bg-muted border border-border flex items-center justify-center text-muted-foreground">
                   <BookmarkIcon className="w-5 h-5" />
                 </div>
                 <div className="space-y-1 max-w-[240px]">
-                  <h4 className="text-xs font-semibold text-foreground">No bookmarks saved</h4>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    Bookmark key records from invoices, expenses, or bills to quickly access them here.
+                  <h4 className="text-sm font-medium text-foreground">No bookmarks saved</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Bookmark key records from invoices, estimates, or customers to quickly access them here.
                   </p>
                 </div>
               </div>
             ) : filteredBookmarks.length === 0 ? (
               <div className="py-8 text-center flex flex-col items-center justify-center px-4 space-y-1">
                 <p className="text-xs font-medium text-foreground">No matching bookmarks found</p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Try adjusting your search query or category filter.
                 </p>
               </div>
@@ -398,11 +390,11 @@ export function BookmarksCenter() {
                   <div
                     key={item.id}
                     onClick={() => handleNavigate(item)}
-                    className="group p-2.5 rounded-lg border border-border/30 hover:border-border/80 hover:bg-muted/50 cursor-pointer transition-all duration-150 flex items-center justify-between gap-3 relative"
+                    className="group p-2.5 rounded-md border border-transparent hover:border-border hover:bg-accent/50 cursor-pointer transition-colors flex items-center justify-between gap-3 relative"
                   >
                     {/* Icon */}
                     <div
-                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${config.bgClass}`}
+                      className={`w-8 h-8 rounded-md border flex items-center justify-center shrink-0 ${config.bgClass}`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
@@ -410,11 +402,11 @@ export function BookmarksCenter() {
                     {/* Details */}
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                        <span className="text-xs font-medium text-foreground truncate group-hover:text-primary transition-colors">
                           {item.title}
                         </span>
                         <span
-                          className={`text-[9px] font-medium px-1.5 py-0.2 rounded border capitalize tracking-normal shrink-0 ${config.badgeClass}`}
+                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md border capitalize shrink-0 ${config.badgeClass}`}
                         >
                           {config.label}
                         </span>
@@ -422,15 +414,15 @@ export function BookmarksCenter() {
 
                       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
                         {cleanSub && (
-                          <span className="truncate font-medium text-muted-foreground">
+                          <span className="truncate text-muted-foreground">
                             {cleanSub}
                           </span>
                         )}
                         {cleanSub && (item.metadata?.date || item.created_at) && (
-                          <span className="text-muted-foreground/30">•</span>
+                          <span className="text-muted-foreground/50">•</span>
                         )}
                         {(item.metadata?.date || item.created_at) && (
-                          <span className="shrink-0 text-muted-foreground/70 text-[10px]">
+                          <span className="shrink-0 text-muted-foreground tabular-nums">
                             {formatDate(item.metadata?.date || item.created_at)}
                           </span>
                         )}
@@ -443,14 +435,14 @@ export function BookmarksCenter() {
                         {item.metadata?.amount !== undefined &&
                           item.metadata?.amount !== null &&
                           item.metadata?.amount !== "" && (
-                            <div className="text-xs font-bold text-foreground font-mono tabular-nums tracking-tight">
+                            <div className="text-xs font-semibold text-foreground tabular-nums">
                               {formatCurrency(Number(item.metadata.amount))}
                             </div>
                           )}
                         {item.metadata?.status && (
                           <div>
                             <span
-                              className={`text-[9px] font-medium px-1.5 py-0.2 rounded border capitalize inline-block ${getStatusBadgeClass(
+                              className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md border capitalize inline-block ${getStatusBadgeClass(
                                 item.metadata.status
                               )}`}
                             >
@@ -464,7 +456,7 @@ export function BookmarksCenter() {
                       <button
                         type="button"
                         onClick={(e) => handleRemove(e, item.id)}
-                        className="p-1 rounded-md text-muted-foreground/40 hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-all duration-150 cursor-pointer"
+                        className="p-1 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                         title="Remove bookmark"
                       >
                         <BookmarkX className="w-3.5 h-3.5" />
@@ -477,16 +469,15 @@ export function BookmarksCenter() {
           </div>
 
           {/* Footer */}
-          <div className="px-3.5 py-2.5 border-t border-border/50 bg-muted/20 flex items-center justify-between text-[11px] text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary/70" />
+          <div className="px-3.5 py-2.5 border-t border-border bg-muted/30 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 tabular-nums">
               <span>
                 {filteredBookmarks.length}{" "}
                 {filteredBookmarks.length === 1 ? "record" : "records"}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[10px]">
+            <div className="flex items-center gap-2 text-[11px]">
               {totalCount > 0 && (
                 <>
                   <button
@@ -499,9 +490,9 @@ export function BookmarksCenter() {
                   <span className="text-border">•</span>
                 </>
               )}
-              <span className="text-muted-foreground/70">
+              <span className="text-muted-foreground">
                 Press{" "}
-                <kbd className="px-1 py-0.5 text-[9px] font-mono font-semibold bg-background border border-border/60 rounded shadow-2xs">
+                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-background border border-border rounded">
                   Esc
                 </kbd>{" "}
                 to close

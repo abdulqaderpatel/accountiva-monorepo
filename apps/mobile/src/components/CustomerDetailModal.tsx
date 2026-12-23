@@ -383,7 +383,7 @@ export function CustomerDetailModal({
                     styles.tabSwitchText,
                     {
                       color: activeTab === 'overview' ? colors.primaryForeground : colors.foreground,
-                      fontWeight: activeTab === 'overview' ? '700' : '500',
+                      fontWeight: activeTab === 'overview' ? '600' : '500',
                     },
                   ]}
                 >
@@ -407,7 +407,7 @@ export function CustomerDetailModal({
                     styles.tabSwitchText,
                     {
                       color: activeTab === 'statement' ? colors.primaryForeground : colors.foreground,
-                      fontWeight: activeTab === 'statement' ? '700' : '500',
+                      fontWeight: activeTab === 'statement' ? '600' : '500',
                     },
                   ]}
                 >
@@ -655,8 +655,8 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
     borderWidth: 1,
     maxHeight: '90%',
   },
@@ -670,8 +670,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   headerRight: {
     flexDirection: 'row',
@@ -701,15 +701,15 @@ const styles = StyleSheet.create({
   avatar: {
     width: 48,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   customerName: {
     fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   companyName: {
     fontSize: 12,
@@ -727,14 +727,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    height: 38,
-    borderRadius: 10,
+    height: 36,
+    borderRadius: 8,
     borderWidth: 1,
   },
   quickActionText: {
     fontSize: 12,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   quickActionBtnPrimary: {
     flex: 1,
@@ -742,13 +742,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    height: 38,
-    borderRadius: 10,
+    height: 36,
+    borderRadius: 8,
   },
   quickActionTextPrimary: {
     fontSize: 12,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -757,15 +757,13 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   sectionTitle: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   addInvoiceLink: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     fontFamily: fonts.semiBold,
   },
   emptyInvoicesCard: {
@@ -784,7 +782,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 12,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
   },
   invoiceLeft: {
@@ -801,8 +799,9 @@ const styles = StyleSheet.create({
   },
   invNumber: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   invDate: {
     fontSize: 11,
@@ -815,8 +814,9 @@ const styles = StyleSheet.create({
   },
   invAmount: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   detailCard: {
     padding: 14,
@@ -834,13 +834,14 @@ const styles = StyleSheet.create({
   },
   dataValue: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: '500',
     fontFamily: fonts.medium,
   },
   balanceValue: {
     fontSize: 16,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   divider: {
     height: 1,
@@ -859,15 +860,15 @@ const styles = StyleSheet.create({
   },
   tabSwitchBtn: {
     flex: 1,
-    paddingVertical: 10,
-    borderRadius: 12,
+    paddingVertical: 9,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   tabSwitchText: {
     fontSize: 12,
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
   },
   statementGrid: {
     flexDirection: 'row',
@@ -876,33 +877,33 @@ const styles = StyleSheet.create({
   statementBox: {
     flex: 1,
     padding: 10,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
   },
   statementBoxLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
-    textTransform: 'uppercase',
     marginBottom: 4,
   },
   statementBoxValue: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   shareStatementBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingVertical: 12,
-    borderRadius: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
     borderWidth: 1,
   },
   shareStatementText: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   statementRow: {
     flexDirection: 'row',

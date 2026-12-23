@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     borderWidth: 1,
-    borderRadius: 14,
+    borderRadius: 12,
     padding: 14,
   },
   cardHeader: {
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
   customFieldsCard: {
     marginTop: 12,
     padding: 14,
-    borderRadius: 14,
+    borderRadius: 12,
     borderWidth: 1,
     gap: 12,
   },
@@ -252,8 +252,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   customFieldInputWrap: {
-    height: 44,
-    borderRadius: 10,
+    height: 42,
+    borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 12,
     justifyContent: 'center',

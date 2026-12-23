@@ -59,7 +59,7 @@ export function Modal({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           className={cn(
-            "fixed inset-0 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            "fixed inset-0 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             zIndexClass,
           )}
         />
@@ -68,7 +68,7 @@ export function Modal({
             if (!closeOnBackdrop) e.preventDefault();
           }}
           className={cn(
-            "fixed left-1/2 top-1/2 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-lg outline-none duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            "fixed left-1/2 top-1/2 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border bg-background text-foreground shadow-lg outline-none duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
             zIndexClass,
             resolvedMaxWidth,
           )}
@@ -80,12 +80,12 @@ export function Modal({
             <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border bg-background px-6 py-4">
               <div className="min-w-0 space-y-1">
                 {title && (
-                  <DialogPrimitive.Title className="text-base font-semibold leading-tight tracking-tight text-foreground">
+                  <DialogPrimitive.Title className="text-lg font-semibold leading-none tracking-tight text-foreground">
                     {title}
                   </DialogPrimitive.Title>
                 )}
                 {description ? (
-                  <DialogPrimitive.Description className="text-xs leading-relaxed text-muted-foreground">
+                  <DialogPrimitive.Description className="text-sm text-muted-foreground">
                     {description}
                   </DialogPrimitive.Description>
                 ) : (
@@ -96,7 +96,7 @@ export function Modal({
               </div>
               <DialogPrimitive.Close
                 aria-label="Close dialog"
-                className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="ring-offset-background focus:ring-ring rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden cursor-pointer"
               >
                 <X className="size-4" />
               </DialogPrimitive.Close>

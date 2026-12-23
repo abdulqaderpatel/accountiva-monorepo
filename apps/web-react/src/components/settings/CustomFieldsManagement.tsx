@@ -274,56 +274,56 @@ export function CustomFieldsManagement() {
   const getDataTypeIcon = (type: string) => {
     switch (type) {
       case "number":
-        return <Hash className="size-3.5 text-blue-500" />;
+        return <Hash className="size-3.5 text-info" />;
       case "date":
-        return <Calendar className="size-3.5 text-amber-500" />;
+        return <Calendar className="size-3.5 text-warning" />;
       case "dropdown":
-        return <ListFilter className="size-3.5 text-violet-500" />;
+        return <ListFilter className="size-3.5 text-muted-foreground" />;
       case "checkbox":
-        return <CheckSquare2 className="size-3.5 text-emerald-500" />;
+        return <CheckSquare2 className="size-3.5 text-success" />;
       default:
         return <Type className="size-3.5 text-muted-foreground" />;
     }
   };
 
   return (
-    <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
-      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+    <Card>
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
           <CardTitle className="text-base flex items-center gap-2">
-            <SlidersHorizontal className="size-4 text-primary" />
-            Custom Fields & Metadata
+            <SlidersHorizontal className="size-4 text-muted-foreground" />
+            Custom Fields &amp; Metadata
           </CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription>
             Extend your documents and records with custom tracking attributes and PDF document fields.
           </CardDescription>
         </div>
-        <Button size="sm" onClick={openCreateModal} className="gap-1.5 font-bold cursor-pointer">
+        <Button size="sm" onClick={openCreateModal}>
           <Plus className="size-4" />
           <span>Add Custom Field</span>
         </Button>
       </CardHeader>
 
-      <CardContent className="p-4 space-y-4">
+      <CardContent className="space-y-4">
         {/* Filters */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
             <Input
               placeholder="Search custom fields..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 h-9 text-xs"
+              className="pl-9"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+          <div className="inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 w-full sm:w-auto overflow-x-auto">
             <button
               onClick={() => setSelectedEntity("all")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 selectedEntity === "all"
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-muted"
+                  ? "bg-background text-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               All Entities
@@ -332,10 +332,10 @@ export function CustomFieldsManagement() {
               <button
                 key={e.id}
                 onClick={() => setSelectedEntity(e.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   selectedEntity === e.id
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? "bg-background text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {e.label}
@@ -358,16 +358,16 @@ export function CustomFieldsManagement() {
             onAction={openCreateModal}
           />
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-border/60">
+          <div className="overflow-x-auto rounded-lg border border-border">
             <Table>
               <TableHeader>
-                <TableRow className="bg-muted/20 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                  <TableHead className="py-2.5 px-3">Field Label</TableHead>
-                  <TableHead className="py-2.5 px-3">Data Type</TableHead>
-                  <TableHead className="py-2.5 px-3">Applies To</TableHead>
-                  <TableHead className="py-2.5 px-3 text-center">Settings</TableHead>
-                  <TableHead className="py-2.5 px-3 text-center">Status</TableHead>
-                  <TableHead className="py-2.5 px-3 text-right">Actions</TableHead>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="text-xs font-medium text-muted-foreground">Field Label</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Data Type</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Applies To</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground text-center">Settings</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground text-center">Status</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -517,10 +517,10 @@ export function CustomFieldsManagement() {
                       key={opt.id}
                       type="button"
                       onClick={() => setFormDataType(opt.id)}
-                      className={`p-2 rounded-lg border text-center transition-all cursor-pointer flex flex-col items-center gap-1 group ${
+                      className={`p-2 rounded-md border text-center transition-colors cursor-pointer flex flex-col items-center gap-1 ${
                         isSelected
-                          ? "border-primary bg-primary/10 text-primary font-medium ring-1 ring-primary/30 shadow-2xs"
-                          : "border-border/70 bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground"
+                          ? "border-foreground bg-accent text-foreground font-medium"
+                          : "border-border bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <Icon
@@ -539,7 +539,7 @@ export function CustomFieldsManagement() {
 
             {/* Dropdown Options Builder */}
             {formDataType === "dropdown" && (
-              <div className="rounded-xl border border-border/70 bg-muted/20 p-3 space-y-2.5">
+              <div className="rounded-lg border border-border bg-muted/30 p-3 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <Label className="text-xs font-medium text-foreground flex items-center gap-1.5">
                     <ListFilter className="w-3.5 h-3.5 text-primary" />
@@ -606,10 +606,10 @@ export function CustomFieldsManagement() {
                   return (
                     <label
                       key={e.id}
-                      className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs cursor-pointer transition-colors ${
+                      className={`flex items-center gap-2 p-2.5 rounded-md border text-xs cursor-pointer transition-colors ${
                         checked
-                          ? "border-primary bg-primary/5 text-foreground font-semibold"
-                          : "border-border/60 hover:bg-muted/40 text-muted-foreground"
+                          ? "border-foreground bg-accent text-foreground font-medium"
+                          : "border-border hover:bg-muted/50 text-muted-foreground"
                       }`}
                     >
                       <Checkbox

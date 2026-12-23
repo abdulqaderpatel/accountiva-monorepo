@@ -14,15 +14,15 @@ export function Input({ label, error, style, ...props }: InputProps) {
   return (
     <View style={styles.container}>
       {label && (
-        <Text style={[styles.label, { color: colors.mutedForeground }]}>{label}</Text>
+        <Text style={[styles.label, { color: colors.foreground }]}>{label}</Text>
       )}
       <TextInput
         placeholderTextColor={colors.mutedForeground}
         style={[
           styles.input,
           {
-            backgroundColor: colors.card,
-            borderColor: error ? colors.destructive : colors.border,
+            backgroundColor: colors.background,
+            borderColor: error ? colors.destructive : colors.input,
             color: colors.foreground,
           },
           style,
@@ -37,26 +37,24 @@ export function Input({ label, error, style, ...props }: InputProps) {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginBottom: 12,
+    marginBottom: 14,
   },
   label: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
     marginBottom: 6,
   },
   input: {
-    height: 44,
+    height: 42,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 12,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fonts.regular,
   },
   error: {
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
     fontWeight: '500',
     fontFamily: fonts.medium,

@@ -44,10 +44,10 @@ export function ConfirmDialog({
         <DialogHeader>
           <div className="flex items-start gap-3">
             <div
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
+              className={`flex size-9 shrink-0 items-center justify-center rounded-md border ${
                 variant === "destructive"
-                  ? "bg-destructive/10 text-destructive"
-                  : "bg-primary/10 text-primary"
+                  ? "border-destructive/20 bg-destructive/10 text-destructive"
+                  : "border-border bg-muted text-foreground"
               }`}
             >
               {variant === "destructive" ? (
@@ -58,7 +58,7 @@ export function ConfirmDialog({
             </div>
             <div className="space-y-1 text-left">
               <DialogTitle>{title}</DialogTitle>
-              <DialogDescription className="text-xs leading-relaxed">
+              <DialogDescription>
                 {description}
               </DialogDescription>
             </div>

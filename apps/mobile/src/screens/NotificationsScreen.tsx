@@ -104,13 +104,13 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'invoice':
-        return <FileText size={16} color={colors.primary} />;
+        return <FileText size={16} color={colors.foreground} />;
       case 'customer':
-        return <Users size={16} color="#0284c7" />;
+        return <Users size={16} color={colors.info} />;
       case 'item':
-        return <Package size={16} color="#7c3aed" />;
+        return <Package size={16} color={colors.foreground} />;
       case 'invitation':
-        return <Mail size={16} color="#d97706" />;
+        return <Mail size={16} color={colors.warning} />;
       default:
         return <Info size={16} color={colors.mutedForeground} />;
     }

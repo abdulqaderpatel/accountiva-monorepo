@@ -607,17 +607,17 @@ export function ChatBot() {
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className="relative w-[420px] max-w-[calc(100vw-3rem)] h-[620px] max-h-[calc(100vh-10rem)] bg-card border border-border shadow-2xl rounded-3xl overflow-hidden flex flex-col mb-2 animate-in fade-in-0 zoom-in-95 duration-200"
+          className="relative w-[420px] max-w-[calc(100vw-3rem)] h-[620px] max-h-[calc(100vh-10rem)] bg-card text-card-foreground border border-border shadow-lg rounded-xl overflow-hidden flex flex-col mb-2 animate-in fade-in-0 zoom-in-95 duration-200"
         >
           {/* Drag Overlay */}
           {isDragging && (
-            <div className="absolute inset-0 z-50 bg-card/95 border-2 border-dashed border-primary rounded-3xl backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-3 animate-in fade-in zoom-in duration-150">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shadow-lg shadow-primary/10">
-                <UploadCloud className="w-8 h-8 animate-bounce" />
+            <div className="absolute inset-0 z-50 bg-background/95 border-2 border-dashed border-primary rounded-xl backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-3 animate-in fade-in zoom-in duration-150">
+              <div className="w-14 h-14 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
+                <UploadCloud className="w-7 h-7 animate-bounce" />
               </div>
               <div>
-                <h4 className="text-sm font-black uppercase tracking-wider text-foreground">
-                  Drop Document / Receipt
+                <h4 className="text-sm font-semibold text-foreground">
+                  Drop document or receipt
                 </h4>
                 <p className="text-xs text-muted-foreground mt-1">
                   Upload images (.png, .jpg) or PDFs up to 10MB
@@ -627,10 +627,10 @@ export function ChatBot() {
           )}
 
           {/* Header */}
-          <div className="p-5 bg-primary/5 border-b border-border flex items-center justify-between shrink-0">
+          <div className="px-4 py-3.5 bg-muted/30 border-b border-border flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="size-10 relative shrink-0 flex items-center justify-center">
-                <div className="size-9 rounded-full overflow-hidden flex items-center justify-center border border-border/80 bg-muted/20 shadow-xs ring-1 ring-border/40">
+              <div className="size-9 relative shrink-0 flex items-center justify-center">
+                <div className="size-9 rounded-full overflow-hidden flex items-center justify-center border border-border bg-muted">
                   <img
                     src={aiMascotSrc}
                     alt="Accountiva AI Mascot"
@@ -638,17 +638,17 @@ export function ChatBot() {
                   />
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 flex size-2.5 z-10">
-                  <span className="relative inline-flex rounded-full size-2.5 bg-emerald-500 ring-2 ring-card" />
+                  <span className="relative inline-flex rounded-full size-2.5 bg-success ring-2 ring-card" />
                 </span>
               </div>
               <div>
-                <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   Accountiva AI
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-black border border-primary/20">
-                    BETA
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border">
+                    Beta
                   </span>
                 </h3>
-                <p className="text-[10px] text-muted-foreground font-bold">
+                <p className="text-xs text-muted-foreground">
                   Your accounting & receipt assistant
                 </p>
               </div>
@@ -660,7 +660,7 @@ export function ChatBot() {
                 disabled={isLoading}
                 aria-label="New chat"
                 title="New chat"
-                className="size-8 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+                className="size-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
               >
                 <MessageSquarePlus className="size-4" />
               </button>
@@ -672,25 +672,25 @@ export function ChatBot() {
                       disabled={isLoading}
                       aria-label="Chat history"
                       title="Previous chats"
-                      className="size-8 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+                      className="size-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
                     >
                       <History className="size-4" />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-60 max-h-72 overflow-y-auto z-[1000]">
-                    <DropdownMenuLabel className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Workspace Chats
+                    <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+                      Workspace chats
                     </DropdownMenuLabel>
                     {sessions.map((s) => (
                       <DropdownMenuItem
                         key={s.id}
                         onClick={() => void handleSelectSession(s.id)}
                         className={`cursor-pointer text-xs flex items-center justify-between gap-2 ${
-                          s.id === activeSessionId ? "bg-primary/10 text-primary font-semibold" : ""
+                          s.id === activeSessionId ? "bg-accent text-accent-foreground font-medium" : ""
                         }`}
                       >
                         <span className="truncate">{s.title || "Accountiva AI Chat"}</span>
-                        <span className="text-[10px] text-muted-foreground shrink-0">
+                        <span className="text-[11px] text-muted-foreground tabular-nums shrink-0">
                           {s.messageCount}
                         </span>
                       </DropdownMenuItem>
@@ -705,7 +705,7 @@ export function ChatBot() {
                   disabled={isLoading}
                   aria-label="Clear chat history"
                   title="Clear current chat"
-                  className="size-8 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+                  className="size-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -714,7 +714,7 @@ export function ChatBot() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close assistant"
-                className="size-8 rounded-xl hover:bg-destructive/10 hover:text-destructive text-muted-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                className="size-8 rounded-md hover:bg-destructive/10 hover:text-destructive text-muted-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -724,29 +724,29 @@ export function ChatBot() {
           {/* Chat Messages Area */}
           <div
             ref={chatContainerRef}
-            className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar scroll-smooth"
+            className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar scroll-smooth"
           >
             {/* Welcome Banner */}
             {messages.length <= 1 && (
-              <div className="text-center py-4 px-3 rounded-2xl bg-primary/[0.03] border border-primary/10 flex flex-col items-center space-y-2 mb-2">
-                <div className="size-16 relative shrink-0 flex items-center justify-center">
-                  <div className="size-14 rounded-full overflow-hidden flex items-center justify-center border border-border bg-card shadow-md ring-1 ring-border/40">
+              <div className="text-center py-5 px-4 rounded-lg bg-muted/40 border border-border flex flex-col items-center space-y-2.5 mb-2">
+                <div className="size-14 relative shrink-0 flex items-center justify-center">
+                  <div className="size-12 rounded-full overflow-hidden flex items-center justify-center border border-border bg-card shadow-xs">
                     <img
                       src={aiMascotSrc}
                       alt="Accountiva AI Mascot"
                       className="size-full object-cover pointer-events-none select-none"
                     />
                   </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5 z-10">
-                    <span className="animate-ping absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full size-3.5 bg-emerald-500 ring-2 ring-card" />
+                  <span className="absolute bottom-0 right-0 flex size-3 z-10">
+                    <span className="animate-ping absolute inline-flex size-full rounded-full bg-success opacity-60" />
+                    <span className="relative inline-flex rounded-full size-3 bg-success ring-2 ring-card" />
                   </span>
                 </div>
                 <div>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-foreground">
-                    Meet Your AI Assistant
+                  <h4 className="text-sm font-semibold text-foreground">
+                    Meet your AI assistant
                   </h4>
-                  <p className="text-[11px] text-muted-foreground max-w-xs mt-0.5">
+                  <p className="text-xs text-muted-foreground max-w-xs mt-1 leading-relaxed">
                     Ask questions about your finances, generate invoices, or drag & drop receipts to parse automatically.
                   </p>
                 </div>
@@ -785,20 +785,20 @@ export function ChatBot() {
                       {msg.attachments.map((att, aIdx) => (
                         <div
                           key={aIdx}
-                          className="flex items-center gap-2 p-1.5 rounded-xl bg-card border border-border/80 text-xs shadow-xs"
+                          className="flex items-center gap-2 p-1.5 rounded-md bg-card border border-border text-xs"
                         >
                           {att.type === "image" && att.previewUrl ? (
                             <img
                               src={att.previewUrl}
                               alt="Upload preview"
-                              className="w-8 h-8 rounded-lg object-cover border border-border/50"
+                              className="w-8 h-8 rounded object-cover border border-border"
                             />
                           ) : (
-                            <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-500 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded bg-destructive/10 border border-destructive/20 text-destructive flex items-center justify-center">
                               <FileText className="w-4 h-4" />
                             </div>
                           )}
-                          <span className="text-[11px] font-bold text-foreground truncate max-w-[100px]">
+                          <span className="text-xs font-medium text-foreground truncate max-w-[100px]">
                             {truncateFileName(att.name)}
                           </span>
                         </div>
@@ -808,10 +808,10 @@ export function ChatBot() {
 
                   {/* Message Bubble */}
                   <div
-                    className={`p-4 rounded-2xl text-xs font-medium leading-relaxed shadow-xs whitespace-pre-wrap ${
+                    className={`px-3.5 py-2.5 rounded-lg text-xs leading-relaxed whitespace-pre-wrap ${
                       msg.role === "assistant"
-                        ? "bg-muted/50 border border-border text-foreground rounded-tl-none text-left"
-                        : "bg-primary text-primary-foreground rounded-tr-none font-semibold text-left"
+                        ? "bg-muted border border-border text-foreground rounded-tl-xs text-left"
+                        : "bg-primary text-primary-foreground rounded-tr-xs text-left"
                     }`}
                   >
                     {renderFormattedText(msg.content)}
@@ -820,10 +820,10 @@ export function ChatBot() {
                         <button
                           type="button"
                           onClick={() => void handleSend(msg.retryText, msg.retryAttachments, true)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground text-[11px] font-bold shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors cursor-pointer"
                         >
                           <RotateCw className="size-3" />
-                          <span>Retry Action</span>
+                          <span>Retry</span>
                         </button>
                       </div>
                     )}
@@ -831,27 +831,27 @@ export function ChatBot() {
 
                   {/* Structured Data Queries */}
                   {msg.data && msg.data.length > 0 && (
-                    <div className="mt-3 space-y-2 text-left">
+                    <div className="mt-2.5 space-y-2 text-left">
                       {/* Financial Summary */}
                       {msg.dataType === "financial_summary" ? (
                         <div className="grid grid-cols-1 gap-2">
                           {msg.data.map((item: any) => (
                             <div
                               key={item.id}
-                              className="p-3 rounded-xl bg-card border border-border/60 flex items-center justify-between"
+                              className="p-3 rounded-lg bg-card border border-border flex items-center justify-between"
                             >
-                              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                              <span className="text-xs font-medium text-muted-foreground">
                                 {item.name}
                               </span>
                               <span
-                                className={`text-xs font-black font-mono ${
+                                className={`text-xs font-semibold tabular-nums ${
                                   item.id === "profit"
                                     ? item.amount >= 0
-                                      ? "text-emerald-500"
-                                      : "text-rose-500"
+                                      ? "text-success"
+                                      : "text-destructive"
                                     : item.id === "revenue"
-                                    ? "text-emerald-500"
-                                    : "text-rose-500"
+                                    ? "text-success"
+                                    : "text-destructive"
                                 }`}
                               >
                                 {formatCurrency(item.amount)}
@@ -865,12 +865,12 @@ export function ChatBot() {
                           {msg.data.map((item: any, dIdx: number) => (
                             <div
                               key={dIdx}
-                              className="p-3 rounded-xl bg-card border border-border/60 hover:border-primary/50 transition-colors text-xs space-y-1.5 shadow-2xs group"
+                              className="p-3 rounded-lg bg-card border border-border hover:border-ring/50 transition-colors text-xs space-y-1.5 group"
                             >
-                              <div className="flex items-center justify-between">
+                              <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 truncate max-w-[200px]">
-                                  <FileText className="w-3.5 h-3.5 text-primary shrink-0" />
-                                  <span className="font-bold text-foreground truncate">
+                                  <FileText className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                                  <span className="font-medium text-foreground truncate">
                                     {item.invoiceNumber ||
                                       item.invoice_number ||
                                       item.billNumber ||
@@ -885,7 +885,7 @@ export function ChatBot() {
                                 {(item.amount !== undefined ||
                                   item.total !== undefined ||
                                   item.selling_price !== undefined) && (
-                                  <span className="font-black text-primary shrink-0 font-mono">
+                                  <span className="font-semibold text-foreground shrink-0 tabular-nums">
                                     {formatCurrency(
                                       item.amount ?? item.total ?? item.selling_price,
                                     )}
@@ -893,8 +893,8 @@ export function ChatBot() {
                                 )}
                               </div>
 
-                              <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                                <span className="truncate max-w-[170px] font-medium">
+                              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                                <span className="truncate max-w-[170px]">
                                   {item.customerName ||
                                     item.customers?.name ||
                                     item.vendorName ||
@@ -905,7 +905,7 @@ export function ChatBot() {
                                 </span>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   {item.status && (
-                                    <span className="px-1.5 py-0.5 rounded-full bg-muted font-bold text-foreground">
+                                    <span className="px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border capitalize text-[10px]">
                                       {item.status}
                                     </span>
                                   )}
@@ -920,7 +920,7 @@ export function ChatBot() {
                                           setIsOpen(false);
                                           void navigate({ to: routeInfo.to as any });
                                         }}
-                                        className="p-1 rounded-md text-muted-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors inline-flex items-center cursor-pointer"
+                                        className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors inline-flex items-center cursor-pointer"
                                         title={routeInfo.label}
                                       >
                                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -936,7 +936,7 @@ export function ChatBot() {
                     </div>
                   )}
 
-                  <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest px-1">
+                  <p className="text-[10px] text-muted-foreground tabular-nums px-1">
                     {msg.timestamp.toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -949,18 +949,18 @@ export function ChatBot() {
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex gap-3">
-                <div className="size-8 rounded-full bg-card border border-border/80 p-0.5 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden ring-1 ring-border/40">
+                <div className="size-8 rounded-full bg-card border border-border p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                   <img
                     src={aiMascotSrc}
                     alt="Accountiva AI"
                     className="size-full object-cover rounded-full animate-pulse pointer-events-none select-none"
                   />
                 </div>
-                <div className="p-4 rounded-2xl bg-muted/50 border border-border rounded-tl-none flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce" />
-                  <div className="w-1.5 h-1.5 bg-primary/60 rounded-full animate-bounce [animation-delay:0.2s]" />
-                  <div className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce [animation-delay:0.4s]" />
-                  <span className="text-xs font-bold text-muted-foreground ml-1">
+                <div className="px-3.5 py-2.5 rounded-lg bg-muted border border-border rounded-tl-xs flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-muted-foreground/50 rounded-full animate-bounce" />
+                  <div className="w-1.5 h-1.5 bg-muted-foreground/70 rounded-full animate-bounce [animation-delay:0.2s]" />
+                  <div className="w-1.5 h-1.5 bg-muted-foreground/50 rounded-full animate-bounce [animation-delay:0.4s]" />
+                  <span className="text-xs text-muted-foreground ml-1">
                     Analyzing...
                   </span>
                 </div>
@@ -969,7 +969,7 @@ export function ChatBot() {
           </div>
 
           {/* Footer Input Area */}
-          <div className="p-4 bg-muted/30 border-t border-border space-y-3 shrink-0">
+          <div className="p-3.5 bg-muted/30 border-t border-border space-y-2.5 shrink-0">
             {/* Quick Suggestions */}
             {messages.length < 4 && (
               <div className="flex flex-wrap gap-1.5">
@@ -980,9 +980,9 @@ export function ChatBot() {
                       key={sug.label}
                       type="button"
                       onClick={() => handleSuggestion(sug.label)}
-                      className="px-2.5 py-1 rounded-lg bg-card border border-border text-[10px] font-black uppercase tracking-wider hover:border-primary hover:text-primary transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-background border border-border text-xs font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Icon className="w-3 h-3" />
+                      <Icon className="w-3 h-3 text-muted-foreground" />
                       {sug.label}
                     </button>
                   );
@@ -996,26 +996,26 @@ export function ChatBot() {
                 {attachments.map((att) => (
                   <div
                     key={att.id}
-                    className="flex items-center gap-2 p-1.5 pr-2 rounded-xl bg-card border border-border text-xs shadow-xs"
+                    className="flex items-center gap-2 p-1.5 pr-2 rounded-md bg-card border border-border text-xs"
                   >
                     {att.type === "image" && att.previewUrl ? (
                       <img
                         src={att.previewUrl}
                         alt="Attachment preview"
-                        className="w-7 h-7 rounded-lg object-cover border border-border/50"
+                        className="w-7 h-7 rounded object-cover border border-border"
                       />
                     ) : (
-                      <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-500 flex items-center justify-center">
+                      <div className="w-7 h-7 rounded bg-destructive/10 border border-destructive/20 text-destructive flex items-center justify-center">
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                     )}
-                    <span className="text-[11px] font-bold text-foreground truncate max-w-[110px]">
+                    <span className="text-xs font-medium text-foreground truncate max-w-[110px]">
                       {truncateFileName(att.name)}
                     </span>
                     <button
                       type="button"
                       onClick={() => removeAttachment(att.id)}
-                      className="w-4 h-4 rounded-full bg-muted hover:bg-destructive/20 hover:text-destructive text-muted-foreground flex items-center justify-center transition-colors ml-1 cursor-pointer"
+                      className="w-4 h-4 rounded-full bg-muted hover:bg-destructive/15 hover:text-destructive text-muted-foreground flex items-center justify-center transition-colors ml-1 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -1047,7 +1047,7 @@ export function ChatBot() {
                 disabled={isLoading}
                 onClick={() => fileInputRef.current?.click()}
                 title="Attach Image or PDF receipt"
-                className="size-11 rounded-2xl border border-border/60 bg-card hover:bg-muted text-muted-foreground hover:text-primary transition-all flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                className="size-10 rounded-md border border-input bg-background hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
               >
                 <Paperclip className="size-4" />
               </button>
@@ -1057,18 +1057,18 @@ export function ChatBot() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Ask anything or attach a receipt..."
                 disabled={isLoading}
-                className="pr-12 h-11 rounded-2xl border-border/50 bg-card focus:ring-primary/20 focus:border-primary transition-all text-xs font-medium flex-1"
+                className="pr-11 h-10 rounded-md text-xs flex-1"
               />
 
               <button
                 type="submit"
                 disabled={(!message.trim() && attachments.length === 0) || isLoading}
-                className="absolute right-1 top-1 size-9 rounded-xl hover:scale-[1.05] active:scale-[0.95] transition-all bg-primary text-primary-foreground shadow-sm flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                className="absolute right-1 top-1 size-8 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
               >
                 {isLoading ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-3.5 animate-spin" />
                 ) : (
-                  <Send className="size-4" />
+                  <Send className="size-3.5" />
                 )}
               </button>
             </form>
@@ -1080,25 +1080,25 @@ export function ChatBot() {
       <button
         type="button"
         onClick={toggleChat}
-        className="size-14 rounded-2xl flex items-center justify-center p-0 hover:scale-[1.05] active:scale-[0.95] transition-all group bg-card hover:bg-accent/40 border border-border/80 shadow-xl relative cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-visible"
+        className="size-12 rounded-full flex items-center justify-center p-0 hover:bg-accent transition-colors group bg-card border border-border shadow-md relative cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring overflow-visible"
         aria-label="Toggle Accountiva AI Assistant"
       >
         {!isOpen ? (
           <div className="size-full flex items-center justify-center relative">
-            <div className="size-10 rounded-full overflow-hidden flex items-center justify-center relative z-10 shadow-xs ring-1 ring-border/50 bg-muted/20 group-hover:scale-105 transition-transform duration-200">
+            <div className="size-9 rounded-full overflow-hidden flex items-center justify-center relative z-10 ring-1 ring-border bg-muted">
               <img
                 src={aiMascotSrc}
                 alt="Accountiva AI Mascot"
                 className="size-full object-cover pointer-events-none select-none"
               />
             </div>
-            <span className="absolute top-1.5 right-1.5 flex size-3 z-20 pointer-events-none">
-              <span className="animate-ping absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full size-3 bg-emerald-500 ring-2 ring-card shadow-xs" />
+            <span className="absolute top-0 right-0 flex size-3 z-20 pointer-events-none">
+              <span className="animate-ping absolute inline-flex size-full rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex rounded-full size-3 bg-success ring-2 ring-background" />
             </span>
           </div>
         ) : (
-          <ChevronDown className="size-6 relative z-10 text-foreground transition-transform duration-200" />
+          <ChevronDown className="size-5 relative z-10 text-foreground" />
         )}
       </button>
     </div>

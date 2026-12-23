@@ -108,10 +108,10 @@ export function InvoiceFilterBar({
 
   const statusOptions = [
     { label: "All Statuses", value: "All" },
-    { label: "Draft", value: "Draft", dotClass: "bg-zinc-500" },
-    { label: "Outstanding", value: "Outstanding", dotClass: "bg-amber-500" },
-    { label: "Overdue", value: "Overdue", dotClass: "bg-rose-600" },
-    { label: "Paid", value: "Paid", dotClass: "bg-emerald-600" },
+    { label: "Draft", value: "Draft", dotClass: "bg-muted-foreground" },
+    { label: "Outstanding", value: "Outstanding", dotClass: "bg-warning" },
+    { label: "Overdue", value: "Overdue", dotClass: "bg-destructive" },
+    { label: "Paid", value: "Paid", dotClass: "bg-success" },
   ];
 
   const timeframeOptions = [
@@ -125,14 +125,14 @@ export function InvoiceFilterBar({
   const getStatusBadgeClass = (status?: string | null) => {
     switch (status) {
       case "Paid":
-        return "bg-emerald-600 text-white dark:bg-emerald-600 dark:text-white border-transparent";
+        return "bg-success/10 text-success border-success/25";
       case "Due":
       case "Outstanding":
-        return "bg-amber-500 text-white dark:bg-amber-600 dark:text-white border-transparent";
+        return "bg-warning/10 text-warning border-warning/25";
       case "Overdue":
-        return "bg-rose-600 text-white dark:bg-rose-600 dark:text-white border-transparent";
+        return "bg-destructive/10 text-destructive border-destructive/25";
       case "Draft":
-        return "bg-zinc-600 text-white dark:bg-zinc-700 dark:text-zinc-100 border-transparent";
+        return "bg-secondary text-secondary-foreground border-transparent";
       default:
         return "bg-secondary text-secondary-foreground";
     }

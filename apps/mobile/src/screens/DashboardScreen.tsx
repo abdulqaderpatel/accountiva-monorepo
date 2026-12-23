@@ -581,17 +581,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   kpiLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   kpiValue: {
     fontSize: 24,
-    fontWeight: '800',
-    fontFamily: fonts.extraBold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
     marginTop: 4,
+    fontVariant: ['tabular-nums'],
   },
   cardDivider: {
     height: 1,
@@ -602,14 +601,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   subKpiLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
   },
   subKpiValue: {
     fontSize: 14,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
     marginTop: 2,
+    fontVariant: ['tabular-nums'],
   },
   sectionHeader: {
     marginBottom: 10,
@@ -621,16 +621,14 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitle: {
-    fontSize: 11,
-    fontWeight: '700',
-    fontFamily: fonts.semiBold,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  viewAllText: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
     fontFamily: fonts.semiBold,
+  },
+  viewAllText: {
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   quickActionsContainer: {
     marginHorizontal: -16,
@@ -638,11 +636,11 @@ const styles = StyleSheet.create({
   },
   quickActionsScroll: {
     paddingHorizontal: 16,
-    gap: 10,
+    gap: 8,
   },
   actionBtn: {
     width: 90,
-    borderRadius: 12,
+    borderRadius: 10,
     borderWidth: 1,
     paddingVertical: 12,
     alignItems: 'center',
@@ -651,15 +649,15 @@ const styles = StyleSheet.create({
   actionIconCircle: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
   },
   actionBtnText: {
     fontSize: 12,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   invoicesList: {
     gap: 8,
@@ -669,7 +667,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 12,
-    borderRadius: 12,
+    borderRadius: 10,
     borderWidth: 1,
   },
   invoiceLeft: {
@@ -680,18 +678,18 @@ const styles = StyleSheet.create({
   invoiceAvatar: {
     width: 32,
     height: 32,
-    borderRadius: 8,
+    borderRadius: 6,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   customerName: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   invoiceMeta: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -701,8 +699,9 @@ const styles = StyleSheet.create({
   },
   invoiceAmount: {
     fontSize: 13,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   emptyRecentCard: {
     padding: 0,
@@ -720,7 +719,8 @@ const styles = StyleSheet.create({
   },
   pipelineTitle: {
     fontSize: 14,
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
   pipelineGrid: {
     flexDirection: 'row',
@@ -729,17 +729,19 @@ const styles = StyleSheet.create({
   pipelineBox: {
     flex: 1,
     padding: 12,
-    borderRadius: 10,
+    borderRadius: 8,
     borderWidth: 1,
   },
   pipelineLabel: {
-    fontSize: 11,
-    fontFamily: fonts.medium,
+    fontSize: 12,
+    fontFamily: fonts.regular,
     marginBottom: 4,
   },
   pipelineValue: {
     fontSize: 18,
-    fontFamily: fonts.bold,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    fontVariant: ['tabular-nums'],
   },
   skeletonBlock: {
     borderRadius: 6,

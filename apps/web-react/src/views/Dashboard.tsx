@@ -16,7 +16,16 @@ import {
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { formatCurrency, isFeatureEnabled } from "@accountiva/shared";
 import {
   useInvoices,
@@ -165,40 +174,28 @@ export function Dashboard() {
       amount: string;
       description: string;
       icon: any;
-      color: string;
-      accent: string;
-      tone: string;
-      iconBg: string;
+      iconColor: string;
     }> = [
       {
         title: "Total Receivables",
         amount: formatCurrency(totalReceivables, currency),
-        description: "Outstanding Payments",
+        description: "Outstanding payments",
         icon: Clock,
-        color: "text-amber-700 dark:text-amber-400",
-        accent: "bg-amber-500/50",
-        tone: "hover:border-amber-500/40",
-        iconBg: "bg-amber-500/10 border border-amber-500/15 text-amber-700 dark:text-amber-400",
+        iconColor: "text-warning",
       },
       {
         title: "Total Collected",
         amount: formatCurrency(totalPaid, currency),
-        description: "Paid Invoices to Date",
+        description: "Paid invoices to date",
         icon: CheckCircle2,
-        color: "text-emerald-700 dark:text-emerald-400",
-        accent: "bg-emerald-500/50",
-        tone: "hover:border-emerald-500/40",
-        iconBg: "bg-emerald-500/10 border border-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+        iconColor: "text-success",
       },
       {
         title: "Total Invoiced",
         amount: formatCurrency(totalRevenue, currency),
-        description: "Total Invoiced to Date",
+        description: "Total invoiced to date",
         icon: TrendingUp,
-        color: "text-primary",
-        accent: "bg-primary/50",
-        tone: "hover:border-primary/40",
-        iconBg: "bg-primary/10 border border-primary/15 text-primary",
+        iconColor: "text-muted-foreground",
       },
     ];
 
@@ -206,23 +203,17 @@ export function Dashboard() {
       stats.push({
         title: "Active Estimates",
         amount: formatCurrency(activeEstimatesValue, currency),
-        description: `${activeEstimates.length} Quotes in Pipeline`,
+        description: `${activeEstimates.length} quotes in pipeline`,
         icon: Calculator,
-        color: "text-sky-700 dark:text-sky-400",
-        accent: "bg-sky-500/50",
-        tone: "hover:border-sky-500/40",
-        iconBg: "bg-sky-500/10 border border-sky-500/15 text-sky-700 dark:text-sky-400",
+        iconColor: "text-info",
       });
     } else {
       stats.push({
         title: "Overdue Amount",
         amount: formatCurrency(totalOverdue, currency),
-        description: "Unpaid Past Due",
+        description: "Unpaid past due",
         icon: AlertCircle,
-        color: "text-rose-700 dark:text-rose-400",
-        accent: "bg-rose-500/50",
-        tone: "hover:border-rose-500/40",
-        iconBg: "bg-rose-500/10 border border-rose-500/15 text-rose-700 dark:text-rose-400",
+        iconColor: "text-destructive",
       });
     }
 
@@ -266,102 +257,85 @@ export function Dashboard() {
   const userName = user?.name ? user.name.split(" ")[0] : "Member";
 
   return (
-    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-5 pb-36 max-w-7xl mx-auto space-y-8 flex-1 w-full flex flex-col">
+    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 max-w-7xl mx-auto space-y-6 flex-1 w-full flex flex-col">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-2xs">
-            <Briefcase className="w-6 h-6" />
+        <div className="flex items-center gap-3">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground">
+            <Briefcase className="size-4" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground font-display">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Hello, {userName}
             </h1>
-            <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm text-muted-foreground">
               Your financial overview for today.
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <Button
-            onClick={handleCreateInvoice}
-            className="h-10 px-5 rounded-xl group font-bold uppercase tracking-wider text-[11px] bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 active:scale-[0.99] transition-all cursor-pointer"
-          >
-            <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform" />
+        <div className="flex items-center gap-2">
+          <Button onClick={handleCreateInvoice}>
+            <Plus className="size-4" />
             Create Invoice
           </Button>
         </div>
       </div>
 
       {/* Body Content */}
-      <div className="flex-1 space-y-8 min-h-0">
+      <div className="flex-1 space-y-6 min-h-0">
         {/* Invoicing Summary Stats Strip */}
-        <div id="dashboard-stats" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="dashboard-stats" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {summaryStats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <Card
-                key={stat.title}
-                className="rounded-xl border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
-              >
-                <CardContent className="p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {stat.title}
-                    </span>
-                    <div
-                      className={`size-8 rounded-lg flex items-center justify-center ${stat.iconBg}`}
-                    >
-                      <Icon className="size-4" />
+              <Card key={stat.title} size="sm" className="gap-2 py-4">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">
+                    {stat.title}
+                  </CardTitle>
+                  <Icon className={`size-4 shrink-0 ${stat.iconColor}`} />
+                </CardHeader>
+                <CardContent className="space-y-1">
+                  {(metricsLoading && !metricsData) || (invoicesLoading && rawInvoices.length === 0) ? (
+                    <Skeleton className="h-8 w-28" />
+                  ) : (
+                    <div className="text-2xl font-semibold tabular-nums tracking-tight text-foreground">
+                      {stat.amount}
                     </div>
-                  </div>
-                  <div className="space-y-0.5">
-                    {(metricsLoading && !metricsData) || (invoicesLoading && rawInvoices.length === 0) ? (
-                      <Skeleton className="h-8 w-28" />
-                    ) : (
-                      <h3 className="text-2xl font-semibold font-mono text-foreground tracking-tight">
-                        {stat.amount}
-                      </h3>
-                    )}
-                    <p className="text-xs text-muted-foreground">
-                      {stat.description}
-                    </p>
-                  </div>
+                  )}
+                  <p className="text-xs text-muted-foreground">
+                    {stat.description}
+                  </p>
                 </CardContent>
               </Card>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Recent Invoices & Collection Performance */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-6">
             {/* Recent Invoices Card */}
-            <Card className="bg-card/60 border border-border/60 shadow-2xs rounded-2xl overflow-hidden min-h-[340px]">
-              <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 bg-card/30 p-5 md:p-6">
+            <Card className="gap-0 py-0 overflow-hidden min-h-[340px]">
+              <CardHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
                 <div className="space-y-1">
-                  <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                    Recent Invoices
-                  </CardTitle>
-                  <CardDescription className="text-xs text-muted-foreground">
+                  <CardTitle className="text-base">Recent Invoices</CardTitle>
+                  <CardDescription>
                     Latest generated invoices and payment status
                   </CardDescription>
                 </div>
                 <Link to="/invoices">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-[11px] font-bold uppercase tracking-wider text-primary hover:text-primary/85 hover:bg-primary/8 gap-1 rounded-xl h-8 px-3 cursor-pointer"
-                  >
-                    View All <ChevronRight className="w-3.5 h-3.5" />
+                  <Button variant="ghost" size="sm">
+                    View all
+                    <ChevronRight className="size-4" />
                   </Button>
                 </Link>
               </CardHeader>
               <CardContent className="p-0">
                 {invoicesLoading && recentActivity.length === 0 ? (
-                  <div className="divide-y divide-border/50">
+                  <div className="divide-y divide-border">
                     {[1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="py-4 px-6 flex items-center justify-between animate-pulse">
+                      <div key={i} className="px-6 py-4 flex items-center justify-between">
                         <div className="space-y-1.5 flex-1">
                           <Skeleton className="h-3 w-16" />
                           <Skeleton className="h-4 w-44" />
@@ -372,165 +346,159 @@ export function Dashboard() {
                     ))}
                   </div>
                 ) : recentActivity.length === 0 ? (
-                  <div className="py-16 text-center text-muted-foreground text-xs space-y-2">
-                    <FileText className="w-8 h-8 mx-auto text-muted-foreground/40" />
+                  <div className="py-16 text-center text-muted-foreground text-sm space-y-1.5">
+                    <FileText className="size-8 mx-auto text-muted-foreground/50" />
                     <p className="font-medium text-foreground">No invoices generated yet</p>
-                    <p className="text-[11px]">Create your first invoice to begin tracking billing status.</p>
+                    <p className="text-xs">Create your first invoice to begin tracking billing status.</p>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left">
-                      <thead>
-                        <tr className="border-b border-border/50 bg-muted/20 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                          <th className="py-3 px-6">Invoice # & Client</th>
-                          <th className="py-3 px-6">Date</th>
-                          <th className="py-3 px-6 text-center">Status</th>
-                          <th className="py-3 px-6 text-right">Amount</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border/60">
-                        {recentActivity.map((inv) => (
-                          <tr
-                            key={inv.id}
-                            onClick={() => navigate({ to: "/invoices" })}
-                            className="hover:bg-muted/50 transition-colors group cursor-pointer"
-                          >
-                            <td className="py-4 px-6">
-                              <div className="flex flex-col">
-                                <span className="font-mono text-xs font-bold text-foreground group-hover:text-primary transition-colors">
-                                  {inv.invoiceNumber}
-                                </span>
-                                <span className="text-xs text-muted-foreground mt-0.5">
-                                  {inv.customerName}
-                                </span>
-                              </div>
-                            </td>
-                            <td className="py-4 px-6 text-xs text-muted-foreground font-medium">
-                              {inv.date}
-                            </td>
-                            <td className="py-4 px-6 text-center">
-                              <span
-                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-semibold border ${
-                                  inv.isPaid
-                                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
-                                    : inv.isOverdue
-                                    ? "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20"
-                                    : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"
-                                }`}
-                              >
-                                {inv.status}
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="px-6">Invoice &amp; Client</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead className="text-center">Status</TableHead>
+                        <TableHead className="px-6 text-right">Amount</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {recentActivity.map((inv) => (
+                        <TableRow
+                          key={inv.id}
+                          onClick={() => navigate({ to: "/invoices" })}
+                          className="cursor-pointer"
+                        >
+                          <TableCell className="px-6">
+                            <div className="flex flex-col">
+                              <span className="font-medium tabular-nums text-foreground">
+                                {inv.invoiceNumber}
                               </span>
-                            </td>
-                            <td
-                              className={`py-4 px-6 text-right font-mono text-xs font-bold ${
-                                inv.isPaid ? "text-emerald-600 dark:text-emerald-400" : "text-foreground"
-                              }`}
+                              <span className="text-xs text-muted-foreground">
+                                {inv.customerName}
+                              </span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {inv.date}
+                          </TableCell>
+                          <TableCell className="text-center">
+                            <Badge
+                              variant={
+                                inv.isPaid
+                                  ? "success"
+                                  : inv.isOverdue
+                                  ? "danger"
+                                  : "warning"
+                              }
                             >
-                              {inv.amount}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                              {inv.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell
+                            className={`px-6 text-right font-medium tabular-nums ${
+                              inv.isPaid ? "text-success" : "text-foreground"
+                            }`}
+                          >
+                            {inv.amount}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 )}
               </CardContent>
             </Card>
 
             {/* Invoicing Collection Performance */}
-            <Card className="bg-card/60 border border-border/60 shadow-2xs rounded-2xl overflow-hidden">
-              <CardHeader className="border-b border-border/60 bg-card/30 p-5 md:p-6">
-                <div className="flex items-center justify-between">
+            <Card className="gap-0 py-0 overflow-hidden">
+              <CardHeader className="border-b border-border px-6 py-4">
+                <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                      Collection Performance
-                    </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground">
+                    <CardTitle className="text-base">Collection Performance</CardTitle>
+                    <CardDescription>
                       Rate of collected revenue vs outstanding receivables
                     </CardDescription>
                   </div>
-                  <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold">
-                    <span>{collectionRate}% Collected</span>
-                  </div>
+                  <Badge variant="success" className="tabular-nums">
+                    {collectionRate}% Collected
+                  </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="p-6 md:p-8 space-y-6">
+              <CardContent className="p-6 space-y-5">
                 {/* Visual Progress Bar */}
-                <div className="space-y-2">
-                  <div className="h-3 w-full bg-muted/40 rounded-full overflow-hidden flex">
-                    <div
-                      className="bg-emerald-500 transition-all duration-700"
-                      style={{ width: `${invoiceBreakdown.paid.pct}%` }}
-                      title={`Paid: ${invoiceBreakdown.paid.pct}%`}
-                    />
-                    <div
-                      className="bg-amber-500 transition-all duration-700"
-                      style={{ width: `${invoiceBreakdown.outstanding.pct}%` }}
-                      title={`Outstanding: ${invoiceBreakdown.outstanding.pct}%`}
-                    />
-                    <div
-                      className="bg-rose-500 transition-all duration-700"
-                      style={{ width: `${invoiceBreakdown.overdue.pct}%` }}
-                      title={`Overdue: ${invoiceBreakdown.overdue.pct}%`}
-                    />
-                    <div
-                      className="bg-muted-foreground/30 transition-all duration-700"
-                      style={{ width: `${invoiceBreakdown.draft.pct}%` }}
-                      title={`Draft: ${invoiceBreakdown.draft.pct}%`}
-                    />
-                  </div>
+                <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden flex">
+                  <div
+                    className="bg-success transition-all duration-500"
+                    style={{ width: `${invoiceBreakdown.paid.pct}%` }}
+                    title={`Paid: ${invoiceBreakdown.paid.pct}%`}
+                  />
+                  <div
+                    className="bg-warning transition-all duration-500"
+                    style={{ width: `${invoiceBreakdown.outstanding.pct}%` }}
+                    title={`Outstanding: ${invoiceBreakdown.outstanding.pct}%`}
+                  />
+                  <div
+                    className="bg-destructive transition-all duration-500"
+                    style={{ width: `${invoiceBreakdown.overdue.pct}%` }}
+                    title={`Overdue: ${invoiceBreakdown.overdue.pct}%`}
+                  />
+                  <div
+                    className="bg-muted-foreground/30 transition-all duration-500"
+                    style={{ width: `${invoiceBreakdown.draft.pct}%` }}
+                    title={`Draft: ${invoiceBreakdown.draft.pct}%`}
+                  />
                 </div>
 
                 {/* Legend & Breakdown Stats */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-                  <div className="space-y-1 p-3 rounded-xl bg-card/50 border border-border/50">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="space-y-1 rounded-lg border border-border bg-muted/30 p-3">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                      <span className="size-2 rounded-full bg-success" />
                       Paid
                     </div>
-                    <div className="font-mono text-sm font-bold text-foreground">
+                    <div className="text-sm font-semibold tabular-nums text-foreground">
                       {formatCurrency(invoiceBreakdown.paid.amount, currency)}
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-medium">
+                    <div className="text-xs text-muted-foreground">
                       {invoiceBreakdown.paid.count} {invoiceBreakdown.paid.count === 1 ? "invoice" : "invoices"}
                     </div>
                   </div>
 
-                  <div className="space-y-1 p-3 rounded-xl bg-card/50 border border-border/50">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <div className="w-2 h-2 rounded-full bg-amber-500" />
+                  <div className="space-y-1 rounded-lg border border-border bg-muted/30 p-3">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                      <span className="size-2 rounded-full bg-warning" />
                       Outstanding
                     </div>
-                    <div className="font-mono text-sm font-bold text-foreground">
+                    <div className="text-sm font-semibold tabular-nums text-foreground">
                       {formatCurrency(invoiceBreakdown.outstanding.amount, currency)}
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-medium">
+                    <div className="text-xs text-muted-foreground">
                       {invoiceBreakdown.outstanding.count} {invoiceBreakdown.outstanding.count === 1 ? "invoice" : "invoices"}
                     </div>
                   </div>
 
-                  <div className="space-y-1 p-3 rounded-xl bg-card/50 border border-border/50">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <div className="w-2 h-2 rounded-full bg-rose-500" />
+                  <div className="space-y-1 rounded-lg border border-border bg-muted/30 p-3">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                      <span className="size-2 rounded-full bg-destructive" />
                       Overdue
                     </div>
-                    <div className="font-mono text-sm font-bold text-foreground">
+                    <div className="text-sm font-semibold tabular-nums text-foreground">
                       {formatCurrency(invoiceBreakdown.overdue.amount, currency)}
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-medium">
+                    <div className="text-xs text-muted-foreground">
                       {invoiceBreakdown.overdue.count} {invoiceBreakdown.overdue.count === 1 ? "invoice" : "invoices"}
                     </div>
                   </div>
 
-                  <div className="space-y-1 p-3 rounded-xl bg-card/50 border border-border/50">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      <div className="w-2 h-2 rounded-full bg-muted-foreground/40" />
+                  <div className="space-y-1 rounded-lg border border-border bg-muted/30 p-3">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                      <span className="size-2 rounded-full bg-muted-foreground/40" />
                       Draft
                     </div>
-                    <div className="font-mono text-sm font-bold text-foreground">
+                    <div className="text-sm font-semibold tabular-nums text-foreground">
                       {formatCurrency(invoiceBreakdown.draft.amount, currency)}
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-medium">
+                    <div className="text-xs text-muted-foreground">
                       {invoiceBreakdown.draft.count} {invoiceBreakdown.draft.count === 1 ? "invoice" : "invoices"}
                     </div>
                   </div>
@@ -540,24 +508,19 @@ export function Dashboard() {
           </div>
 
           {/* Right Column: Pipeline & Quick Actions */}
-          <div className="lg:col-span-4 space-y-8">
+          <div className="lg:col-span-4 space-y-6">
             {/* Sales Pipeline */}
-            <Card className="bg-card/60 border border-border/60 shadow-2xs rounded-2xl overflow-hidden">
-              <CardHeader className="border-b border-border/60 bg-card/30 p-5 md:p-6 flex flex-row items-center justify-between">
-                <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                  Sales Pipeline
-                </CardTitle>
+            <Card className="gap-0 py-0 overflow-hidden">
+              <CardHeader className="border-b border-border px-6 py-4 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Sales Pipeline</CardTitle>
                 <Link to="/estimates">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-[11px] font-bold uppercase tracking-wider text-primary hover:text-primary/85 hover:bg-primary/8 gap-1 rounded-xl h-8 px-2 cursor-pointer"
-                  >
-                    Estimates <ChevronRight className="w-3.5 h-3.5" />
+                  <Button variant="ghost" size="sm">
+                    Estimates
+                    <ChevronRight className="size-4" />
                   </Button>
                 </Link>
               </CardHeader>
-              <CardContent className="p-5 md:p-6 space-y-5">
+              <CardContent className="p-6 space-y-4">
                 {(["Sent", "Accepted"] as const).map((status) => {
                   const count = rawEstimates.filter(
                     (e) => String(e.status || "").toLowerCase() === status.toLowerCase()
@@ -566,24 +529,24 @@ export function Dashboard() {
                   const pct = Math.round((count / total) * 100);
 
                   return (
-                    <div key={status} className="space-y-2">
-                      <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        <span>{status === "Sent" ? "Sent Estimates" : "Accepted Estimates"}</span>
-                        <span className="font-mono font-bold text-foreground">{count}</span>
+                    <div key={status} className="space-y-1.5">
+                      <div className="flex justify-between text-xs font-medium text-muted-foreground">
+                        <span>{status === "Sent" ? "Sent estimates" : "Accepted estimates"}</span>
+                        <span className="tabular-nums text-foreground">{count}</span>
                       </div>
-                      <div className="bg-muted/40 rounded-full overflow-hidden h-2">
+                      <div className="h-2 overflow-hidden rounded-full bg-muted">
                         <div
-                          className="h-full bg-primary rounded-full transition-all duration-1000"
+                          className="h-full rounded-full bg-primary transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
                   );
                 })}
-                <div className="pt-3 border-t border-border/60">
-                  <p className="text-[10px] text-muted-foreground font-medium italic">
-                    Pipeline Potential:{" "}
-                    <span className="font-mono font-bold text-foreground not-italic">
+                <div className="border-t border-border pt-3">
+                  <p className="text-xs text-muted-foreground">
+                    Pipeline potential:{" "}
+                    <span className="font-semibold tabular-nums text-foreground">
                       {formatCurrency(activeEstimatesValue, currency)}
                     </span>
                   </p>
@@ -592,24 +555,22 @@ export function Dashboard() {
             </Card>
 
             {/* Quick Invoicing Actions */}
-            <Card className="bg-card/60 border border-border/60 shadow-2xs rounded-2xl overflow-hidden">
-              <CardHeader className="border-b border-border/60 bg-card/30 p-5 md:p-6">
-                <CardTitle className="text-sm md:text-base font-bold text-foreground">
-                  Quick Actions
-                </CardTitle>
+            <Card className="gap-0 py-0 overflow-hidden">
+              <CardHeader className="border-b border-border px-6 py-4">
+                <CardTitle className="text-base">Quick Actions</CardTitle>
               </CardHeader>
-              <CardContent className="p-5 md:p-6 space-y-2.5">
+              <CardContent className="p-4 space-y-2">
                 {isFeatureEnabled("invoices") && canView("invoices") && (
                   <Button
                     variant="outline"
                     onClick={handleCreateInvoice}
-                    className="w-full justify-between h-10 px-4 rounded-xl text-xs font-semibold hover:bg-primary/5 hover:border-primary/40 cursor-pointer"
+                    className="w-full justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-primary" />
+                      <FileText className="size-4 text-muted-foreground" />
                       New Invoice
                     </span>
-                    <Plus className="w-3.5 h-3.5 text-muted-foreground" />
+                    <Plus className="size-4 text-muted-foreground" />
                   </Button>
                 )}
 
@@ -620,13 +581,13 @@ export function Dashboard() {
                       quickCreate.trigger("estimate");
                       navigate({ to: "/estimates" });
                     }}
-                    className="w-full justify-between h-10 px-4 rounded-xl text-xs font-semibold hover:bg-primary/5 hover:border-primary/40 cursor-pointer"
+                    className="w-full justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <Calculator className="w-4 h-4 text-sky-500" />
+                      <Calculator className="size-4 text-muted-foreground" />
                       New Estimate
                     </span>
-                    <Plus className="w-3.5 h-3.5 text-muted-foreground" />
+                    <Plus className="size-4 text-muted-foreground" />
                   </Button>
                 )}
 
@@ -634,13 +595,13 @@ export function Dashboard() {
                   <Button
                     variant="outline"
                     onClick={() => navigate({ to: "/customers" })}
-                    className="w-full justify-between h-10 px-4 rounded-xl text-xs font-semibold hover:bg-primary/5 hover:border-primary/40 cursor-pointer"
+                    className="w-full justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-violet-500" />
+                      <Users className="size-4 text-muted-foreground" />
                       Manage Clients
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+                    <ChevronRight className="size-4 text-muted-foreground" />
                   </Button>
                 )}
 
@@ -648,13 +609,13 @@ export function Dashboard() {
                   <Button
                     variant="outline"
                     onClick={() => navigate({ to: "/products-and-services/items" })}
-                    className="w-full justify-between h-10 px-4 rounded-xl text-xs font-semibold hover:bg-primary/5 hover:border-primary/40 cursor-pointer"
+                    className="w-full justify-between"
                   >
                     <span className="flex items-center gap-2">
-                      <Package className="w-4 h-4 text-amber-500" />
-                      Manage Items / Catalog
+                      <Package className="size-4 text-muted-foreground" />
+                      Manage Items
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+                    <ChevronRight className="size-4 text-muted-foreground" />
                   </Button>
                 )}
               </CardContent>

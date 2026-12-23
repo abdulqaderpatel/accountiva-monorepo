@@ -31,43 +31,36 @@ export function PlanUpgradeCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-primary/25 bg-gradient-to-r from-primary/[0.07] via-primary/[0.03] to-transparent p-4 transition-all duration-300 shadow-2xs">
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/10 blur-2xl" />
-
+    <div className="rounded-lg border border-border bg-muted/40 p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {/* Icon Badge */}
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary border border-primary/25">
-            <Lock className="h-4 w-4" />
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground">
+            <Lock className="size-4" />
           </div>
 
           {/* Content */}
           <div className="min-w-0 flex-1 space-y-1 text-left">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-xs font-bold text-foreground tracking-tight">
+              <h4 className="text-sm font-medium text-foreground">
                 {title}
               </h4>
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-primary border border-primary/20">
-                <Crown className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-secondary-foreground">
+                <Crown className="size-3" />
                 Pro
               </span>
             </div>
 
             {description && (
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {description}
               </p>
             )}
 
             <div className="pt-2">
-              <Button
-                size="sm"
-                className="h-7 rounded-lg text-[10px] font-bold uppercase tracking-wider gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-2xs cursor-pointer"
-                onClick={handleUpgrade}
-              >
+              <Button size="sm" onClick={handleUpgrade}>
                 <span>{buttonText}</span>
-                <ArrowUpRight className="h-3 w-3" />
+                <ArrowUpRight className="size-3.5" />
               </Button>
             </div>
           </div>
@@ -75,14 +68,16 @@ export function PlanUpgradeCard({
 
         {/* Dismiss Button */}
         {dismissible && (
-          <button
+          <Button
             type="button"
-            className="shrink-0 rounded-md p-1 text-muted-foreground/60 hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+            variant="ghost"
+            size="icon-sm"
+            className="shrink-0 text-muted-foreground"
             onClick={onDismiss}
             aria-label="Dismiss"
           >
-            <X className="h-3.5 w-3.5" />
-          </button>
+            <X className="size-4" />
+          </Button>
         )}
       </div>
     </div>

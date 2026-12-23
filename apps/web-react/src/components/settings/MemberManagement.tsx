@@ -283,18 +283,18 @@ export function MemberManagement() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-bold text-foreground tracking-tight">Team &amp; Invites</h3>
-            <span className="inline-flex items-center rounded-full bg-muted/60 border border-border/60 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <h3 className="text-base font-semibold text-foreground tracking-tight">Team &amp; Invites</h3>
+            <Badge variant="secondary" size="sm">
               {activeMembers.length} {activeMembers.length === 1 ? "member" : "members"}
-            </span>
+            </Badge>
             {invitations.length > 0 && (
-              <span className="inline-flex items-center rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+              <Badge variant="warning" size="sm">
                 {invitations.length} pending
-              </span>
+              </Badge>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">
-            Manage your organization's team directory, roles, and permissions.
+          <p className="text-sm text-muted-foreground">
+            Manage your organization&apos;s team directory, roles, and permissions.
           </p>
         </div>
 
@@ -303,20 +303,20 @@ export function MemberManagement() {
             type="button"
             size="sm"
             onClick={() => setIsInviteModalOpen(true)}
-            className="h-9 px-4 rounded-lg gap-1.5 shadow-sm font-semibold text-xs cursor-pointer shrink-0 self-start sm:self-auto"
+            className="shrink-0 self-start sm:self-auto"
           >
-            <UserPlus className="w-4 h-4" />
+            <UserPlus className="size-4" />
             <span>Invite Member</span>
           </Button>
         )}
       </div>
 
       {/* Team Members Card */}
-      <Card className="rounded-2xl border-border/60 shadow-2xs overflow-hidden py-0 gap-0">
+      <Card className="overflow-hidden py-0 gap-0">
         {/* Toolbar: Role Filter Pills + Search */}
-        <div className="p-3.5 border-b border-border/60 bg-muted/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="p-4 border-b border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Segmented Role Filter */}
-          <div className="inline-flex items-center rounded-xl border border-border/60 bg-background/70 p-0.5 gap-0.5 overflow-x-auto scrollbar-hide">
+          <div className="inline-flex h-9 items-center rounded-lg bg-muted p-1 gap-1 overflow-x-auto scrollbar-hide">
             {[
               { id: "all", label: "All" },
               { id: "owner", label: "Owner" },
@@ -329,10 +329,10 @@ export function MemberManagement() {
                   key={role.id}
                   type="button"
                   onClick={() => setSelectedRoleFilter(role.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? "bg-primary text-primary-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                      ? "bg-background text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {role.label}
@@ -343,12 +343,12 @@ export function MemberManagement() {
 
           {/* Search Box */}
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <Input
               value={memberSearchQuery}
               onChange={(e) => setMemberSearchQuery(e.target.value)}
               placeholder="Search by name or email..."
-              className="h-9 pl-8.5 pr-7 text-xs rounded-lg bg-field border-border/60"
+              className="pl-9 pr-7"
             />
             {memberSearchQuery && (
               <button
@@ -356,7 +356,7 @@ export function MemberManagement() {
                 onClick={() => setMemberSearchQuery("")}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="size-3.5" />
               </button>
             )}
           </div>
@@ -366,67 +366,65 @@ export function MemberManagement() {
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center p-12">
-              <Loader2 className="w-6 h-6 text-primary animate-spin" />
+              <Loader2 className="size-6 text-muted-foreground animate-spin" />
             </div>
           ) : filteredMembers.length === 0 ? (
             <div className="text-center py-12 px-4">
-              <Users className="w-8 h-8 text-muted-foreground mx-auto mb-2 opacity-50" />
-              <p className="text-xs font-semibold text-foreground">No team members found</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <Users className="size-8 text-muted-foreground mx-auto mb-2 opacity-50" />
+              <p className="text-sm font-medium text-foreground">No team members found</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {memberSearchQuery ? "Try refining your search query." : "Invite people to join your organization."}
               </p>
             </div>
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-transparent bg-muted/10 border-border/60">
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">User</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Role</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5 hidden sm:table-cell">Joined</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5 text-right">Actions</TableHead>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="text-xs font-medium text-muted-foreground">User</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Role</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground hidden sm:table-cell">Joined</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredMembers.map((item) => (
-                  <TableRow key={item.id} className="border-border/50 hover:bg-muted/20">
-                    <TableCell className="py-3">
+                  <TableRow key={item.id}>
+                    <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-primary/12 border border-primary/20 flex items-center justify-center overflow-hidden shrink-0">
+                        <div className="size-9 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0">
                           {item.avatarUrl ? (
-                            <img src={item.avatarUrl} alt={item.name} className="w-full h-full object-cover" />
+                            <img src={item.avatarUrl} alt={item.name} className="size-full object-cover" />
                           ) : (
-                            <span className="text-xs font-bold text-primary select-none">
+                            <span className="text-xs font-medium text-foreground select-none">
                               {(item.name.charAt(0) || item.email.charAt(0) || "T").toUpperCase()}
                             </span>
                           )}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold text-foreground truncate">{item.name}</span>
+                            <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
                             {item.isSelf && (
-                              <span className="rounded-full px-1.5 py-0.5 bg-primary/10 border border-primary/20 text-[9px] font-semibold text-primary">
-                                You
-                              </span>
+                              <Badge variant="outline" size="sm">You</Badge>
                             )}
                           </div>
-                          <span className="text-[11px] text-muted-foreground truncate block">{item.email}</span>
+                          <span className="text-xs text-muted-foreground truncate block">{item.email}</span>
                         </div>
                       </div>
                     </TableCell>
 
-                    <TableCell className="py-3">
+                    <TableCell>
                       {item.role === "owner" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/12 border border-amber-500/25 text-amber-700 dark:text-amber-400">
-                          <Crown className="w-3 h-3" /> Owner
-                        </span>
+                        <Badge variant="warning" size="sm">
+                          <Crown className="size-3" /> Owner
+                        </Badge>
                       ) : item.role === "admin" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/12 border border-blue-500/25 text-blue-700 dark:text-blue-400">
-                          <ShieldCheck className="w-3 h-3" /> Admin
-                        </span>
+                        <Badge variant="info" size="sm">
+                          <ShieldCheck className="size-3" /> Admin
+                        </Badge>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-muted/60 border border-border/60 text-muted-foreground">
-                          <User className="w-3 h-3" /> Staff
-                        </span>
+                        <Badge variant="secondary" size="sm">
+                          <User className="size-3" /> Staff
+                        </Badge>
                       )}
                     </TableCell>
 
@@ -490,36 +488,36 @@ export function MemberManagement() {
             <h4 className="text-sm font-semibold text-foreground">Pending Invitations ({invitations.length})</h4>
           </div>
 
-          <Card className="rounded-2xl border-border/60 shadow-2xs overflow-hidden py-0 gap-0">
+          <Card className="overflow-hidden py-0 gap-0">
             <CardContent className="p-0">
               <Table>
                 <TableHeader>
-                  <TableRow className="hover:bg-transparent bg-muted/10 border-border/60">
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Invited Email</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Assigned Role</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5 hidden sm:table-cell">Sent Date</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5 text-right">Actions</TableHead>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="text-xs font-medium text-muted-foreground">Invited Email</TableHead>
+                    <TableHead className="text-xs font-medium text-muted-foreground">Assigned Role</TableHead>
+                    <TableHead className="text-xs font-medium text-muted-foreground hidden sm:table-cell">Sent Date</TableHead>
+                    <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {invitations.map((inv) => (
-                    <TableRow key={inv.id} className="border-border/50 hover:bg-muted/20">
-                      <TableCell className="py-3">
+                    <TableRow key={inv.id}>
+                      <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <div className="size-8 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
-                            <Mail className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                          <div className="size-8 rounded-full bg-warning/10 border border-warning/25 flex items-center justify-center shrink-0">
+                            <Mail className="size-3.5 text-warning" />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-xs font-medium text-foreground block truncate">{inv.email}</span>
-                            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Awaiting acceptance</span>
+                            <span className="text-sm font-medium text-foreground block truncate">{inv.email}</span>
+                            <span className="text-xs text-warning">Awaiting acceptance</span>
                           </div>
                         </div>
                       </TableCell>
 
-                      <TableCell className="py-3">
-                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium bg-muted/60 text-muted-foreground border border-border/60 capitalize">
+                      <TableCell>
+                        <Badge variant="secondary" size="sm" className="capitalize">
                           {inv.role}
-                        </span>
+                        </Badge>
                       </TableCell>
 
                       <TableCell className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
@@ -570,18 +568,18 @@ export function MemberManagement() {
 
       {/* Invite Member Dialog */}
       <Dialog open={isInviteModalOpen} onOpenChange={setIsInviteModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl bg-card border border-border">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
           <form onSubmit={handleSendInvite}>
-            <div className="p-6 border-b border-border/40 bg-muted/20">
+            <div className="p-6 border-b border-border">
               <DialogHeader>
-                <DialogTitle className="text-base font-bold">Invite Team Member</DialogTitle>
-                <DialogDescription className="text-xs text-muted-foreground mt-1">
+                <DialogTitle>Invite Team Member</DialogTitle>
+                <DialogDescription className="mt-1">
                   Send an email invitation to collaborate within this organization.
                 </DialogDescription>
               </DialogHeader>
             </div>
 
-            <div className="p-5 space-y-4">
+            <div className="p-6 space-y-4">
               {invitePlanError && (
                 <PlanUpgradeCard
                   title="Team Seat Limit Reached"
@@ -592,11 +590,11 @@ export function MemberManagement() {
               )}
 
               <div className="space-y-1.5">
-                <Label htmlFor="invite-email" className="text-xs font-semibold">
+                <Label htmlFor="invite-email">
                   Email Address <span className="text-destructive">*</span>
                 </Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60 pointer-events-none" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                   <Input
                     id="invite-email"
                     type="email"
@@ -604,28 +602,28 @@ export function MemberManagement() {
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     placeholder="colleague@company.com"
-                    className="pl-9 h-9 text-xs"
+                    className="pl-9"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">Organization Role</Label>
+                <Label>Organization Role</Label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setInviteRole("staff")}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-md border text-left transition-colors cursor-pointer ${
                       inviteRole === "staff"
-                        ? "border-primary bg-primary/5 text-primary"
-                        : "border-border/60 hover:bg-muted/40 text-foreground"
+                        ? "border-foreground bg-accent text-foreground"
+                        : "border-border hover:bg-muted/50 text-foreground"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold">Staff</span>
-                      {inviteRole === "staff" && <Check className="w-3.5 h-3.5 text-primary" />}
+                      <span className="text-sm font-medium">Staff</span>
+                      {inviteRole === "staff" && <Check className="size-3.5" />}
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal">
+                    <p className="text-xs text-muted-foreground leading-normal">
                       Standard access to create and manage operational documents.
                     </p>
                   </button>
@@ -633,17 +631,17 @@ export function MemberManagement() {
                   <button
                     type="button"
                     onClick={() => setInviteRole("admin")}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-md border text-left transition-colors cursor-pointer ${
                       inviteRole === "admin"
-                        ? "border-primary bg-primary/5 text-primary"
-                        : "border-border/60 hover:bg-muted/40 text-foreground"
+                        ? "border-foreground bg-accent text-foreground"
+                        : "border-border hover:bg-muted/50 text-foreground"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold">Admin</span>
-                      {inviteRole === "admin" && <Check className="w-3.5 h-3.5 text-primary" />}
+                      <span className="text-sm font-medium">Admin</span>
+                      {inviteRole === "admin" && <Check className="size-3.5" />}
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal">
+                    <p className="text-xs text-muted-foreground leading-normal">
                       Full workspace administration, invitations, and financial control.
                     </p>
                   </button>
@@ -651,13 +649,12 @@ export function MemberManagement() {
               </div>
             </div>
 
-            <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex justify-end gap-2">
+            <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => setIsInviteModalOpen(false)}
-                className="text-xs font-semibold"
               >
                 Cancel
               </Button>
@@ -665,9 +662,8 @@ export function MemberManagement() {
                 type="submit"
                 size="sm"
                 disabled={inviteLoading || !inviteEmail.trim()}
-                className="text-xs font-bold gap-1.5"
               >
-                {inviteLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                {inviteLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
                 Send Invitation
               </Button>
             </DialogFooter>
@@ -677,31 +673,30 @@ export function MemberManagement() {
 
       {/* Remove Member Confirmation Dialog */}
       <Dialog open={isRemoveModalOpen} onOpenChange={setIsRemoveModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl bg-card border border-border">
-          <div className="p-6 border-b border-border/40 bg-muted/20">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
+          <div className="p-6 border-b border-border">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold text-destructive flex items-center gap-2">
-                <UserMinus className="w-4 h-4" />
+              <DialogTitle className="text-destructive flex items-center gap-2">
+                <UserMinus className="size-4" />
                 Remove Team Member
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-1">
+              <DialogDescription className="mt-1">
                 Are you sure you want to remove{" "}
-                <span className="text-foreground font-bold">{memberToRemove?.name}</span> ({memberToRemove?.email})?
+                <span className="text-foreground font-medium">{memberToRemove?.name}</span> ({memberToRemove?.email})?
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="p-5 text-xs text-muted-foreground">
+          <div className="p-6 text-sm text-muted-foreground">
             They will immediately lose access to this workspace and all associated financial records. This action can be undone by re-inviting the user.
           </div>
 
-          <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex justify-end gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={() => setIsRemoveModalOpen(false)}
-              className="text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -711,9 +706,8 @@ export function MemberManagement() {
               size="sm"
               disabled={removeLoading}
               onClick={handleRemoveMember}
-              className="text-xs font-bold gap-1.5"
             >
-              {removeLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              {removeLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
               Remove Member
             </Button>
           </DialogFooter>
@@ -722,28 +716,27 @@ export function MemberManagement() {
 
       {/* Delete Invite Confirmation Dialog */}
       <Dialog open={isDeleteInviteModalOpen} onOpenChange={setIsDeleteInviteModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl bg-card border border-border">
-          <div className="p-6 border-b border-border/40 bg-muted/20">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
+          <div className="p-6 border-b border-border">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold text-destructive">Revoke Invitation</DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-1">
+              <DialogTitle className="text-destructive">Revoke Invitation</DialogTitle>
+              <DialogDescription className="mt-1">
                 Are you sure you want to revoke the pending invitation for{" "}
-                <span className="text-foreground font-bold">{inviteToDelete?.email}</span>?
+                <span className="text-foreground font-medium">{inviteToDelete?.email}</span>?
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="p-5 text-xs text-muted-foreground">
+          <div className="p-6 text-sm text-muted-foreground">
             The link sent to their email will immediately expire.
           </div>
 
-          <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex justify-end gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={() => setIsDeleteInviteModalOpen(false)}
-              className="text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -753,9 +746,8 @@ export function MemberManagement() {
               size="sm"
               disabled={deleteInviteLoading}
               onClick={handleDeleteInvite}
-              className="text-xs font-bold gap-1.5"
             >
-              {deleteInviteLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              {deleteInviteLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
               Revoke Invitation
             </Button>
           </DialogFooter>

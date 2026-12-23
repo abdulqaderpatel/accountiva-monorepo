@@ -163,28 +163,19 @@ export function CustomerDetail() {
       title: "Outstanding Balance",
       amount: formatCurrency(outstandingBalance),
       icon: TrendingUp,
-      color: "text-rose-700 dark:text-rose-400",
-      bgColor: "bg-rose-500/10 border border-rose-500/15",
-      accentBar: "bg-rose-500/50",
-      containerClass: "hover:border-rose-500/40",
+      iconColor: "text-destructive",
     },
     {
       title: "Total Revenue",
       amount: formatCurrency(totalPaidRevenue),
       icon: TrendingDown,
-      color: "text-emerald-700 dark:text-emerald-400",
-      bgColor: "bg-emerald-500/10 border border-emerald-500/15",
-      accentBar: "bg-emerald-500/50",
-      containerClass: "hover:border-emerald-500/40",
+      iconColor: "text-success",
     },
     {
       title: "Estimated Profit",
       amount: formatCurrency(summaryEstimatedProfit),
       icon: TrendingUp,
-      color: "text-amber-700 dark:text-amber-400",
-      bgColor: "bg-amber-500/10 border border-amber-500/15",
-      accentBar: "bg-amber-500/50",
-      containerClass: "hover:border-amber-500/40",
+      iconColor: "text-warning",
     },
   ];
 
@@ -216,59 +207,59 @@ export function CustomerDetail() {
   const tabs = ["Transactions", "Statements", "Details"] as const;
 
   return (
-    <div className="px-8 pt-4 md:pt-5 pb-8 max-w-7xl mx-auto space-y-8 flex-1 w-full">
+    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-16 max-w-7xl mx-auto space-y-6 flex-1 w-full">
       {/* Header */}
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <button
           type="button"
           onClick={() => navigate({ to: "/customers" })}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group w-fit cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors w-fit cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-xs font-bold uppercase tracking-widest">Back to Customers</span>
+          <ArrowLeft className="size-4" />
+          <span>Back to Customers</span>
         </button>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="flex items-center gap-6">
-            <div className="w-20 h-20 rounded-3xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-3xl font-black shadow-inner">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-xl font-semibold">
               {customer?.name?.charAt(0) || "C"}
             </div>
             <div className="space-y-1">
-              <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="ui-page-title">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground">
                   {customer?.name || (isCustLoading ? "Loading..." : "Customer Profile")}
                 </h1>
                 {(customer?.gst_number || customer?.gstNumber) && (
-                  <div className="px-2 py-0.5 rounded-md bg-muted text-[10px] font-bold text-muted-foreground border border-border uppercase tracking-widest">
+                  <span className="px-2 py-0.5 rounded-md bg-muted text-xs font-medium text-muted-foreground border border-border tabular-nums">
                     GSTIN: {customer.gst_number || customer.gstNumber}
-                  </div>
+                  </span>
                 )}
                 {customer?.pan && (
-                  <div className="px-2 py-0.5 rounded-md bg-muted text-[10px] font-bold text-muted-foreground border border-border uppercase tracking-widest font-mono">
+                  <span className="px-2 py-0.5 rounded-md bg-muted text-xs font-medium text-muted-foreground border border-border tabular-nums">
                     PAN: {customer.pan}
-                  </div>
+                  </span>
                 )}
               </div>
-              <p className="text-muted-foreground font-medium flex items-center gap-2 text-sm">
-                <Building2 className="w-4 h-4" />
+              <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+                <Building2 className="size-4" />
                 {customer?.company || "Individual Customer"}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <Button
               onClick={() => setIsEditingCustomer(true)}
               variant="outline"
-              className="h-10 px-5 rounded-xl font-bold uppercase tracking-wider text-[11px] border-border/70 hover:bg-muted/50 transition-all cursor-pointer"
+              size="sm"
             >
               Edit Profile
             </Button>
             <Button
               onClick={() => setIsInvoiceOpen(true)}
-              className="h-10 px-5 rounded-xl font-bold uppercase tracking-wider text-[11px] bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 active:scale-[0.99] transition-all gap-2 cursor-pointer"
+              size="sm"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="size-4" />
               New Invoice
             </Button>
           </div>
@@ -276,13 +267,13 @@ export function CustomerDetail() {
       </div>
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {isCustLoading ? (
           [1, 2, 3].map((i) => (
-            <Card key={i} className="bg-card/50 border-border/60 shadow-2xs">
-              <CardContent className="p-6">
-                <Skeleton className="h-3 w-24 mb-2" />
-                <Skeleton className="h-8 w-32 mb-2" />
+            <Card key={i} size="sm" className="gap-2 py-4">
+              <CardContent className="space-y-2.5">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-8 w-32" />
                 <Skeleton className="h-3 w-40" />
               </CardContent>
             </Card>
@@ -291,26 +282,19 @@ export function CustomerDetail() {
           stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <Card
-                key={stat.title}
-                className="border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
-              >
-                <CardContent className="p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-medium text-muted-foreground">
+              <Card key={stat.title} size="sm" className="gap-2 py-4">
+                <CardContent className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-muted-foreground">
                       {stat.title}
                     </span>
-                    <div
-                      className={`size-8 rounded-lg flex items-center justify-center ${stat.bgColor} ${stat.color}`}
-                    >
-                      <Icon className="size-4" />
-                    </div>
+                    <Icon className={`size-4 shrink-0 ${stat.iconColor}`} />
                   </div>
-                  <div className="text-2xl font-semibold text-foreground tracking-tight font-mono mb-0.5">
+                  <div className="text-2xl font-semibold tabular-nums tracking-tight text-foreground">
                     {stat.amount}
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Total Lifetime Value
+                    Total lifetime value
                   </p>
                 </CardContent>
               </Card>
@@ -320,44 +304,44 @@ export function CustomerDetail() {
       </div>
 
       {/* Main Content Grid: 1/3 Left Column, 2/3 Right Column */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Details & Contact */}
         <div className="space-y-6">
-          <Card className="bg-card/60 border-border/60 shadow-2xs overflow-hidden rounded-2xl">
-            <CardHeader className="border-b border-border/60 bg-card/40 py-3.5 px-6">
-              <CardTitle className="text-sm font-bold">Contact Information</CardTitle>
+          <Card className="gap-0 py-0 overflow-hidden">
+            <CardHeader className="border-b border-border py-3.5 px-6">
+              <CardTitle className="text-base">Contact Information</CardTitle>
             </CardHeader>
-            <CardContent className="p-6 space-y-6">
+            <CardContent className="p-6 space-y-5">
               <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-muted/60 flex items-center justify-center text-muted-foreground shadow-2xs">
-                    <Mail className="w-4 h-4" />
+                <div className="flex items-center gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <Mail className="size-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">
+                    <p className="text-xs text-muted-foreground">
                       Email
                     </p>
-                    <p className="text-sm font-bold text-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       {customer?.email || "No email provided"}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-muted/60 flex items-center justify-center text-muted-foreground shadow-2xs">
-                    <Phone className="w-4 h-4" />
+                <div className="flex items-center gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <Phone className="size-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">
+                    <p className="text-xs text-muted-foreground">
                       Phone
                     </p>
-                    <p className="text-sm font-bold text-foreground">
+                    <p className="text-sm font-medium text-foreground">
                       {customer?.phone || "No phone provided"}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-muted/60 flex items-center justify-center text-muted-foreground shrink-0 shadow-2xs">
-                    <MapPin className="w-4 h-4" />
+                <div className="flex items-start gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <MapPin className="size-4" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">

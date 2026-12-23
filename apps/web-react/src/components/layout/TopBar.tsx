@@ -150,24 +150,21 @@ export function TopBar({
   const logoSrc = isDark ? darkLogo : lightLogo;
 
   return (
-    <header data-slot="topbar" className="h-14 w-full border-b border-sidebar-border bg-sidebar flex items-center justify-between z-40 relative select-none shrink-0 print:hidden">
+    <header data-slot="topbar" className="h-14 w-full border-b border-sidebar-border bg-background flex items-center justify-between z-40 relative select-none shrink-0 print:hidden">
       {/* Logo Box matching Sidebar width for seamless alignment */}
       <div
-        className={`h-full flex items-center shrink-0 overflow-hidden justify-center transition-all duration-300 ease-in-out ${
+        className={`h-full flex items-center shrink-0 overflow-hidden justify-center transition-all duration-200 ease-in-out ${
           isCollapsed
-            ? "w-20 border-r border-sidebar-border"
-            : "w-20 md:w-56 border-r border-sidebar-border md:justify-start md:pl-5 gap-3"
+            ? "w-16 border-r border-sidebar-border"
+            : "w-16 md:w-60 border-r border-sidebar-border md:justify-start md:px-4 gap-2.5"
         }`}
       >
-        <Link to="/dashboard" className="flex items-center gap-3 outline-none">
-          <div className="size-8 shrink-0 flex items-center justify-center">
-            <img src={logoSrc} alt="Accountiva" className="size-8 object-contain" />
+        <Link to="/dashboard" className="flex items-center gap-2.5 outline-none">
+          <div className="size-7 shrink-0 flex items-center justify-center">
+            <img src={logoSrc} alt="Accountiva" className="size-7 object-contain" />
           </div>
           {!isCollapsed && (
-            <span
-              className="hidden md:inline truncate pr-3 text-sm font-extrabold uppercase tracking-[0.08em] text-foreground/95 select-none"
-              style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
-            >
+            <span className="hidden md:inline truncate pr-2 text-sm font-semibold tracking-tight text-foreground select-none">
               Accountiva
             </span>
           )}
@@ -175,29 +172,29 @@ export function TopBar({
       </div>
 
       {/* Dynamic Breadcrumbs */}
-      <div className="flex items-center gap-1.5 ml-3 md:ml-4 text-xs font-semibold text-muted-foreground select-none">
+      <div className="flex items-center gap-1.5 ml-3 md:ml-4 text-sm select-none">
         {breadcrumbs.map((b, idx) => (
           <React.Fragment key={idx}>
             {idx > 0 && (
-              <ChevronRight className="hidden sm:inline-block size-3.5 text-muted-foreground/30 shrink-0" />
+              <ChevronRight className="hidden sm:inline-block size-3.5 text-muted-foreground shrink-0" />
             )}
             {b.category && (
               <>
-                <span className="hidden sm:inline text-muted-foreground/50 font-bold">
+                <span className="hidden sm:inline text-muted-foreground">
                   {b.category}
                 </span>
-                <ChevronRight className="hidden sm:inline-block size-3.5 text-muted-foreground/30 shrink-0" />
+                <ChevronRight className="hidden sm:inline-block size-3.5 text-muted-foreground shrink-0" />
               </>
             )}
             {b.route && idx < breadcrumbs.length - 1 ? (
               <Link
                 to={b.route}
-                className="text-muted-foreground hover:text-foreground font-bold text-[13px] tracking-tight transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 {b.label}
               </Link>
             ) : (
-              <span className="text-foreground font-black text-[13px] tracking-tight">
+              <span className="font-medium text-foreground">
                 {b.label}
               </span>
             )}
@@ -209,7 +206,7 @@ export function TopBar({
       <div className="flex-1" />
 
       {/* Right Controls */}
-      <div className="flex-shrink-0 h-full flex items-center justify-end px-3 md:px-4 gap-1 md:gap-1.5">
+      <div className="flex-shrink-0 h-full flex items-center justify-end px-3 md:px-4 gap-1">
         {/* Quick Create Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -217,30 +214,25 @@ export function TopBar({
               id="quick-create-btn"
               variant="outline"
               size="sm"
-              className="h-8 gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer shadow-xs"
+              className="shrink-0"
             >
-              <Plus className="size-3.5 shrink-0" />
-              <span className="hidden md:inline tracking-tight text-[11.5px] font-bold">{t("topbar.new", "New")}</span>
-              <ChevronDown className="size-3 opacity-55 shrink-0 hidden md:inline -ml-0.5" />
+              <Plus className="size-3.5" />
+              <span className="hidden md:inline">{t("topbar.new", "New")}</span>
+              <ChevronDown className="size-3.5 opacity-60 hidden md:inline" />
             </Button>
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent
-            align="end"
-            className="w-52 rounded-xl p-1.5 shadow-lg border-border bg-popover text-popover-foreground animate-in fade-in slide-in-from-top-2 duration-150"
-          >
-            <DropdownMenuLabel className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
               {t("topbar.quickActions", "Quick Actions")}
             </DropdownMenuLabel>
 
             {isFeatureEnabled("invoices") && (
               <DropdownMenuItem
                 onClick={() => handleQuickCreate("invoice", "/invoices")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-accent text-xs font-medium transition-colors"
+                className="cursor-pointer"
               >
-                <div className="size-6 rounded-lg bg-primary/10 border border-primary/15 flex items-center justify-center text-primary shrink-0">
-                  <FileText className="size-3.5" />
-                </div>
+                <FileText className="size-4 text-muted-foreground" />
                 <span>Create Invoice</span>
               </DropdownMenuItem>
             )}
@@ -248,11 +240,9 @@ export function TopBar({
             {isFeatureEnabled("customers") && (
               <DropdownMenuItem
                 onClick={() => handleQuickCreate("customer", "/customers")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-accent text-xs font-medium transition-colors"
+                className="cursor-pointer"
               >
-                <div className="size-6 rounded-lg bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center text-emerald-600 shrink-0">
-                  <Users className="size-3.5" />
-                </div>
+                <Users className="size-4 text-muted-foreground" />
                 <span>Add Customer</span>
               </DropdownMenuItem>
             )}
@@ -260,24 +250,22 @@ export function TopBar({
             {isFeatureEnabled("estimates") && (
               <DropdownMenuItem
                 onClick={() => handleQuickCreate("estimate", "/estimates")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer hover:bg-accent text-xs font-medium transition-colors"
+                className="cursor-pointer"
               >
-                <div className="size-6 rounded-lg bg-sky-500/10 border border-sky-500/15 flex items-center justify-center text-sky-600 shrink-0">
-                  <Calculator className="size-3.5" />
-                </div>
+                <Calculator className="size-4 text-muted-foreground" />
                 <span>New Estimate</span>
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="hidden md:block w-px h-4 bg-sidebar-border mx-0.5" />
+        <div className="hidden md:block w-px h-4 bg-border mx-1" />
 
         {/* Search Trigger */}
         <Button
           variant="ghost"
           size="icon-sm"
-          className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 cursor-pointer"
+          className="text-muted-foreground hover:text-foreground"
           title="Search Workspace (Ctrl+K)"
           onClick={onOpenSearch}
         >
@@ -288,7 +276,7 @@ export function TopBar({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 hidden sm:flex cursor-pointer"
+          className="text-muted-foreground hover:text-foreground hidden sm:flex"
           title="Keyboard Shortcuts (?)"
           onClick={onOpenShortcuts}
         >
@@ -304,39 +292,39 @@ export function TopBar({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 cursor-pointer"
+              className="text-muted-foreground hover:text-foreground"
               title="Help & Feedback"
             >
               <HelpCircle className="size-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuLabel className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
               Help &amp; Support
             </DropdownMenuLabel>
-            <DropdownMenuItem onClick={handleHelpTour} className="cursor-pointer gap-2 text-xs font-medium">
-              <Compass className="size-3.5 text-muted-foreground" />
+            <DropdownMenuItem onClick={handleHelpTour} className="cursor-pointer">
+              <Compass className="size-4 text-muted-foreground" />
               <span>Start Product Tour</span>
             </DropdownMenuItem>
             {onOpenShortcuts && (
-              <DropdownMenuItem onClick={onOpenShortcuts} className="cursor-pointer gap-2 text-xs font-medium">
-                <Keyboard className="size-3.5 text-muted-foreground" />
+              <DropdownMenuItem onClick={onOpenShortcuts} className="cursor-pointer">
+                <Keyboard className="size-4 text-muted-foreground" />
                 <span>Keyboard Shortcuts</span>
               </DropdownMenuItem>
             )}
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={() => setFeedbackType("bug")}
-              className="cursor-pointer gap-2 text-xs font-medium"
+              className="cursor-pointer"
             >
-              <Bug className="size-3.5 text-rose-500" />
+              <Bug className="size-4 text-destructive" />
               <span>Report a Bug</span>
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => setFeedbackType("feature")}
-              className="cursor-pointer gap-2 text-xs font-medium"
+              className="cursor-pointer"
             >
-              <Lightbulb className="size-3.5 text-amber-500" />
+              <Lightbulb className="size-4 text-warning" />
               <span>Request a Feature</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -346,13 +334,13 @@ export function TopBar({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 relative cursor-pointer"
+          className="text-muted-foreground hover:text-foreground relative"
           title="Notifications"
           onClick={() => navigate({ to: "/notifications" })}
         >
           <Bell className="size-4" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 rounded-full bg-rose-500 text-white font-black text-[9px] flex items-center justify-center px-0.5 ring-2 ring-sidebar select-none">
+            <span className="absolute top-0.5 right-0.5 min-w-[14px] h-3.5 rounded-full bg-destructive text-destructive-foreground font-medium text-[9px] flex items-center justify-center px-0.5 ring-2 ring-background select-none tabular-nums">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
@@ -362,7 +350,7 @@ export function TopBar({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 cursor-pointer"
+          className="text-muted-foreground hover:text-foreground"
           title="Settings"
           onClick={() => navigate({ to: "/settings" })}
         >
@@ -370,7 +358,7 @@ export function TopBar({
         </Button>
 
         {/* User Profile Avatar with Dropdown & Sign Out Button */}
-        <div id="user-profile">
+        <div id="user-profile" className="ml-1">
           <UserProfile variant="topbar" />
         </div>
       </div>

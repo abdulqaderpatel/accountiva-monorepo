@@ -49,18 +49,15 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
   return createPortal(
     <div
       data-slot="bulk-action-bar"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-card/95 backdrop-blur-md border border-border shadow-2xl text-foreground text-sm max-w-[calc(100vw-2rem)] overflow-x-auto animate-in fade-in-0 slide-in-from-bottom-6 duration-200"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg max-w-[calc(100vw-2rem)] overflow-x-auto animate-in fade-in-0 slide-in-from-bottom-4 duration-200"
     >
       {/* Selected Count Badge */}
       <div className="flex items-center gap-2 shrink-0">
-        <Badge
-          variant="secondary"
-          className="font-mono text-xs font-semibold px-2.5 py-0.5 bg-primary/10 text-primary border border-primary/20"
-        >
+        <Badge variant="secondary" className="tabular-nums">
           {effectiveCount}
         </Badge>
-        <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
-          {effectiveCount === 1 ? "item selected" : `${label} selected`}
+        <span className="text-sm text-muted-foreground hidden sm:inline">
+          {effectiveCount === 1 ? "selected" : `${label} selected`}
         </span>
       </div>
 
@@ -69,14 +66,14 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
         type="button"
         variant="ghost"
         size="sm"
-        className="h-8 px-2 text-xs font-medium text-muted-foreground hover:text-foreground shrink-0 rounded-lg cursor-pointer"
+        className="text-muted-foreground shrink-0"
         onClick={handleClear}
       >
-        <X className="size-3.5 mr-1" />
-        Deselect
+        <X className="size-3.5" />
+        Clear
       </Button>
 
-      <div className="h-4 w-px bg-border/80 shrink-0" />
+      <div className="h-4 w-px bg-border shrink-0" />
 
       {/* Custom Actions Slot */}
       {children && (
@@ -93,7 +90,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 text-xs font-medium shrink-0 rounded-lg gap-1.5 cursor-pointer"
+              className="shrink-0"
               disabled={loading}
             >
               <Download className="size-3.5" />
@@ -102,16 +99,10 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="center" className="w-40">
-            <DropdownMenuItem
-              onClick={() => onExport?.("csv")}
-              className="text-xs cursor-pointer"
-            >
+            <DropdownMenuItem onClick={() => onExport?.("csv")}>
               Export as CSV
             </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => onExport?.("json")}
-              className="text-xs cursor-pointer"
-            >
+            <DropdownMenuItem onClick={() => onExport?.("json")}>
               Export as JSON
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -124,7 +115,7 @@ export const BulkActionBar: React.FC<BulkActionBarProps> = ({
           type="button"
           variant="destructive"
           size="sm"
-          className="h-8 text-xs font-medium shrink-0 rounded-lg gap-1.5 shadow-xs cursor-pointer"
+          className="shrink-0"
           disabled={loading}
           onClick={onDelete}
         >

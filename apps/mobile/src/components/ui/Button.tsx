@@ -4,11 +4,13 @@ import { useTheme } from '../../theme/ThemeContext';
 import { fonts } from '../../theme/typography';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+export type ButtonSize = 'default' | 'sm' | 'lg';
 
 interface ButtonProps {
   onPress: () => void;
   children: React.ReactNode;
   variant?: ButtonVariant;
+  size?: ButtonSize;
   style?: ViewStyle;
   textStyle?: TextStyle;
   disabled?: boolean;
@@ -18,6 +20,7 @@ export function Button({
   onPress,
   children,
   variant = 'primary',
+  size = 'default',
   style,
   textStyle,
   disabled = false,
@@ -30,12 +33,12 @@ export function Button({
 
   switch (variant) {
     case 'secondary':
-      bg = colors.surfaceSubtle;
-      text = colors.foreground;
-      border = colors.border;
+      bg = colors.secondary;
+      text = colors.secondaryForeground;
+      border = 'transparent';
       break;
     case 'outline':
-      bg = 'transparent';
+      bg = colors.background;
       text = colors.foreground;
       border = colors.border;
       break;
@@ -46,18 +49,22 @@ export function Button({
       break;
     case 'destructive':
       bg = colors.destructive;
-      text = '#ffffff';
+      text = colors.destructiveForeground;
       border = 'transparent';
       break;
   }
 
+  const sizeStyle =
+    size === 'sm' ? styles.sizeSm : size === 'lg' ? styles.sizeLg : styles.sizeDefault;
+
   return (
     <TouchableOpacity
-      activeOpacity={0.7}
+      activeOpacity={0.75}
       disabled={disabled}
       onPress={onPress}
       style={[
         styles.button,
+        sizeStyle,
         {
           backgroundColor: bg,
           borderColor: border,
@@ -66,25 +73,48 @@ export function Button({
         style,
       ]}
     >
-      <Text style={[styles.text, { color: text }, textStyle]}>{children}</Text>
+      {typeof children === 'string' || typeof children === 'number' ? (
+        <Text style={[styles.text, size === 'sm' && styles.textSm, { color: text }, textStyle]}>
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 10,
+    flexDirection: 'row',
+    gap: 8,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 44, // native mobile touch target standard
+  },
+  sizeDefault: {
+    minHeight: 42,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  sizeSm: {
+    minHeight: 36,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+  },
+  sizeLg: {
+    minHeight: 48,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
   },
   text: {
+    fontSize: 14,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
+  },
+  textSm: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: fonts.semiBold,
   },
 });
 

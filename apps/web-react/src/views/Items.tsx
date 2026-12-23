@@ -149,27 +149,21 @@ export function Items() {
         amount: totalItems,
         subText: "products & services",
         icon: Layers,
-        color: "text-amber-700 dark:text-amber-400",
-        bg: "bg-amber-500/10 border border-amber-500/15",
-        accentBar: "bg-amber-500/50",
+        iconColor: "text-muted-foreground",
       },
       {
         title: "Active Inventory",
         amount: activeInventory,
         subText: "tracked physical stock",
         icon: Boxes,
-        color: "text-sky-700 dark:text-sky-400",
-        bg: "bg-sky-500/10 border border-sky-500/15",
-        accentBar: "bg-sky-500/50",
+        iconColor: "text-info",
       },
       {
         title: "Total Stock Valuation",
         amount: formatCurrency(totalStockValue),
         subText: "inventory asset value",
         icon: IndianRupee,
-        color: "text-emerald-700 dark:text-emerald-400",
-        bg: "bg-emerald-500/10 border border-emerald-500/15",
-        accentBar: "bg-emerald-500/50",
+        iconColor: "text-success",
         isCurrency: true,
       },
       {
@@ -177,9 +171,7 @@ export function Items() {
         amount: lowStockCount,
         subText: "below reorder threshold",
         icon: AlertTriangle,
-        color: "text-rose-700 dark:text-rose-400",
-        bg: "bg-rose-500/10 border border-rose-500/15",
-        accentBar: "bg-rose-500/50",
+        iconColor: "text-destructive",
       },
     ];
   }, [itemList]);
@@ -338,14 +330,13 @@ export function Items() {
         subtitle="Manage physical inventory, non-inventory goods, and professional services catalog."
         icon={Package}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => setIsBulkUploadOpen(true)}
-            className="h-9 px-3.5 text-xs font-medium border-border shadow-2xs cursor-pointer"
           >
-            <FileUp className="size-3.5 mr-1.5 text-muted-foreground" />
+            <FileUp className="size-4 text-muted-foreground" />
             Import Items
           </Button>
           <Button
@@ -354,24 +345,23 @@ export function Items() {
               setEditingItem(null);
               setIsAddOpen(true);
             }}
-            className="h-9 px-4 text-xs font-semibold shadow-xs cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1.5" />
+            <Plus className="size-4" />
             Add Item / Service
           </Button>
         </div>
       </StickyPageHeader>
 
-      <div className="px-8 pt-2 pb-36 max-w-7xl mx-auto space-y-8 flex-1 w-full">
+      <div className="px-4 sm:px-6 md:px-8 pt-2 pb-24 max-w-7xl mx-auto space-y-6 flex-1 w-full">
         {/* KPI Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {isLoading && itemList.length === 0 ? (
             [1, 2, 3, 4].map((i) => (
-              <Card key={i} className="bg-card/50 border-border/60 overflow-hidden shadow-2xs">
-                <CardContent className="p-6 space-y-3">
+              <Card key={i} size="sm" className="gap-2 py-4">
+                <CardContent className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <Skeleton className="h-3 w-24" />
-                    <Skeleton className="size-9 rounded-xl" />
+                    <Skeleton className="h-4 w-24" />
+                    <Skeleton className="size-4 rounded" />
                   </div>
                   <Skeleton className="h-8 w-24" />
                   <Skeleton className="h-3 w-32" />
@@ -382,22 +372,15 @@ export function Items() {
             stats.map((stat) => {
               const Icon = stat.icon;
               return (
-                <Card
-                  key={stat.title}
-                  className="border border-border bg-card shadow-xs ring-0 py-0 gap-0 transition-colors hover:border-primary/30"
-                >
-                  <CardContent className="p-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-medium text-muted-foreground">
+                <Card key={stat.title} size="sm" className="gap-2 py-4">
+                  <CardContent className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-muted-foreground">
                         {stat.title}
                       </span>
-                      <div
-                        className={`size-8 rounded-lg flex items-center justify-center ${stat.bg} ${stat.color}`}
-                      >
-                        <Icon className="size-4" />
-                      </div>
+                      <Icon className={`size-4 shrink-0 ${stat.iconColor}`} />
                     </div>
-                    <div className="text-2xl font-semibold text-foreground tracking-tight font-mono mb-0.5">
+                    <div className="text-2xl font-semibold tabular-nums tracking-tight text-foreground">
                       {stat.amount}
                     </div>
                     <p className="text-xs text-muted-foreground">
@@ -411,11 +394,11 @@ export function Items() {
         </div>
 
         {/* Filter & Table Card */}
-        <div className="bg-card/60 border border-border/60 rounded-2xl overflow-hidden shadow-2xs min-h-[300px]">
-          <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-border/60 bg-muted/25">
+        <div className="rounded-lg border border-border bg-card shadow-xs overflow-hidden min-h-[300px]">
+          <div className="p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-border">
             {/* Search Input */}
-            <div className="relative w-full sm:w-72 md:w-80 group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground/60 group-focus-within:text-primary transition-colors duration-150" />
+            <div className="relative w-full sm:w-72 md:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
               <Input
                 value={search}
                 onChange={(e) => {
@@ -423,13 +406,13 @@ export function Items() {
                   setPage(1);
                 }}
                 placeholder="Search name, SKU..."
-                className="h-9 w-full pl-9 pr-8 bg-background/50 hover:bg-background/80 focus:bg-background/90 border-border/70 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary/30 rounded-lg text-xs font-medium placeholder:text-muted-foreground/60 shadow-none transition-colors"
+                className="pl-9 pr-8"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-md text-muted-foreground/50 hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-sm text-muted-foreground hover:text-foreground cursor-pointer"
                   title="Clear search"
                 >
                   <X className="size-3.5" />
@@ -438,7 +421,7 @@ export function Items() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex h-9 items-center gap-1 bg-muted/45 p-1 rounded-lg border border-border/60 overflow-x-auto shadow-2xs max-w-full">
+            <div className="inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 overflow-x-auto max-w-full">
               {filterTabs.map((tab) => {
                 const Icon = tab.icon;
                 const isSelected = selectedFilter === tab.id;
@@ -450,10 +433,10 @@ export function Items() {
                       setSelectedFilter(tab.id);
                       setPage(1);
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       isSelected
-                        ? "bg-primary text-primary-foreground font-bold shadow-xs"
-                        : "text-muted-foreground font-medium hover:text-foreground hover:bg-primary/5"
+                        ? "bg-background text-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <Icon className="size-3.5 shrink-0" />
@@ -466,31 +449,31 @@ export function Items() {
 
           {/* Table */}
           <Table>
-            <TableHeader className="bg-muted/35 border-b border-border/70">
-              <TableRow className="hover:bg-transparent border-b border-border/70">
-                <TableHead className="py-3.5 px-4 w-[48px] text-center">
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="w-[48px] px-4 text-center">
                   <Checkbox
                     checked={isAllSelected ? true : isIndeterminate ? "indeterminate" : false}
                     onCheckedChange={toggleSelectAll}
                     aria-label="Select all items"
                   />
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90">
+                <TableHead className="text-xs font-medium text-muted-foreground">
                   Item / Service
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 w-[150px]">
+                <TableHead className="w-[150px] text-xs font-medium text-muted-foreground">
                   Type
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 text-center w-[150px]">
+                <TableHead className="w-[150px] text-center text-xs font-medium text-muted-foreground">
                   Stock on Hand
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 text-right w-[150px]">
+                <TableHead className="w-[150px] text-right text-xs font-medium text-muted-foreground">
                   Selling Price
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 text-right w-[150px]">
+                <TableHead className="w-[150px] text-right text-xs font-medium text-muted-foreground">
                   Cost Price
                 </TableHead>
-                <TableHead className="py-3.5 px-6 text-right w-[60px]" />
+                <TableHead className="w-[60px] text-right" />
               </TableRow>
             </TableHeader>
 

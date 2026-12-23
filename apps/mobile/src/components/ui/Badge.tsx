@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { fonts } from '../../theme/typography';
 
-export type BadgeVariant = 'success' | 'warning' | 'destructive' | 'default' | 'outline';
+export type BadgeVariant = 'success' | 'warning' | 'destructive' | 'info' | 'secondary' | 'default' | 'outline';
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -14,25 +14,30 @@ interface BadgeProps {
 export function Badge({ children, variant = 'default', style }: BadgeProps) {
   const { colors } = useTheme();
 
-  let bg = colors.surfaceSubtle;
-  let text = colors.mutedForeground;
+  let bg = colors.secondary;
+  let text = colors.secondaryForeground;
   let border = 'transparent';
 
   switch (variant) {
     case 'success':
       bg = colors.successBg;
       text = colors.success;
-      border = colors.success;
+      border = colors.successBorder;
       break;
     case 'warning':
       bg = colors.warningBg;
       text = colors.warning;
-      border = colors.warning;
+      border = colors.warningBorder;
+      break;
+    case 'info':
+      bg = colors.infoBg;
+      text = colors.info;
+      border = colors.infoBorder;
       break;
     case 'destructive':
       bg = colors.destructiveBg;
       text = colors.destructive;
-      border = colors.destructive;
+      border = colors.destructiveBorder;
       break;
     case 'outline':
       bg = 'transparent';
@@ -51,16 +56,15 @@ export function Badge({ children, variant = 'default', style }: BadgeProps) {
 const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 9999,
+    paddingVertical: 2,
+    borderRadius: 6,
     borderWidth: 1,
     alignSelf: 'flex-start',
   },
   text: {
-    fontSize: 10,
-    fontWeight: '700',
-    fontFamily: fonts.bold,
-    letterSpacing: 0.3,
+    fontSize: 11,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
 });
 

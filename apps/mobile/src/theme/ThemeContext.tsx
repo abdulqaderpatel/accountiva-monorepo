@@ -1,14 +1,20 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
 import { useColorScheme } from 'react-native';
-import { lightColors, darkColors, ThemeColors } from './colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { lightColors, darkColors, accentPalettes, AccentName, ThemeColors } from './colors';
 
 type ThemeMode = 'light' | 'dark';
 
+const ACCENT_STORAGE_KEY = 'accountiva_mobile_accent';
+const MODE_STORAGE_KEY = 'accountiva_mobile_theme_mode';
+
 interface ThemeContextType {
   mode: ThemeMode;
+  accent: AccentName;
   colors: ThemeColors;
   toggleTheme: () => void;
   setMode: (mode: ThemeMode) => void;
+  setAccent: (accent: AccentName) => void;
   isDark: boolean;
 }
 
@@ -16,17 +22,61 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useColorScheme();
-  const [mode, setMode] = useState<ThemeMode>(systemScheme === 'dark' ? 'dark' : 'light');
+  const [mode, setModeState] = useState<ThemeMode>(systemScheme === 'dark' ? 'dark' : 'light');
+  const [accent, setAccentState] = useState<AccentName>('neutral');
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      AsyncStorage.getItem(MODE_STORAGE_KEY).catch(() => null),
+      AsyncStorage.getItem(ACCENT_STORAGE_KEY).catch(() => null),
+    ]).then(([savedMode, savedAccent]) => {
+      if (!active) return;
+      if (savedMode === 'light' || savedMode === 'dark') {
+        setModeState(savedMode);
+      }
+      if (savedAccent && savedAccent in accentPalettes) {
+        setAccentState(savedAccent as AccentName);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const setMode = React.useCallback((next: ThemeMode) => {
+    setModeState(next);
+    AsyncStorage.setItem(MODE_STORAGE_KEY, next).catch(() => {});
+  }, []);
+
+  const setAccent = React.useCallback((next: AccentName) => {
+    setAccentState(next);
+    AsyncStorage.setItem(ACCENT_STORAGE_KEY, next).catch(() => {});
+  }, []);
 
   const toggleTheme = React.useCallback(() => {
-    setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setModeState((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      AsyncStorage.setItem(MODE_STORAGE_KEY, next).catch(() => {});
+      return next;
+    });
   }, []);
 
   const isDark = mode === 'dark';
-  const colors = useMemo(() => (isDark ? darkColors : lightColors), [isDark]);
+  const colors = useMemo(() => {
+    const base = isDark ? darkColors : lightColors;
+    const override = isDark ? accentPalettes[accent].dark : accentPalettes[accent].light;
+    return {
+      ...base,
+      primary: override.primary,
+      primaryForeground: override.primaryForeground,
+      ring: override.ring,
+    };
+  }, [isDark, accent]);
+
   const value = useMemo(
-    () => ({ mode, colors, toggleTheme, setMode, isDark }),
-    [mode, colors, toggleTheme, isDark]
+    () => ({ mode, accent, colors, toggleTheme, setMode, setAccent, isDark }),
+    [mode, accent, colors, toggleTheme, setMode, setAccent, isDark]
   );
 
   return (

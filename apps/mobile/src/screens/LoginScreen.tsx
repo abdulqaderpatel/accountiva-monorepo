@@ -112,8 +112,8 @@ export function LoginScreen({
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
             <Text style={[styles.brandTitle, { color: colors.foreground }]}>Accountiva™</Text>
             {IS_UAT && (
-              <View style={{ backgroundColor: '#f59e0b25', borderColor: '#f59e0b', borderWidth: 1, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 }}>
-                <Text style={{ color: '#d97706', fontSize: 11, fontWeight: '800' }}>UAT</Text>
+              <View style={{ backgroundColor: colors.warningBg, borderColor: colors.warningBorder, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 }}>
+                <Text style={{ color: colors.warning, fontSize: 11, fontWeight: '600', fontFamily: fonts.semiBold }}>UAT</Text>
               </View>
             )}
           </View>
@@ -147,8 +147,8 @@ export function LoginScreen({
             <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
           </View>
 
-          <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>Email Address</Text>
-          <View style={[styles.inputBox, { borderColor: colors.border, backgroundColor: colors.background }]}>
+          <Text style={[styles.fieldLabel, { color: colors.foreground }]}>Email address</Text>
+          <View style={[styles.inputBox, { borderColor: colors.input, backgroundColor: colors.background }]}>
             <Mail size={16} color={colors.mutedForeground} style={{ marginRight: 8 }} />
             <TextInput
               placeholder="name@example.com"
@@ -162,14 +162,14 @@ export function LoginScreen({
           </View>
 
           <View style={styles.passwordLabelRow}>
-            <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>
+            <Text style={[styles.fieldLabel, { color: colors.foreground }]}>
               Password
             </Text>
             <TouchableOpacity onPress={onNavigateToForgotPassword} activeOpacity={0.7}>
               <Text style={[styles.forgotText, { color: colors.primary }]}>Forgot password?</Text>
             </TouchableOpacity>
           </View>
-          <View style={[styles.inputBox, { borderColor: colors.border, backgroundColor: colors.background }]}>
+          <View style={[styles.inputBox, { borderColor: colors.input, backgroundColor: colors.background }]}>
             <Lock size={16} color={colors.mutedForeground} style={{ marginRight: 8 }} />
             <TextInput
               placeholder="Enter your password"
@@ -237,27 +237,30 @@ const styles = StyleSheet.create({
   },
   brandTitle: {
     fontSize: 22,
-    fontWeight: '800',
-    fontFamily: fonts.display,
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
+    letterSpacing: -0.4,
     marginBottom: 4,
   },
   brandSubtitle: {
     fontSize: 13,
+    fontFamily: fonts.regular,
     textAlign: 'center',
   },
   card: {
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: 12,
     padding: 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 3,
+    elevation: 1,
   },
   fieldLabel: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
     marginBottom: 6,
   },
   passwordLabelRow: {
@@ -269,34 +272,36 @@ const styles = StyleSheet.create({
   },
   forgotText: {
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingHorizontal: 12,
-    height: 42,
+    height: 40,
   },
   input: {
     flex: 1,
     fontSize: 14,
+    fontFamily: fonts.regular,
   },
   socialBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    height: 44,
-    borderRadius: 12,
+    height: 40,
+    borderRadius: 8,
     borderWidth: 1,
     marginBottom: 16,
   },
   socialBtnText: {
     fontSize: 14,
-    fontWeight: '600',
-    fontFamily: fonts.display,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   dividerRow: {
     flexDirection: 'row',
@@ -309,24 +314,22 @@ const styles = StyleSheet.create({
     height: 1,
   },
   dividerText: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fonts.regular,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   submitBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    height: 44,
-    borderRadius: 12,
+    height: 40,
+    borderRadius: 8,
     marginTop: 20,
   },
   submitBtnText: {
     fontSize: 14,
-    fontWeight: '700',
-    fontFamily: fonts.display,
+    fontWeight: '500',
+    fontFamily: fonts.medium,
   },
   footerRow: {
     flexDirection: 'row',
@@ -335,6 +338,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
+    fontFamily: fonts.semiBold,
   },
 });

@@ -52,7 +52,7 @@ export function MockContent({ module }: MockContentProps) {
       </div>
 
       {/* Mock Table */}
-      <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-card border border-border rounded-lg overflow-hidden shadow-xs">
         <div className="p-6 border-b border-border/50 flex justify-between items-center">
           <div className="h-4 w-32 bg-muted rounded animate-pulse" />
           <div className="h-8 w-64 bg-muted rounded-lg animate-pulse" />

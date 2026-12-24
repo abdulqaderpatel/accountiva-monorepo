@@ -171,14 +171,14 @@ export function SendEstimateModal({
         </div>
 
         {/* Attachment Pill */}
-        <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-border/60 bg-muted/20 text-xs">
+        <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-muted/30 text-xs">
           <div className="flex items-center gap-2.5 min-w-0">
-            <FileText className="size-4 text-primary shrink-0" />
+            <FileText className="size-4 text-muted-foreground shrink-0" />
             <div className="min-w-0">
-              <div className="font-semibold text-foreground truncate">
+              <div className="font-medium text-foreground truncate tabular-nums">
                 {estNumber}.pdf
               </div>
-              <div className="text-[11px] text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 Itemized estimate generated in PDF format will be attached automatically.
               </div>
             </div>
@@ -191,18 +191,18 @@ export function SendEstimateModal({
               size="sm"
               onClick={handleDownloadPdf}
               loading={isDownloadingPdf}
-              className="h-7 text-[11px] gap-1 px-2.5"
+              className="h-7 text-xs px-2.5"
             >
               {!isDownloadingPdf && <Download className="size-3" />}
               {isDownloadingPdf ? "Loading..." : "Preview PDF"}
             </Button>
-            <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              <CheckCircle2 className="size-3" /> Attached
+            <span className="flex items-center gap-1 text-xs font-medium text-success">
+              <CheckCircle2 className="size-3.5" /> Attached
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-border/60">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
           <Button type="button" variant="outline" size="sm" onClick={onClose}>
             Cancel
           </Button>
@@ -210,7 +210,6 @@ export function SendEstimateModal({
             type="submit"
             size="sm"
             loading={sendEstimateMutation.isPending}
-            className="gap-2 cursor-pointer bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {!sendEstimateMutation.isPending && <Send className="size-3.5" />}
             <span>

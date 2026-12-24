@@ -12,6 +12,7 @@ import { X, Package, Wrench, Tag, Layers, FileText, Trash, Pencil } from 'lucide
 import { useTheme } from '../theme/ThemeContext';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
+import { BottomSheet } from './ui/BottomSheet';
 import { formatCurrency } from '@accountiva/shared';
 import { useDeleteItem } from '@accountiva/api';
 import { fonts } from '../theme/typography';
@@ -56,35 +57,32 @@ export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: I
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.overlay}>
-        <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
-          {/* Header */}
-          <View style={[styles.header, { borderBottomColor: colors.border }]}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Catalog Item Details</Text>
-            <View style={styles.headerRight}>
-              {onEdit && (
-                <TouchableOpacity
-                  onPress={() => {
-                    onClose();
-                    onEdit(item);
-                  }}
-                  style={styles.iconBtn}
-                  activeOpacity={0.7}
-                >
-                  <Pencil size={18} color={colors.foreground} />
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
-                <Trash size={18} color={colors.destructive} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={onClose} style={styles.iconBtn} activeOpacity={0.7}>
-                <X size={20} color={colors.mutedForeground} />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      title="Catalog Item Details"
+      maxHeightPercent="85%"
+      headerRight={
+        <>
+          {onEdit && (
+            <TouchableOpacity
+              onPress={() => {
+                onClose();
+                onEdit(item);
+              }}
+              style={styles.iconBtn}
+              activeOpacity={0.7}
+            >
+              <Pencil size={18} color={colors.foreground} />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
+            <Trash size={18} color={colors.destructive} />
+          </TouchableOpacity>
+        </>
+      }
+    >
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             {/* Hero Item Card */}
             <Card style={styles.heroCard}>
               <View style={styles.heroRow}>
@@ -221,42 +219,11 @@ export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: I
               </>
             ) : null}
           </ScrollView>
-        </View>
-      </View>
-    </Modal>
+    </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    borderWidth: 1,
-    maxHeight: '85%',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: '700',
-    fontFamily: fonts.display,
-  },
-  headerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
   iconBtn: {
     padding: 4,
   },

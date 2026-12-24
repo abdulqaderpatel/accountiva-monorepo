@@ -168,7 +168,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
             id="country-select-popover"
             style={popoverStyle}
             data-slot="country-select-popover"
-            className="bg-popover text-popover-foreground border border-border/80 rounded-xl shadow-xl flex flex-col overflow-hidden animate-in fade-in-0 zoom-in-95 duration-100"
+            className="bg-popover text-popover-foreground border border-border rounded-md shadow-md flex flex-col overflow-hidden animate-in fade-in-0 zoom-in-95 duration-100"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Search bar */}

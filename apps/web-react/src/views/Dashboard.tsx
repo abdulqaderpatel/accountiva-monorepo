@@ -118,6 +118,25 @@ export function Dashboard() {
     return activeEstimates.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
   }, [activeEstimates]);
 
+  // Real cash flow / revenue trend from dashboard metrics endpoint
+  const cashFlowSeries = useMemo(() => {
+    const raw = Array.isArray(metricsData?.cashFlow) ? metricsData.cashFlow : [];
+    const points = raw.slice(-6).map((p) => {
+      const parsed = p.date ? new Date(p.date) : null;
+      const label =
+        parsed && !Number.isNaN(parsed.getTime())
+          ? parsed.toLocaleDateString(undefined, { month: "short" })
+          : String(p.date || "").slice(0, 6);
+      return {
+        key: String(p.date || label),
+        label,
+        income: Math.max(0, Number(p.income) || 0),
+      };
+    });
+    const max = points.reduce((m, p) => Math.max(m, p.income), 0);
+    return { points, max };
+  }, [metricsData]);
+
   // Invoice collection breakdown
   const invoiceBreakdown = useMemo(() => {
     let paidCount = 0;
@@ -505,6 +524,54 @@ export function Dashboard() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Revenue Trend (only shown when real series data is available) */}
+            {cashFlowSeries.points.length > 0 && cashFlowSeries.max > 0 && (
+              <Card className="gap-0 py-0 overflow-hidden">
+                <CardHeader className="border-b border-border px-6 py-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <CardTitle className="text-base">Revenue Trend</CardTitle>
+                      <CardDescription>
+                        Recent period inflows across paid invoices
+                      </CardDescription>
+                    </div>
+                    <span className="text-xs font-medium text-muted-foreground tabular-nums">
+                      Peak {formatCurrency(cashFlowSeries.max, currency)}
+                    </span>
+                  </div>
+                </CardHeader>
+                <CardContent className="px-6 pt-6 pb-5">
+                  <div
+                    className="grid items-end gap-3 h-40"
+                    style={{
+                      gridTemplateColumns: `repeat(${cashFlowSeries.points.length}, minmax(0, 1fr))`,
+                    }}
+                  >
+                    {cashFlowSeries.points.map((pt) => {
+                      const heightPct = Math.max(4, Math.round((pt.income / cashFlowSeries.max) * 100));
+                      return (
+                        <div
+                          key={pt.key}
+                          className="flex flex-col items-center gap-2 h-full justify-end group"
+                          title={`${pt.label}: ${formatCurrency(pt.income, currency)}`}
+                        >
+                          <div className="w-full flex-1 flex items-end justify-center">
+                            <div
+                              className="w-full max-w-10 rounded-t-sm bg-foreground/85 group-hover:bg-primary transition-colors duration-150"
+                              style={{ height: `${heightPct}%` }}
+                            />
+                          </div>
+                          <span className="text-xs font-medium text-muted-foreground tabular-nums truncate">
+                            {pt.label}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
           </div>
 
           {/* Right Column: Pipeline & Quick Actions */}

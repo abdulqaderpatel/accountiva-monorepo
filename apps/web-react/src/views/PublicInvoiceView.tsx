@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { Spinner } from "@/components/ui/spinner";
 import { formatCurrency, formatDate, getDocumentSummaryDetails } from "@accountiva/shared";
 import { toast } from "sonner";
@@ -144,13 +144,14 @@ export function PublicInvoiceView() {
               <FileText className="size-4" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-sm truncate font-display">
+              <div className="flex items-center gap-2.5">
+                <span className="font-semibold text-sm truncate">
                   {organization?.name || "Accountiva Invoice"}
                 </span>
-                <Badge variant={isPaid ? "success" : isOverdue ? "destructive" : "warning"} className="text-[10px]">
-                  {isPaid ? "Paid" : isOverdue ? "Overdue" : "Outstanding"}
-                </Badge>
+                <StatusDot
+                  tone={isPaid ? "success" : isOverdue ? "danger" : getDocumentStatusTone(invoice.status)}
+                  label={isPaid ? "Paid" : isOverdue ? "Overdue" : "Outstanding"}
+                />
               </div>
               <p className="text-[11px] text-muted-foreground truncate">
                 Invoice {invoice.invoiceNumber || invoice.number}
@@ -178,16 +179,16 @@ export function PublicInvoiceView() {
               ))}
             </div>
 
-            <Button variant="outline" size="sm" onClick={handleCopyLink} className="gap-1.5 text-xs">
-              {copied ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />}
+            <Button variant="outline" size="sm" onClick={handleCopyLink}>
+              {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
               <span className="hidden sm:inline">{copied ? "Copied" : "Copy Link"}</span>
             </Button>
-            <Button variant="outline" size="sm" onClick={handlePrint} className="gap-1.5 text-xs">
+            <Button variant="outline" size="sm" onClick={handlePrint}>
               <Printer className="size-3.5" />
               <span className="hidden sm:inline">Print / PDF</span>
             </Button>
             {!isPaid && (
-              <Button size="sm" onClick={handleSimulatePayment} disabled={isPaying} className="gap-1.5 text-xs font-bold shadow-xs">
+              <Button size="sm" onClick={handleSimulatePayment} disabled={isPaying}>
                 <CreditCard className="size-3.5" />
                 <span>{isPaying ? "Processing..." : `Pay ${formatCurrency(summary.total)}`}</span>
               </Button>

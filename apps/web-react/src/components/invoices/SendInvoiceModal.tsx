@@ -139,22 +139,22 @@ export function SendInvoiceModal({
         </div>
 
         {/* Attachment Pill */}
-        <div className="flex items-center gap-2 p-3 rounded-xl border border-border/60 bg-muted/20 text-xs">
-          <FileText className="size-4 text-primary shrink-0" />
+        <div className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/30 text-xs">
+          <FileText className="size-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
-            <div className="font-semibold text-foreground truncate">
+            <div className="font-medium text-foreground truncate tabular-nums">
               {activeInvoice.invoiceNumber || activeInvoice.number}.pdf
             </div>
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-xs text-muted-foreground">
               Official tax invoice with itemized calculation attached automatically.
             </div>
           </div>
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-500">
+          <span className="flex items-center gap-1 text-xs font-medium text-success shrink-0">
             <CheckCircle2 className="size-3.5" /> Attached
           </span>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-border/60">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
           <Button type="button" variant="outline" size="sm" onClick={onClose}>
             Cancel
           </Button>
@@ -162,7 +162,6 @@ export function SendInvoiceModal({
             type="submit"
             size="sm"
             loading={sendInvoiceMutation.isPending}
-            className="gap-2 font-bold shadow-xs"
           >
             {!sendInvoiceMutation.isPending && <Send className="size-3.5" />}
             <span>{sendInvoiceMutation.isPending ? "Sending..." : "Send Invoice"}</span>

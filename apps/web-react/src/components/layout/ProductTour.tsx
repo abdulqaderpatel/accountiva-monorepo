@@ -390,7 +390,7 @@ export function ProductTour() {
       {/* Target Focus Border & Animated Beacon Ring */}
       {spotlightRect.hasTarget && (
         <div
-          className="fixed pointer-events-none z-[999995] rounded-2xl border-2 border-primary transition-all duration-300 ease-out shadow-[0_0_24px_rgba(59,130,246,0.45)] ring-4 ring-primary/20"
+          className="fixed pointer-events-none z-[999995] rounded-lg border-2 border-primary transition-all duration-300 ease-out ring-4 ring-primary/15"
           style={{
             top: `${spotlightRect.top}px`,
             left: `${spotlightRect.left}px`,
@@ -401,8 +401,7 @@ export function ProductTour() {
         >
           {/* Animated step beacon on highlight border */}
           <span className="absolute -top-2.5 -right-2.5 flex h-5 w-5 items-center justify-center">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex rounded-full h-5 w-5 bg-primary text-[9px] font-black text-primary-foreground items-center justify-center shadow-xs">
+            <span className="relative inline-flex rounded-full h-5 w-5 bg-primary text-[10px] font-semibold text-primary-foreground items-center justify-center">
               {currentStep}
             </span>
           </span>
@@ -417,7 +416,7 @@ export function ProductTour() {
           width: Math.min(340, typeof window !== "undefined" ? window.innerWidth - 32 : 340),
         }}
       >
-        <div className="bg-card border border-border/80 rounded-3xl p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
+        <div className="bg-popover border border-border rounded-lg p-5 shadow-lg space-y-4 animate-in zoom-in-95 duration-150">
           {/* Step Indicator Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">

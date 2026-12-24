@@ -46,6 +46,14 @@ import { Badge } from "@/components/ui/badge";
 import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { Modal } from "@/components/ui/modal";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+} from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
 import {
   formatCurrency,
@@ -898,75 +906,43 @@ export function CreditNotes() {
         onSuccess={() => refetch()}
       />
 
-      <Modal
-        open={isPreviewOpen}
-        onClose={() => setIsPreviewOpen(false)}
-        maxWidthClass="max-w-4xl"
-        title="Credit Note Details"
-        description={selectedDetail?.creditNoteNumber}
-        footer={
-          <div className="flex flex-wrap justify-between items-center gap-2 w-full">
-            <div className="flex flex-wrap items-center gap-2">
+      <Sheet open={isPreviewOpen} onOpenChange={(open) => { if (!open) setIsPreviewOpen(false); }}>
+        <SheetContent side="right" className="w-full sm:max-w-2xl">
+          <SheetHeader className="pr-12">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <SheetTitle className="tabular-nums truncate">
+                  {selectedDetail?.creditNoteNumber || "Credit Note Details"}
+                </SheetTitle>
+                <SheetDescription className="truncate">
+                  {selectedDetail?.customerName || selectedDetail?.customers?.name || "Credit note breakdown and applications"}
+                </SheetDescription>
+              </div>
               {selectedDetail && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePrintCreditNote(selectedDetail)}
-                >
-                  <Printer className="size-3.5 mr-1.5" /> Print / PDF
-                </Button>
+                <div className="shrink-0 mt-0.5">
+                  {renderStatusBadge(selectedDetail.status)}
+                </div>
               )}
-              {selectedDetail && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => openEmailModal(selectedDetail)}
-                >
-                  <Mail className="size-3.5 mr-1.5" /> Send Email
-                </Button>
-              )}
-              {selectedDetail &&
-                String(selectedDetail.status).toLowerCase() === "open" &&
-                Number(selectedDetail.remainingAmount) > 0 && (
-                  <Button type="button" size="sm" onClick={() => openApplyModal(selectedDetail)}>
-                    <LinkIcon className="size-3.5 mr-1.5" /> Apply credit
-                  </Button>
+            </div>
+          </SheetHeader>
+
+          <div className="flex-1 overflow-y-auto px-6 py-5">
+            {selectedDetail && (() => {
+              const cnSummary = getDocumentSummaryDetails(selectedDetail);
+              return (
+              <div id="credit-note-print-container" className="space-y-6 printable-document">
+                {isPreviewLoading && (
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground print:hidden">
+                    <Spinner className="size-3.5" /> Refreshing details...
+                  </div>
                 )}
-              {selectedDetail && (
-                <Button
-                  type="button"
-                  variant="destructive"
-                  size="sm"
-                  onClick={() => void handleDelete(selectedDetail)}
-                >
-                  <Trash2 className="size-3.5 mr-1.5" /> Move to Trash
-                </Button>
-              )}
-            </div>
-            <Button type="button" variant="ghost" onClick={() => setIsPreviewOpen(false)}>
-              Close
-            </Button>
-          </div>
-        }
-      >
-        {selectedDetail && (() => {
-          const cnSummary = getDocumentSummaryDetails(selectedDetail);
-          return (
-          <div id="credit-note-print-container" className="space-y-6 printable-document">
-            {isPreviewLoading && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground print:hidden">
-                <Spinner className="size-3.5" /> Refreshing details...
-              </div>
-            )}
-            <div className="flex justify-between items-center">
-              <div>
-                <h3 className="text-lg font-bold">{currentOrganization?.name || "Accountiva"}</h3>
-                <p className="text-xs text-muted-foreground">Credit Note #{selectedDetail.creditNoteNumber}</p>
-              </div>
-              {renderStatusBadge(selectedDetail.status)}
-            </div>
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h3 className="text-lg font-semibold">{currentOrganization?.name || "Accountiva"}</h3>
+                    <p className="text-xs text-muted-foreground">Credit Note #{selectedDetail.creditNoteNumber}</p>
+                  </div>
+                  {renderStatusBadge(selectedDetail.status)}
+                </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5 bg-muted/30 p-5 rounded-lg border border-border">
               <div>
                 <span className="block text-xs font-medium text-muted-foreground mb-1">Customer</span>
@@ -1098,16 +1074,62 @@ export function CreditNotes() {
               </div>
             )}
 
-            {selectedDetail.termsConditions && (
-              <div>
-                <span className="block text-xs font-medium text-muted-foreground mb-1">Terms &amp; Conditions</span>
-                <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.termsConditions}</p>
+              {selectedDetail.termsConditions && (
+                <div>
+                  <span className="block text-xs font-medium text-muted-foreground mb-1">Terms &amp; Conditions</span>
+                  <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.termsConditions}</p>
+                </div>
+              )}
               </div>
-            )}
+              );
+            })()}
           </div>
-          );
-        })()}
-      </Modal>
+
+          <SheetFooter>
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedDetail && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handlePrintCreditNote(selectedDetail)}
+                >
+                  <Printer className="size-3.5" /> Print
+                </Button>
+              )}
+              {selectedDetail && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => openEmailModal(selectedDetail)}
+                >
+                  <Mail className="size-3.5" /> Send
+                </Button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 justify-end">
+              {selectedDetail && (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => void handleDelete(selectedDetail)}
+                >
+                  <Trash2 className="size-3.5" /> Move to Trash
+                </Button>
+              )}
+              {selectedDetail &&
+                String(selectedDetail.status).toLowerCase() === "open" &&
+                Number(selectedDetail.remainingAmount) > 0 && (
+                  <Button type="button" size="sm" onClick={() => openApplyModal(selectedDetail)}>
+                    <LinkIcon className="size-3.5" /> Apply credit
+                  </Button>
+                )}
+            </div>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
 
       <Modal
         open={Boolean(emailCreditNote)}

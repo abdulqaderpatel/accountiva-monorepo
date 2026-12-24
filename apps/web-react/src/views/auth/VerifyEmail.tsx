@@ -58,11 +58,11 @@ export default function VerifyEmail() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--color-primary-foreground),var(--background))] opacity-20 -z-10"></div>
 
       {/* Branding */}
-      <div className="mb-10 flex items-center gap-3 group cursor-default">
-        <div className="w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-110">
+      <div className="mb-8 flex items-center gap-2.5 cursor-default">
+        <div className="size-10 rounded-lg flex items-center justify-center">
           <img src={accountivaLogoSrc} alt="Accountiva Logo" />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Accountiva</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Accountiva</h1>
       </div>
 
       <Card className="w-full max-w-md shrink-0 border-border/60 bg-card/70 text-foreground shadow-none backdrop-blur-xl">
@@ -73,7 +73,7 @@ export default function VerifyEmail() {
             </div>
           )}
           {status === "success" && (
-            <div className="p-4 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+            <div className="p-4 rounded-full bg-success/12 text-success">
               <CheckCircle2 className="h-10 w-10" />
             </div>
           )}

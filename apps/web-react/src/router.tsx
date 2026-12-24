@@ -53,7 +53,7 @@ function RouteFallback() {
 function NotFoundView() {
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-background text-foreground">
-      <div className="max-w-md w-full rounded-2xl border border-border bg-card p-6 text-center shadow-sm space-y-4">
+      <div className="max-w-md w-full rounded-lg border border-border bg-card p-6 text-center shadow-xs space-y-4">
         <div className="text-3xl font-bold text-primary">404</div>
         <div className="space-y-1">
           <h1 className="text-lg font-semibold">Page not found</h1>

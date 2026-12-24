@@ -32,7 +32,8 @@ import { toast, confirm } from '../context/FeedbackContext';
 import { useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { fonts } from '../theme/typography';
-import { Badge } from './ui/Badge';
+import { StatusDot, getStatusTone } from './ui/StatusDot';
+import { BottomSheet } from './ui/BottomSheet';
 import { Card } from './ui/Card';
 import { Skeleton } from './ui/Skeleton';
 import { ApplyCreditNoteModal } from './ApplyCreditNoteModal';
@@ -87,13 +88,6 @@ export function CreditNoteDetailModal({
   const isOpen = status === 'OPEN';
   const hasFullDetail = Boolean(detailQuery.data);
   const isUntouchedOpen = isOpen && remainingAmount >= amount && applications.length === 0;
-  const variant = status === 'CLOSED'
-    ? 'success'
-    : status === 'VOID'
-      ? 'destructive'
-      : status === 'OPEN'
-        ? 'warning'
-        : 'outline';
 
   const handleShare = async () => {
     try {
@@ -209,36 +203,32 @@ export function CreditNoteDetailModal({
 
   return (
     <>
-      <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-        <View style={styles.overlay}>
-          <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
-            <View style={[styles.header, { borderBottomColor: colors.border }]}>
-              <View>
-                <Text style={[styles.title, { color: colors.foreground }]}>{noteNumber}</Text>
-                <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>Issued on {detail.date || '—'}</Text>
-              </View>
-              <View style={styles.headerActions}>
-                {isDraft && hasFullDetail && onEdit ? (
-                  <TouchableOpacity onPress={() => { onClose(); onEdit(detail); }} style={styles.iconButton}>
-                    <Pencil size={18} color={colors.foreground} />
-                  </TouchableOpacity>
-                ) : null}
-                <TouchableOpacity onPress={handleDelete} style={styles.iconButton}>
-                  <Trash size={18} color={colors.destructive} />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => void handleSendEmail()} style={styles.iconButton} accessibilityLabel="Email Credit Note">
-                  <Mail size={18} color={colors.foreground} />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => void handleShare()} style={styles.iconButton} accessibilityLabel="Share or Print Preview Credit Note">
-                  <Share2 size={18} color={colors.foreground} />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={onClose} style={styles.iconButton}>
-                  <X size={20} color={colors.mutedForeground} />
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <BottomSheet
+        visible={visible}
+        onClose={onClose}
+        title={noteNumber}
+        subtitle={`Issued on ${detail.date || '—'}`}
+        maxHeightPercent="92%"
+        headerRight={
+          <>
+            {isDraft && hasFullDetail && onEdit ? (
+              <TouchableOpacity onPress={() => { onClose(); onEdit(detail); }} style={styles.iconButton}>
+                <Pencil size={18} color={colors.foreground} />
+              </TouchableOpacity>
+            ) : null}
+            <TouchableOpacity onPress={handleDelete} style={styles.iconButton}>
+              <Trash size={18} color={colors.destructive} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => void handleSendEmail()} style={styles.iconButton} accessibilityLabel="Email Credit Note">
+              <Mail size={18} color={colors.foreground} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => void handleShare()} style={styles.iconButton} accessibilityLabel="Share or Print Preview Credit Note">
+              <Share2 size={18} color={colors.foreground} />
+            </TouchableOpacity>
+          </>
+        }
+      >
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
               {detailQuery.isLoading && !detailQuery.data ? (
                 <View style={{ gap: 6, marginBottom: 12 }}>
                   <Skeleton width="100%" height={16} borderRadius={4} />
@@ -258,7 +248,7 @@ export function CreditNoteDetailModal({
                     <Text style={[styles.heroAmount, { color: colors.foreground }]}>{formatCurrency(amount, currency)}</Text>
                     <Text style={[styles.balanceText, { color: colors.mutedForeground }]}>Remaining {formatCurrency(remainingAmount, currency)}</Text>
                   </View>
-                  <Badge variant={variant}>{status}</Badge>
+                  <StatusDot label={String(detail.status || 'Draft')} tone={getStatusTone(status)} />
                 </View>
               </Card>
 
@@ -333,9 +323,7 @@ export function CreditNoteDetailModal({
                 ) : null}
               </View>
             </ScrollView>
-          </View>
-        </View>
-      </Modal>
+      </BottomSheet>
 
       <ApplyCreditNoteModal
         visible={applyOpen}
@@ -367,10 +355,10 @@ const styles = StyleSheet.create({
   helper: { fontSize: 11, fontFamily: fonts.regular, marginTop: 2 },
   heroCard: { padding: 14 },
   heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  heroLabel: { fontSize: 11, fontFamily: fonts.semiBold, textTransform: 'uppercase' },
-  heroAmount: { fontSize: 22, fontFamily: fonts.display, fontWeight: '800', marginTop: 4 },
-  balanceText: { fontSize: 11, fontFamily: fonts.regular, marginTop: 4 },
-  sectionTitle: { fontSize: 11, fontFamily: fonts.semiBold, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
+  heroLabel: { fontSize: 12, fontFamily: fonts.medium },
+  heroAmount: { fontSize: 22, fontFamily: fonts.semiBold, fontWeight: '600', marginTop: 4, fontVariant: ['tabular-nums'] },
+  balanceText: { fontSize: 12, fontFamily: fonts.regular, marginTop: 4, fontVariant: ['tabular-nums'] },
+  sectionTitle: { fontSize: 12, fontFamily: fonts.medium, marginTop: 4 },
   clientCard: { padding: 12 },
   clientRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   clientIcon: { width: 36, height: 36, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

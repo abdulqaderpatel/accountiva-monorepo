@@ -122,7 +122,7 @@ export function AcceptInvitation() {
 
       {/* Branding */}
       <div className="mb-8 flex items-center gap-3 cursor-default">
-        <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-black text-base shadow-xs">
+        <div className="size-9 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
           A
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">Accountiva</h1>

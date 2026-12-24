@@ -164,16 +164,16 @@ export function ApplyCreditNoteModal({
       title="Apply Credit to Invoice"
       description={creditNote ? `Credit Note: ${creditNote.creditNoteNumber}` : undefined}
       footer={
-        <div className="flex items-center justify-end gap-3 w-full">
-          <Button type="button" variant="ghost" onClick={onClose} disabled={applyMutation.isPending}>
+        <div className="flex items-center justify-end gap-2 w-full">
+          <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={applyMutation.isPending}>
             Cancel
           </Button>
           <Button
             type="button"
+            size="sm"
             onClick={() => void handleApply()}
             loading={applyMutation.isPending}
             disabled={!selectedInvoiceId || maximumAmount <= 0}
-            className="gap-2"
           >
             {!applyMutation.isPending && <Link className="size-3.5" />}
             Apply Credit
@@ -184,7 +184,7 @@ export function ApplyCreditNoteModal({
       <div className="space-y-4">
         <div className="p-3 bg-muted/40 border border-border rounded-lg flex justify-between text-xs items-center">
           <span className="font-medium text-muted-foreground">Available Credit Balance</span>
-          <span className="font-bold text-foreground font-mono text-sm">
+          <span className="font-semibold text-foreground tabular-nums text-sm">
             {formatCurrency(availableCredit, currencyCode)}
           </span>
         </div>

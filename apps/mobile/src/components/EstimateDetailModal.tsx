@@ -12,7 +12,8 @@ import {
 import { toast, confirm } from '../context/FeedbackContext';
 import { X, Share2, CircleCheck, CircleX, Users, Calculator, ArrowRight, Trash, Pencil, Mail } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
-import { Badge } from './ui/Badge';
+import { StatusDot, getStatusTone } from './ui/StatusDot';
+import { BottomSheet } from './ui/BottomSheet';
 import { Card } from './ui/Card';
 import { formatCurrency, getDocumentSummaryDetails } from '@accountiva/shared';
 import {
@@ -72,7 +73,6 @@ export function EstimateDetailModal({
   const isAccepted = status === 'ACCEPTED';
   const isDeclined = status === 'DECLINED';
   const isInvoiced = status === 'INVOICED';
-  const variant = isAccepted || isInvoiced ? 'success' : isDeclined ? 'destructive' : 'warning';
 
   const handleShare = async () => {
     try {
@@ -184,48 +184,40 @@ export function EstimateDetailModal({
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.overlay}>
-        <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
-          {/* Header */}
-          <View style={[styles.header, { borderBottomColor: colors.border }]}>
-            <View>
-              <Text style={[styles.title, { color: colors.foreground }]}>
-                {estimateNum}
-              </Text>
-              <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-                Quote Date: {estimateDate}
-              </Text>
-            </View>
-            <View style={styles.headerRight}>
-              {status === 'DRAFT' && onEdit && (
-                <TouchableOpacity
-                  onPress={() => {
-                    onClose();
-                    onEdit(estimate);
-                  }}
-                  style={styles.iconBtn}
-                  activeOpacity={0.7}
-                >
-                  <Pencil size={18} color={colors.foreground} />
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
-                <Trash size={18} color={colors.destructive} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => setIsSendEmailOpen(true)} style={styles.iconBtn} activeOpacity={0.7} accessibilityLabel="Send Estimate via Email">
-                <Mail size={18} color={colors.foreground} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={handleShare} style={styles.iconBtn} activeOpacity={0.7}>
-                <Share2 size={18} color={colors.foreground} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={onClose} style={styles.iconBtn} activeOpacity={0.7}>
-                <X size={20} color={colors.mutedForeground} />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <>
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      title={estimateNum}
+      subtitle={`Quote Date: ${estimateDate}`}
+      maxHeightPercent="90%"
+      headerRight={
+        <>
+          {status === 'DRAFT' && onEdit && (
+            <TouchableOpacity
+              onPress={() => {
+                onClose();
+                onEdit(estimate);
+              }}
+              style={styles.iconBtn}
+              activeOpacity={0.7}
+            >
+              <Pencil size={18} color={colors.foreground} />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
+            <Trash size={18} color={colors.destructive} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setIsSendEmailOpen(true)} style={styles.iconBtn} activeOpacity={0.7} accessibilityLabel="Send Estimate via Email">
+            <Mail size={18} color={colors.foreground} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={handleShare} style={styles.iconBtn} activeOpacity={0.7}>
+            <Share2 size={18} color={colors.foreground} />
+          </TouchableOpacity>
+        </>
+      }
+    >
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             {/* Hero Quote Card */}
             <Card style={styles.heroCard}>
               <View style={styles.heroTop}>
@@ -235,7 +227,7 @@ export function EstimateDetailModal({
                     {formatCurrency(summary.total, currency)}
                   </Text>
                 </View>
-                <Badge variant={variant}>{status}</Badge>
+                <StatusDot label={String(estimate.status || 'Draft')} tone={getStatusTone(status)} />
               </View>
             </Card>
 
@@ -468,8 +460,7 @@ export function EstimateDetailModal({
               </>
             ) : null}
           </ScrollView>
-        </View>
-      </View>
+    </BottomSheet>
 
       {/* Send Estimate via Email (PDF) Modal */}
       <SendEstimateModal
@@ -480,7 +471,7 @@ export function EstimateDetailModal({
           if (onRefresh) onRefresh();
         }}
       />
-    </Modal>
+    </>
   );
 }
 

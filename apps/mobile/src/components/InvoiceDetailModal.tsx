@@ -11,7 +11,8 @@ import {
 import { toast, confirm } from '../context/FeedbackContext';
 import { X, Share2, CircleCheck, Users, Send, Trash, Pencil, Eye, FileMinus, Mail } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
-import { Badge } from './ui/Badge';
+import { StatusDot, getStatusTone } from './ui/StatusDot';
+import { BottomSheet } from './ui/BottomSheet';
 import { Card } from './ui/Card';
 import {
   calculateFinancialDocumentSubtotal,
@@ -74,7 +75,6 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
   const isPaid = status === 'PAID';
   const isDraft = status === 'DRAFT';
   const isOutstanding = status === 'OUTSTANDING';
-  const variant = isPaid ? 'success' : isOutstanding ? 'warning' : 'outline';
 
   const handleShare = async () => {
     try {
@@ -126,61 +126,52 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
 
   return (
     <>
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.overlay}>
-        <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
-          {/* Header */}
-          <View style={[styles.header, { borderBottomColor: colors.border }]}>
-            <View>
-              <Text style={[styles.title, { color: colors.foreground }]}>
-                {invoiceNum}
-              </Text>
-              <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-                Created on {invoiceDate}
-              </Text>
-            </View>
-            <View style={styles.headerRight}>
-              {isDraft && onEdit && (
-                <TouchableOpacity
-                  onPress={() => {
-                    onClose();
-                    onEdit(invoice);
-                  }}
-                  style={styles.iconBtn}
-                  activeOpacity={0.7}
-                >
-                  <Pencil size={18} color={colors.foreground} />
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity
-                onPress={() => setPreviewVisible(true)}
-                style={styles.iconBtn}
-                activeOpacity={0.7}
-                accessibilityLabel="Preview Invoice"
-              >
-                <Eye size={18} color={colors.foreground} />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setSendEmailVisible(true)}
-                style={styles.iconBtn}
-                activeOpacity={0.7}
-                accessibilityLabel="Send Invoice via Email"
-              >
-                <Mail size={18} color={colors.foreground} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
-                <Trash size={18} color={colors.destructive} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={handleShare} style={styles.iconBtn} activeOpacity={0.7}>
-                <Share2 size={18} color={colors.foreground} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={onClose} style={styles.iconBtn} activeOpacity={0.7}>
-                <X size={20} color={colors.mutedForeground} />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      title={invoiceNum}
+      subtitle={`Created on ${invoiceDate}`}
+      maxHeightPercent="90%"
+      headerRight={
+        <>
+          {isDraft && onEdit && (
+            <TouchableOpacity
+              onPress={() => {
+                onClose();
+                onEdit(invoice);
+              }}
+              style={styles.iconBtn}
+              activeOpacity={0.7}
+            >
+              <Pencil size={18} color={colors.foreground} />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            onPress={() => setPreviewVisible(true)}
+            style={styles.iconBtn}
+            activeOpacity={0.7}
+            accessibilityLabel="Preview Invoice"
+          >
+            <Eye size={18} color={colors.foreground} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setSendEmailVisible(true)}
+            style={styles.iconBtn}
+            activeOpacity={0.7}
+            accessibilityLabel="Send Invoice via Email"
+          >
+            <Mail size={18} color={colors.foreground} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} activeOpacity={0.7}>
+            <Trash size={18} color={colors.destructive} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={handleShare} style={styles.iconBtn} activeOpacity={0.7}>
+            <Share2 size={18} color={colors.foreground} />
+          </TouchableOpacity>
+        </>
+      }
+    >
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             {/* Status & Amount Hero */}
             <Card style={styles.heroCard}>
               <View style={styles.heroTop}>
@@ -190,7 +181,7 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
                     {formatCurrency(summary.total, currency)}
                   </Text>
                 </View>
-                <Badge variant={variant}>{status}</Badge>
+                <StatusDot label={String(invoice.status || 'Draft')} tone={getStatusTone(status)} />
               </View>
 
               <View style={[styles.divider, { backgroundColor: colors.border }]} />
@@ -439,9 +430,7 @@ export function InvoiceDetailModal({ visible, invoice, onClose, onRefresh, onEdi
               </>
             ) : null}
           </ScrollView>
-        </View>
-      </View>
-    </Modal>
+    </BottomSheet>
 
     <InvoicePreviewModal
       visible={previewVisible}

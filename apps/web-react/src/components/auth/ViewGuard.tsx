@@ -26,7 +26,7 @@ export function ViewGuard({ module, children, className }: ViewGuardProps) {
       </div>
 
       {/* Restricted Access Overlay */}
-      <div className="fixed inset-0 z-40 flex items-center justify-center p-6 bg-background/60 backdrop-blur-xs">
+      <div className="fixed inset-0 z-40 flex items-center justify-center p-6 bg-background/90">
         <div className="w-full max-w-lg animate-in zoom-in-95 duration-300">
           <AccessRestricted moduleName={module} />
         </div>

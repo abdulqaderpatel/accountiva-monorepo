@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, Text, StyleSheet, Platform } from 'react-native';
 import { LayoutDashboard, FileText, Plus, Users, Settings } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
-import { fonts } from '../theme/typography';
+import { fonts, m3Shape, m3Type } from '../theme/typography';
 import { useKeyboard } from '../hooks/useKeyboard';
 
 export type ScreenType =
@@ -25,6 +25,17 @@ interface BottomNavProps {
   onSelectScreen: (screen: ScreenType) => void;
 }
 
+const NAV_ITEMS: Array<{
+  key: ScreenType;
+  label: string;
+  icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+}> = [
+  { key: 'dashboard', label: 'Home', icon: LayoutDashboard },
+  { key: 'invoices', label: 'Invoices', icon: FileText },
+  { key: 'customers', label: 'Customers', icon: Users },
+  { key: 'settings', label: 'Settings', icon: Settings },
+];
+
 export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
   const { colors } = useTheme();
   const { isKeyboardVisible } = useKeyboard();
@@ -34,152 +45,132 @@ export function BottomNav({ currentScreen, onSelectScreen }: BottomNavProps) {
   }
 
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          backgroundColor: colors.background,
-          borderTopColor: colors.border,
-        },
-      ]}
-    >
-      {/* Home / Dashboard */}
+    <View style={styles.wrapper} pointerEvents="box-none">
+      {/* Material Design 3 Floating Action Button (FAB) */}
       <TouchableOpacity
-        style={styles.navItem}
-        onPress={() => onSelectScreen('dashboard')}
-        activeOpacity={0.7}
-      >
-        <LayoutDashboard
-          size={20}
-          color={currentScreen === 'dashboard' ? colors.foreground : colors.mutedForeground}
-        />
-        <Text
-          style={[
-            styles.label,
-            {
-              color: currentScreen === 'dashboard' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'dashboard' ? '600' : '400',
-            },
-          ]}
-        >
-          Home
-        </Text>
-      </TouchableOpacity>
-
-      {/* Invoices */}
-      <TouchableOpacity
-        style={styles.navItem}
-        onPress={() => onSelectScreen('invoices')}
-        activeOpacity={0.7}
-      >
-        <FileText
-          size={20}
-          color={currentScreen === 'invoices' ? colors.foreground : colors.mutedForeground}
-        />
-        <Text
-          style={[
-            styles.label,
-            {
-              color: currentScreen === 'invoices' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'invoices' ? '600' : '400',
-            },
-          ]}
-        >
-          Invoices
-        </Text>
-      </TouchableOpacity>
-
-      {/* Center + CTA */}
-      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel="Create invoice"
+        activeOpacity={0.85}
+        onPress={() => onSelectScreen('create_invoice')}
         style={[
-          styles.centerButton,
+          styles.fab,
           {
             backgroundColor: colors.primary,
+            shadowColor: '#000',
           },
         ]}
-        onPress={() => onSelectScreen('create_invoice')}
-        activeOpacity={0.8}
       >
-        <Plus size={20} color={colors.primaryForeground} strokeWidth={2.25} />
+        <Plus size={24} color={colors.primaryForeground} strokeWidth={2.25} />
       </TouchableOpacity>
 
-      {/* Customers */}
-      <TouchableOpacity
-        style={styles.navItem}
-        onPress={() => onSelectScreen('customers')}
-        activeOpacity={0.7}
+      {/* Material Design 3 Navigation Bar */}
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: colors.surfaceContainer,
+            borderTopColor: colors.outlineVariant,
+          },
+        ]}
       >
-        <Users
-          size={20}
-          color={currentScreen === 'customers' ? colors.foreground : colors.mutedForeground}
-        />
-        <Text
-          style={[
-            styles.label,
-            {
-              color: currentScreen === 'customers' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'customers' ? '600' : '400',
-            },
-          ]}
-        >
-          Customers
-        </Text>
-      </TouchableOpacity>
-
-      {/* Settings */}
-      <TouchableOpacity
-        style={styles.navItem}
-        onPress={() => onSelectScreen('settings')}
-        activeOpacity={0.7}
-      >
-        <Settings
-          size={20}
-          color={currentScreen === 'settings' ? colors.foreground : colors.mutedForeground}
-        />
-        <Text
-          style={[
-            styles.label,
-            {
-              color: currentScreen === 'settings' ? colors.foreground : colors.mutedForeground,
-              fontWeight: currentScreen === 'settings' ? '600' : '400',
-            },
-          ]}
-        >
-          Settings
-        </Text>
-      </TouchableOpacity>
+        {NAV_ITEMS.map(({ key, label, icon: Icon }) => {
+          const isActive = currentScreen === key;
+          return (
+            <TouchableOpacity
+              key={key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isActive }}
+              style={styles.navItem}
+              onPress={() => onSelectScreen(key)}
+              activeOpacity={0.75}
+            >
+              <View
+                style={[
+                  styles.indicator,
+                  isActive && { backgroundColor: colors.secondaryContainer },
+                ]}
+              >
+                <Icon
+                  size={22}
+                  color={isActive ? colors.onSecondaryContainer : colors.onSurfaceVariant}
+                  strokeWidth={isActive ? 2.2 : 1.75}
+                />
+              </View>
+              <Text
+                numberOfLines={1}
+                style={[
+                  styles.label,
+                  {
+                    color: isActive ? colors.onSurface : colors.onSurfaceVariant,
+                    fontFamily: isActive ? fonts.semiBold : fonts.medium,
+                  },
+                ]}
+              >
+                {label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    position: 'relative',
+  },
+  fab: {
+    position: 'absolute',
+    right: 16,
+    bottom: 92,
+    width: 56,
+    height: 56,
+    borderRadius: m3Shape.large,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 20,
+    ...Platform.select({
+      ios: {
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.22,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 4,
+      },
+      default: {
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.18,
+        shadowRadius: 8,
+      },
+    }),
+  },
   container: {
     flexDirection: 'row',
-    height: 60,
-    borderTopWidth: 1,
+    height: 76,
+    borderTopWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'space-around',
     paddingHorizontal: 8,
+    paddingTop: 6,
+    paddingBottom: 8,
   },
   navItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
+    minHeight: 56,
   },
-  label: {
-    fontSize: 11,
-    marginTop: 3,
-    fontFamily: fonts.medium,
-  },
-  centerButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
-    borderWidth: 0,
+  indicator: {
+    width: 64,
+    height: 32,
+    borderRadius: m3Shape.full,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 4,
+  },
+  label: {
+    ...m3Type.labelMedium,
+    marginTop: 4,
   },
 });
-

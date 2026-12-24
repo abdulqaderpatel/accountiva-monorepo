@@ -1,35 +1,66 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TextInput, StyleSheet, TextInputProps, View, Text } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { fonts } from '../../theme/typography';
+import { fonts, m3Shape, m3Type } from '../../theme/typography';
 
 interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
 }
 
-export function Input({ label, error, style, ...props }: InputProps) {
+export function Input({ label, error, style, onFocus, onBlur, ...props }: InputProps) {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
+
+  const borderColor = error
+    ? colors.destructive
+    : focused
+    ? colors.primary
+    : colors.outline;
 
   return (
     <View style={styles.container}>
       {label && (
-        <Text style={[styles.label, { color: colors.foreground }]}>{label}</Text>
+        <Text
+          style={[
+            styles.label,
+            {
+              color: error
+                ? colors.destructive
+                : focused
+                ? colors.primary
+                : colors.onSurfaceVariant,
+            },
+          ]}
+        >
+          {label}
+        </Text>
       )}
       <TextInput
-        placeholderTextColor={colors.mutedForeground}
+        placeholderTextColor={colors.onSurfaceVariant}
+        onFocus={(e) => {
+          setFocused(true);
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          onBlur?.(e);
+        }}
         style={[
           styles.input,
           {
-            backgroundColor: colors.background,
-            borderColor: error ? colors.destructive : colors.input,
-            color: colors.foreground,
+            backgroundColor: colors.surfaceContainerLowest,
+            borderColor,
+            borderWidth: focused || error ? 1.5 : 1,
+            color: colors.onSurface,
           },
           style,
         ]}
         {...props}
       />
-      {error && <Text style={[styles.error, { color: colors.destructive }]}>{error}</Text>}
+      {error && (
+        <Text style={[styles.error, { color: colors.destructive }]}>{error}</Text>
+      )}
     </View>
   );
 }
@@ -37,27 +68,24 @@ export function Input({ label, error, style, ...props }: InputProps) {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginBottom: 14,
+    marginBottom: 16,
   },
   label: {
-    fontSize: 13,
-    fontWeight: '500',
+    ...m3Type.labelMedium,
     fontFamily: fonts.medium,
     marginBottom: 6,
   },
   input: {
-    height: 42,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    fontSize: 14,
-    fontFamily: fonts.regular,
+    minHeight: 50,
+    borderRadius: m3Shape.medium,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    ...m3Type.bodyLarge,
+    fontSize: 15,
   },
   error: {
-    fontSize: 12,
+    ...m3Type.bodySmall,
     marginTop: 4,
-    fontWeight: '500',
     fontFamily: fonts.medium,
   },
 });
-

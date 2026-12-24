@@ -195,7 +195,7 @@ export function ZohoImportModal({
           </div>
 
           {importing && (
-            <div className="absolute inset-0 bg-background/85 backdrop-blur-xs flex items-center justify-center rounded-lg z-10">
+            <div className="absolute inset-0 bg-background/90 flex items-center justify-center rounded-lg z-10">
               <div className="flex flex-col items-center gap-2.5">
                 <Spinner size="lg" />
                 <p className="text-xs font-medium text-foreground">

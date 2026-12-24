@@ -55,7 +55,7 @@ export default function ForgotPassword() {
         <h1 className="text-xl font-semibold tracking-tight text-foreground">Accountiva</h1>
       </div>
 
-      <Card className="w-full max-w-md shrink-0 border-border/60 bg-card/70 text-foreground shadow-none backdrop-blur-xl">
+      <Card className="w-full max-w-md shrink-0 border-border bg-card text-foreground shadow-xs">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold tracking-tight text-center">Forgot password?</CardTitle>
           <CardDescription className="text-sm text-muted-foreground text-center">

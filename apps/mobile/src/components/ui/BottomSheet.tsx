@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { X } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { fonts } from '../../theme/typography';
+import { fonts, m3Shape, m3Type } from '../../theme/typography';
 
 interface BottomSheetProps {
   visible: boolean;
@@ -47,34 +47,48 @@ export function BottomSheet({
           style={[
             styles.sheet,
             {
-              backgroundColor: colors.background,
-              borderColor: colors.border,
+              backgroundColor: colors.surfaceContainerLow,
               maxHeight: maxHeightPercent,
             },
             contentStyle,
           ]}
         >
+          {/* Material Design 3 Drag Handle (32x4dp) */}
           <View style={styles.handleWrap}>
-            <View style={[styles.handle, { backgroundColor: colors.border }]} />
+            <View
+              style={[
+                styles.handle,
+                { backgroundColor: colors.onSurfaceVariant, opacity: 0.4 },
+              ]}
+            />
           </View>
           {(title || headerRight) && (
-            <View style={[styles.header, { borderBottomColor: colors.border }]}>
+            <View style={[styles.header, { borderBottomColor: colors.outlineVariant }]}>
               <View style={styles.headerText}>
                 {title ? (
-                  <Text style={[styles.title, { color: colors.foreground }]} numberOfLines={1}>
+                  <Text style={[styles.title, { color: colors.onSurface }]} numberOfLines={1}>
                     {title}
                   </Text>
                 ) : null}
                 {subtitle ? (
-                  <Text style={[styles.subtitle, { color: colors.mutedForeground }]} numberOfLines={1}>
+                  <Text
+                    style={[styles.subtitle, { color: colors.onSurfaceVariant }]}
+                    numberOfLines={1}
+                  >
                     {subtitle}
                   </Text>
                 ) : null}
               </View>
               <View style={styles.headerActions}>
                 {headerRight}
-                <TouchableOpacity onPress={onClose} style={styles.closeBtn} hitSlop={8}>
-                  <X size={20} color={colors.mutedForeground} />
+                <TouchableOpacity
+                  onPress={onClose}
+                  style={styles.closeBtn}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel="Close sheet"
+                >
+                  <X size={20} color={colors.onSurfaceVariant} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -89,47 +103,44 @@ export function BottomSheet({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0, 0, 0, 0.42)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    borderWidth: 1,
-    borderBottomWidth: 0,
+    borderTopLeftRadius: m3Shape.extraLarge,
+    borderTopRightRadius: m3Shape.extraLarge,
     overflow: 'hidden',
+    paddingBottom: Platform.OS === 'ios' ? 20 : 8,
   },
   handleWrap: {
     alignItems: 'center',
-    paddingTop: 8,
-    paddingBottom: 2,
+    paddingTop: 12,
+    paddingBottom: 6,
   },
   handle: {
-    width: 36,
+    width: 32,
     height: 4,
-    borderRadius: 2,
+    borderRadius: m3Shape.full,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
     gap: 12,
   },
   headerText: {
     flex: 1,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '600',
+    ...m3Type.titleMedium,
     fontFamily: fonts.semiBold,
   },
   subtitle: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    marginTop: 1,
+    ...m3Type.bodySmall,
+    marginTop: 2,
   },
   headerActions: {
     flexDirection: 'row',
@@ -137,6 +148,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   closeBtn: {
-    padding: 4,
+    width: 40,
+    height: 40,
+    borderRadius: m3Shape.full,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

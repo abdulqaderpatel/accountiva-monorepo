@@ -96,14 +96,16 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile }: Sideba
         <div
           aria-hidden="true"
           onClick={onCloseMobile || onToggleCollapse}
-          className="fixed inset-0 top-14 z-30 bg-black/50 backdrop-blur-[1px] md:hidden print:hidden"
+          className="fixed inset-0 top-14 z-30 bg-black/40 md:hidden print:hidden"
         />
       )}
       <aside
         id="sidebar"
         className={cn(
           "fixed top-14 bottom-0 left-0 z-40 md:relative md:top-auto md:bottom-auto md:left-auto md:z-auto flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all duration-200 ease-in-out shrink-0 select-none md:h-full print:hidden",
-          isCollapsed ? "w-16" : "w-60 shadow-lg md:shadow-none"
+          isCollapsed
+            ? "-translate-x-full md:translate-x-0 w-60 md:w-16"
+            : "translate-x-0 w-60 shadow-lg md:shadow-none"
         )}
       >
       {/* Collapse Toggle (Desktop) */}
@@ -111,7 +113,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile }: Sideba
         type="button"
         onClick={onToggleCollapse}
         className={cn(
-          "absolute -right-3 top-16 flex size-6 items-center justify-center rounded-full border border-sidebar-border bg-sidebar text-muted-foreground shadow-xs transition-transform duration-200 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground z-50 cursor-pointer",
+          "hidden md:flex absolute -right-3 top-16 size-6 items-center justify-center rounded-full border border-sidebar-border bg-sidebar text-muted-foreground shadow-xs transition-transform duration-200 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground z-50 cursor-pointer",
           isCollapsed && "rotate-180"
         )}
         title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}

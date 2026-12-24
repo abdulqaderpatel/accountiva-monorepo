@@ -1,9 +1,16 @@
 import React from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { fonts } from '../../theme/typography';
+import { fonts, m3Shape, m3Type } from '../../theme/typography';
 
-export type BadgeVariant = 'success' | 'warning' | 'destructive' | 'info' | 'secondary' | 'default' | 'outline';
+export type BadgeVariant =
+  | 'success'
+  | 'warning'
+  | 'destructive'
+  | 'info'
+  | 'secondary'
+  | 'default'
+  | 'outline';
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -14,9 +21,10 @@ interface BadgeProps {
 export function Badge({ children, variant = 'default', style }: BadgeProps) {
   const { colors } = useTheme();
 
-  let bg = colors.secondary;
-  let text = colors.secondaryForeground;
+  let bg = colors.surfaceContainerHigh;
+  let text = colors.onSurfaceVariant;
   let border = 'transparent';
+  let borderWidth = 0;
 
   switch (variant) {
     case 'success':
@@ -36,13 +44,27 @@ export function Badge({ children, variant = 'default', style }: BadgeProps) {
       text = colors.destructive;
       break;
     case 'outline':
-      bg = colors.secondary;
-      text = colors.secondaryForeground;
+      bg = 'transparent';
+      text = colors.onSurfaceVariant;
+      border = colors.outlineVariant;
+      borderWidth = 1;
+      break;
+    case 'secondary':
+    case 'default':
+    default:
+      bg = colors.secondaryContainer;
+      text = colors.onSecondaryContainer;
       break;
   }
 
   return (
-    <View style={[styles.badge, { backgroundColor: bg, borderColor: border }, style]}>
+    <View
+      style={[
+        styles.badge,
+        { backgroundColor: bg, borderColor: border, borderWidth },
+        style,
+      ]}
+    >
       <Text style={[styles.text, { color: text }]}>{children}</Text>
     </View>
   );
@@ -50,16 +72,13 @@ export function Badge({ children, variant = 'default', style }: BadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-    borderWidth: 0,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: m3Shape.small,
     alignSelf: 'flex-start',
   },
   text: {
-    fontSize: 11,
-    fontWeight: '500',
-    fontFamily: fonts.medium,
+    ...m3Type.labelSmall,
+    fontFamily: fonts.semiBold,
   },
 });
-

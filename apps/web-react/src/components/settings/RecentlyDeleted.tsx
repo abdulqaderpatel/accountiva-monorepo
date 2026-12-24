@@ -209,7 +209,7 @@ export function RecentlyDeleted() {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
+    <div className="space-y-6">
       <Card className="overflow-hidden py-0 gap-0">
         <CardHeader className="p-5 md:p-6 border-b border-border">
           <CardTitle className="text-base font-semibold text-foreground">

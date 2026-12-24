@@ -15,6 +15,7 @@ import {
   Bug,
   Lightbulb,
   Compass,
+  Menu,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -41,12 +42,14 @@ import { accountivaLogoUrl as lightLogo, accountivaDarkLogoUrl as darkLogo } fro
 
 interface TopBarProps {
   isCollapsed?: boolean;
+  onToggleSidebar?: () => void;
   onOpenSearch?: () => void;
   onOpenShortcuts?: () => void;
 }
 
 export function TopBar({
   isCollapsed = false,
+  onToggleSidebar,
   onOpenSearch,
   onOpenShortcuts,
 }: TopBarProps) {
@@ -151,14 +154,26 @@ export function TopBar({
 
   return (
     <header data-slot="topbar" className="h-14 w-full border-b border-sidebar-border bg-background flex items-center justify-between z-40 relative select-none shrink-0 print:hidden">
-      {/* Logo Box matching Sidebar width for seamless alignment */}
+      {/* Mobile Menu + Logo Box matching Sidebar width on desktop */}
       <div
-        className={`h-full flex items-center shrink-0 overflow-hidden justify-center transition-all duration-200 ease-in-out ${
+        className={`h-full flex items-center shrink-0 overflow-hidden transition-all duration-200 ease-in-out ${
           isCollapsed
-            ? "w-16 border-r border-sidebar-border"
-            : "w-16 md:w-60 border-r border-sidebar-border md:justify-start md:px-4 gap-2.5"
+            ? "px-3 md:px-0 md:w-16 md:justify-center border-r border-sidebar-border gap-2"
+            : "px-3 md:w-60 border-r border-sidebar-border md:justify-start md:px-4 gap-2"
         }`}
       >
+        {onToggleSidebar && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={onToggleSidebar}
+            className="md:hidden text-muted-foreground hover:text-foreground shrink-0"
+            aria-label="Toggle navigation menu"
+          >
+            <Menu className="size-4" />
+          </Button>
+        )}
         <Link to="/dashboard" className="flex items-center gap-2.5 outline-none">
           <div className="size-7 shrink-0 flex items-center justify-center">
             <img src={logoSrc} alt="Accountiva" className="size-7 object-contain" />

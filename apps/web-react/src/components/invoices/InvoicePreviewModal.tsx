@@ -216,7 +216,7 @@ export function InvoicePreviewModal({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl animate-in fade-in duration-200 printable-preview-modal print:static print:inset-auto print:z-auto print:block print:bg-transparent print:backdrop-blur-none print:p-0 print:m-0 print:overflow-visible">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background animate-in fade-in duration-150 printable-preview-modal print:static print:inset-auto print:z-auto print:block print:bg-transparent print:p-0 print:m-0 print:overflow-visible">
       <div className="w-full h-full flex flex-col md:flex-row overflow-hidden print:block print:h-auto print:overflow-visible">
         {/* Left Control Sidebar */}
         <div className="w-full md:w-80 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col z-10 shrink-0 print:hidden">
@@ -232,7 +232,7 @@ export function InvoicePreviewModal({
                 className={cn(
                   "p-2 rounded-lg transition-colors cursor-pointer",
                   bookmarked
-                    ? "text-blue-600 bg-blue-500/10"
+                    ? "text-primary bg-primary/10"
                     : "text-muted-foreground hover:bg-muted"
                 )}
               >
@@ -356,7 +356,7 @@ export function InvoicePreviewModal({
         {/* Right Canvas / Invoice Preview Area */}
         <div className="flex-1 flex flex-col bg-muted/30 overflow-hidden relative print:block print:bg-transparent print:p-0 print:m-0 print:overflow-visible">
           {/* Top Actions Floating Bar */}
-          <header className="h-14 border-b border-border bg-card/80 backdrop-blur-md px-6 flex items-center justify-between shrink-0 print:hidden z-20">
+          <header className="h-14 border-b border-border bg-card px-4 sm:px-6 flex items-center justify-between shrink-0 print:hidden z-20">
             <div className="flex items-center gap-3">
               <span className="text-xs font-bold font-mono text-muted-foreground">
                 Invoice #{invoice.invoiceNumber || invoice.number}
@@ -397,7 +397,7 @@ export function InvoicePreviewModal({
                 onClick={handleBookmarkToggle}
                 className={cn(
                   "gap-1.5 text-xs font-semibold h-8 cursor-pointer",
-                  bookmarked ? "text-blue-600 border-blue-500/30 bg-blue-500/10" : ""
+                  bookmarked ? "text-primary border-primary/30 bg-primary/10" : ""
                 )}
               >
                 <BookmarkIcon className={cn("size-3.5", bookmarked ? "fill-blue-600" : "")} />

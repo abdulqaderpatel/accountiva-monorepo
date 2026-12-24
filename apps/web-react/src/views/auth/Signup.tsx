@@ -109,10 +109,10 @@ export default function Signup() {
         <div className="relative z-10 flex size-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105">
           <img src={accountivaLogoSrc} alt="Accountiva Logo" className="w-full h-full object-contain" />
         </div>
-        <h1 className="relative z-10 text-2xl font-bold tracking-tight text-foreground">Accountiva™</h1>
+        <h1 className="relative z-10 text-xl font-semibold tracking-tight text-foreground">Accountiva</h1>
       </div>
 
-      <Card className="w-full max-w-md shrink-0 gap-4 overflow-hidden border-border/60 bg-card/70 py-5 text-foreground shadow-none backdrop-blur-xl">
+      <Card className="w-full max-w-md shrink-0 gap-4 overflow-hidden border-border bg-card py-5 text-foreground shadow-xs">
         <CardHeader className="space-y-1">
           <CardTitle className="text-center text-2xl font-bold tracking-tight">Create account</CardTitle>
           <CardDescription className="text-sm text-muted-foreground text-center">

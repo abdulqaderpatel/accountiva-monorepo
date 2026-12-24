@@ -129,7 +129,7 @@ export function Notifications() {
   };
 
   return (
-    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 space-y-6 max-w-5xl mx-auto w-full">
+    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 space-y-6 max-w-7xl mx-auto w-full">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <div className="space-y-1">
@@ -154,7 +154,7 @@ export function Notifications() {
             </Button>
           )}
 
-          <Link to="/settings" search={{ tab: "profile" } as any}>
+          <Link to="/settings" search={{ tab: "notifications" } as any}>
             <Button
               variant="outline"
               size="icon-sm"

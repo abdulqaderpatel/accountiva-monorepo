@@ -125,10 +125,10 @@ export function AcceptInvitation() {
         <div className="size-9 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
           A
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">Accountiva</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Accountiva</h1>
       </div>
 
-      <Card className="w-full max-w-md shrink-0 overflow-hidden border-border/60 bg-card/70 text-foreground shadow-none backdrop-blur-xl">
+      <Card className="w-full max-w-md shrink-0 overflow-hidden border-border bg-card text-foreground shadow-xs">
         {/* Loading State */}
         {loading && (
           <div className="p-12 flex flex-col items-center justify-center space-y-4">

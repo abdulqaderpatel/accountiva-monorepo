@@ -217,7 +217,7 @@ export function Landing() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 pointer-events-none -z-10" />
 
       {/* NAVIGATION HEADER */}
-      <header className="sticky top-0 w-full z-50 border-b border-border/80 bg-background/90 backdrop-blur-md transition-colors">
+      <header className="sticky top-0 w-full z-50 border-b border-border bg-background transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           {/* Logo */}
           <button

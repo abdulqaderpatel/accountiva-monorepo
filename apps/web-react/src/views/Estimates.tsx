@@ -750,7 +750,7 @@ export function Estimates() {
                             <DropdownMenuItem
                               disabled={Boolean(statusLoadingAction)}
                               onClick={() => handleStatusUpdate(est, "Accepted")}
-                              className="cursor-pointer gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+                              className="cursor-pointer gap-2 text-xs font-medium text-success"
                             >
                               <Check className="size-3.5" />
                               {statusLoadingAction === `${est.id}-Accepted` ? "Processing..." : "Mark as Accepted"}

@@ -1,9 +1,18 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { fonts } from '../../theme/typography';
+import { fonts, m3Shape, m3Type } from '../../theme/typography';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+export type ButtonVariant =
+  | 'primary'
+  | 'filled'
+  | 'secondary'
+  | 'tonal'
+  | 'outline'
+  | 'outlined'
+  | 'ghost'
+  | 'text'
+  | 'destructive';
 export type ButtonSize = 'default' | 'sm' | 'lg';
 
 interface ButtonProps {
@@ -30,27 +39,35 @@ export function Button({
   let bg = colors.primary;
   let text = colors.primaryForeground;
   let border = 'transparent';
+  let borderWidth = 0;
 
   switch (variant) {
     case 'secondary':
-      bg = colors.secondary;
-      text = colors.secondaryForeground;
-      border = 'transparent';
+    case 'tonal':
+      bg = colors.secondaryContainer;
+      text = colors.onSecondaryContainer;
       break;
     case 'outline':
-      bg = colors.background;
-      text = colors.foreground;
-      border = colors.border;
+    case 'outlined':
+      bg = 'transparent';
+      text = colors.primary;
+      border = colors.outlineVariant;
+      borderWidth = 1;
       break;
     case 'ghost':
+    case 'text':
       bg = 'transparent';
-      text = colors.foreground;
-      border = 'transparent';
+      text = colors.primary;
       break;
     case 'destructive':
       bg = colors.destructive;
       text = colors.destructiveForeground;
-      border = 'transparent';
+      break;
+    case 'primary':
+    case 'filled':
+    default:
+      bg = colors.primary;
+      text = colors.primaryForeground;
       break;
   }
 
@@ -59,7 +76,8 @@ export function Button({
 
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      accessibilityRole="button"
+      activeOpacity={0.78}
       disabled={disabled}
       onPress={onPress}
       style={[
@@ -68,13 +86,21 @@ export function Button({
         {
           backgroundColor: bg,
           borderColor: border,
-          opacity: disabled ? 0.5 : 1,
+          borderWidth,
+          opacity: disabled ? 0.45 : 1,
         },
         style,
       ]}
     >
       {typeof children === 'string' || typeof children === 'number' ? (
-        <Text style={[styles.text, size === 'sm' && styles.textSm, { color: text }, textStyle]}>
+        <Text
+          style={[
+            styles.text,
+            size === 'sm' && styles.textSm,
+            { color: text },
+            textStyle,
+          ]}
+        >
           {children}
         </Text>
       ) : (
@@ -88,33 +114,31 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     gap: 8,
-    borderRadius: 8,
-    borderWidth: 1,
+    borderRadius: m3Shape.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sizeDefault: {
-    minHeight: 42,
+    minHeight: 46,
     paddingVertical: 10,
-    paddingHorizontal: 16,
-  },
-  sizeSm: {
-    minHeight: 36,
-    paddingVertical: 7,
-    paddingHorizontal: 12,
-  },
-  sizeLg: {
-    minHeight: 48,
-    paddingVertical: 12,
     paddingHorizontal: 20,
   },
+  sizeSm: {
+    minHeight: 38,
+    paddingVertical: 7,
+    paddingHorizontal: 14,
+  },
+  sizeLg: {
+    minHeight: 52,
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+  },
   text: {
-    fontSize: 14,
-    fontWeight: '500',
-    fontFamily: fonts.medium,
+    ...m3Type.labelLarge,
+    fontFamily: fonts.semiBold,
   },
   textSm: {
     fontSize: 13,
+    lineHeight: 18,
   },
 });
-

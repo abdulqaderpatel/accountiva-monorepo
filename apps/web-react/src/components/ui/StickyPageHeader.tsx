@@ -106,54 +106,49 @@ export const StickyPageHeader: React.FC<StickyPageHeaderProps> = ({
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-20 w-full transition-[background-color,border-color] duration-200 select-none py-4 md:py-5",
+        "sticky top-0 z-20 w-full transition-[background-color,border-color] duration-150 select-none py-4 md:py-5",
         isScrolled
-          ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border"
-          : "bg-transparent border-b border-transparent",
+          ? "bg-background border-b border-border"
+          : "bg-background border-b border-transparent",
         className
       )}
       style={{ overflowAnchor: "none" }}
     >
       <div
         className={cn(
-          "max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4",
+          "max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4",
           containerClassName
         )}
       >
-        {/* Left side (Icon + Title + Subtitle) */}
+        {/* Left side (Title + Subtitle) */}
         {left ? (
           left
         ) : (
-          <div className="flex items-center gap-3 min-w-0">
-            {Icon && (
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground">
-                <Icon className="size-4" />
-              </div>
-            )}
-
-            <div className="space-y-0.5 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                {title && (
-                  <h1 className="text-2xl font-semibold tracking-tight text-foreground truncate">
-                    {title}
-                  </h1>
-                )}
-
-                {badges}
-              </div>
-
-              {subtitle && (
-                <p className="text-sm text-muted-foreground truncate">
-                  {subtitle}
-                </p>
+          <div className="space-y-0.5 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              {Icon && (
+                <Icon className="size-4 shrink-0 text-muted-foreground hidden" aria-hidden="true" />
               )}
+              {title && (
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground truncate">
+                  {title}
+                </h1>
+              )}
+
+              {badges}
             </div>
+
+            {subtitle && (
+              <p className="text-sm text-muted-foreground line-clamp-1">
+                {subtitle}
+              </p>
+            )}
           </div>
         )}
 
         {/* Right side (Actions buttons) */}
         {actions && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
             {actions}
           </div>
         )}

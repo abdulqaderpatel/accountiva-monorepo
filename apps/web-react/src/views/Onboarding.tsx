@@ -17,10 +17,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/Select";
 import { CountrySelect } from "@/components/ui/CountrySelect";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+import { accountivaLogoUrl as lightLogo, accountivaDarkLogoUrl as darkLogo } from "@/lib/brand";
 import { toast } from "sonner";
 
 export function Onboarding() {
   const navigate = useNavigate();
+  const { isDark } = useTheme();
   const { createOrganization, logout, user, organizations, hasCompletedOnboarding } = useAuth();
 
   useEffect(() => {
@@ -122,13 +125,15 @@ export function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/10 text-foreground flex flex-col items-center justify-center p-4 sm:p-8">
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4 sm:p-8">
       {/* Top Header */}
       <div className="w-full max-w-2xl flex items-center justify-between mb-8">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
-            A
-          </div>
+          <img
+            src={isDark ? darkLogo : lightLogo}
+            alt="Accountiva"
+            className="size-7 object-contain"
+          />
           <span className="font-semibold text-base tracking-tight text-foreground">
             Accountiva
           </span>
@@ -142,7 +147,7 @@ export function Onboarding() {
 
       {/* Main Choice Card */}
       {step === "choice" && (
-        <Card className="w-full max-w-xl border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+        <Card className="w-full max-w-xl border-border bg-card shadow-xs p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Setup Your Workspace

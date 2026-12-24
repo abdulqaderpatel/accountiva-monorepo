@@ -753,7 +753,7 @@ export function Invoices() {
                               <DropdownMenuItem
                                 onClick={() => void handleStatusUpdate(inv, "Outstanding")}
                                 disabled={updateStatusMutation.isPending}
-                                className="cursor-pointer gap-2 text-xs font-medium text-blue-600 dark:text-blue-400"
+                                className="cursor-pointer gap-2 text-xs font-medium text-info"
                               >
                                 <Send className="size-3.5" />
                                 Finalize Invoice
@@ -764,7 +764,7 @@ export function Invoices() {
                               <DropdownMenuItem
                                 onClick={() => void handleStatusUpdate(inv, "Paid")}
                                 disabled={updateStatusMutation.isPending}
-                                className="cursor-pointer gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+                                className="cursor-pointer gap-2 text-xs font-medium text-success"
                               >
                                 <Check className="size-3.5" />
                                 Mark as Paid

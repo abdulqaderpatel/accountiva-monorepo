@@ -70,6 +70,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       ...base,
       primary: override.primary,
       primaryForeground: override.primaryForeground,
+      primaryContainer: override.primaryContainer,
+      onPrimaryContainer: override.onPrimaryContainer,
+      secondaryContainer: override.secondaryContainer,
+      onSecondaryContainer: override.onSecondaryContainer,
       ring: override.ring,
     };
   }, [isDark, accent]);

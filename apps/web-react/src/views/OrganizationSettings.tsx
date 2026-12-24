@@ -492,7 +492,7 @@ export function OrganizationSettings() {
           <div className="space-y-6 max-w-4xl">
             {/* General Tab (Workspace Profile) */}
             {activeTab === "info" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
+              <div className="space-y-6">
                 {/* Card 1: Workspace Profile */}
                 <Card className="overflow-hidden py-0 gap-0">
                   <CardHeader className="p-5 md:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -666,7 +666,7 @@ export function OrganizationSettings() {
 
                       {/* GSTIN Input with Auto-Fetch */}
                       {formData.is_gst_registered && (
-                        <div className="space-y-2 animate-in slide-in-from-top-2 fade-in duration-200">
+                        <div className="space-y-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor="org-gstin">
                               GSTIN (Tax Identification Number) <span className="text-destructive">*</span>
@@ -852,7 +852,7 @@ export function OrganizationSettings() {
 
             {/* Invoice Templates Section */}
             {activeTab === "templates" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
+              <div className="space-y-6">
                 <Card className="overflow-hidden py-0 gap-0">
                   <CardHeader className="p-5 md:p-6 border-b border-border text-left">
                     <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
@@ -970,7 +970,7 @@ export function OrganizationSettings() {
 
             {/* Plans & Billing Section */}
             {activeTab === "plans" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
+              <div className="space-y-6">
                 <Card className="overflow-hidden py-0 gap-0">
                   <CardHeader className="p-5 md:p-6 border-b border-border text-left">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">

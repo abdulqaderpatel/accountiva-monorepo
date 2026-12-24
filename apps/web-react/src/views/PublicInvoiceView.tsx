@@ -137,7 +137,7 @@ export function PublicInvoiceView() {
   return (
     <div className="min-h-screen bg-muted/10 text-foreground flex flex-col antialiased print:bg-white print:min-h-0 print:p-0">
       {/* Top Floating Action Bar (Hidden in Print) */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/80 shadow-2xs print:hidden">
+      <header className="sticky top-0 z-50 bg-background border-b border-border print:hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="size-8 rounded-md bg-muted flex items-center justify-center text-foreground shrink-0">

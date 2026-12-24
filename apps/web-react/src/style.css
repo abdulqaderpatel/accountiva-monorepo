@@ -53,7 +53,7 @@
   --color-field: var(--field);
   --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sidebar: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
 }
 

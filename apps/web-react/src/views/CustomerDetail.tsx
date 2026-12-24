@@ -415,7 +415,7 @@ export function CustomerDetail() {
 
           {/* Transactions Tab */}
           {activeTab === "Transactions" && (
-            <div className="space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-3">
               {isCustLoading ? (
                 <div className="space-y-3">
                   {[1, 2, 3, 4, 5].map((i) => (
@@ -515,7 +515,7 @@ export function CustomerDetail() {
 
           {/* Statements Tab */}
           {activeTab === "Statements" && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6">
               <Card className="overflow-hidden py-0 gap-0">
                 <CardHeader className="border-b border-border py-4 px-6">
                   <div className="flex items-center justify-between">
@@ -577,7 +577,7 @@ export function CustomerDetail() {
 
           {/* Details Tab */}
           {activeTab === "Details" && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6">
               <Card className="overflow-hidden py-0 gap-0">
                 <CardHeader className="border-b border-border py-4 px-6">
                   <CardTitle className="text-sm font-semibold">Full Business Details</CardTitle>

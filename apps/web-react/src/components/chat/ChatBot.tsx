@@ -611,7 +611,7 @@ export function ChatBot() {
         >
           {/* Drag Overlay */}
           {isDragging && (
-            <div className="absolute inset-0 z-50 bg-background/95 border-2 border-dashed border-primary rounded-xl backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-3 animate-in fade-in zoom-in duration-150">
+            <div className="absolute inset-0 z-50 bg-background/95 border-2 border-dashed border-primary rounded-xl flex flex-col items-center justify-center p-6 text-center space-y-3">
               <div className="w-14 h-14 rounded-lg bg-muted text-foreground flex items-center justify-center">
                 <UploadCloud className="w-7 h-7 animate-bounce" />
               </div>

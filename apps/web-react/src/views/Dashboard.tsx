@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { Skeleton } from "@/components/ui/skeleton";
+import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import {
   Table,
   TableHeader,
@@ -277,30 +278,19 @@ export function Dashboard() {
   const userName = user?.name ? user.name.split(" ")[0] : "Member";
 
   return (
-    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 max-w-7xl mx-auto space-y-6 flex-1 w-full flex flex-col">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-foreground">
-            <Briefcase className="size-4" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-              Hello, {userName}
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Your financial overview for today.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button onClick={handleCreateInvoice}>
+    <div className="flex-1 flex flex-col w-full">
+      <StickyPageHeader
+        title={`Hello, ${userName}`}
+        subtitle="Your financial overview for today."
+        actions={
+          <Button size="sm" onClick={handleCreateInvoice}>
             <Plus className="size-4" />
             Create Invoice
           </Button>
-        </div>
-      </div>
+        }
+      />
 
+      <div className="px-4 sm:px-6 md:px-8 pt-2 pb-24 max-w-7xl mx-auto space-y-6 flex-1 w-full flex flex-col">
       {/* Body Content */}
       <div className="flex-1 space-y-6 min-h-0">
         {/* Invoicing Summary Stats Strip */}
@@ -689,6 +679,7 @@ export function Dashboard() {
             </Card>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

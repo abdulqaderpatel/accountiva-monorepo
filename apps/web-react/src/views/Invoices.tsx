@@ -46,6 +46,7 @@ import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
+import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { ImportSourceModal } from "@/components/invoices/ImportSourceModal";
 import { ZohoImportModal } from "@/components/invoices/ZohoImportModal";
@@ -457,33 +458,8 @@ export function Invoices() {
   };
 
   const renderStatusBadge = (status: string) => {
-    const s = String(status || "").toLowerCase();
-    switch (s) {
-      case "paid":
-        return (
-          <Badge variant="success" size="sm" className="gap-1">
-            <CheckCircle2 className="size-3" /> Paid
-          </Badge>
-        );
-      case "outstanding":
-        return (
-          <Badge variant="warning" size="sm" className="gap-1">
-            <Clock className="size-3" /> Outstanding
-          </Badge>
-        );
-      case "overdue":
-        return (
-          <Badge variant="destructive" size="sm" className="gap-1">
-            <AlertCircle className="size-3" /> Overdue
-          </Badge>
-        );
-      default:
-        return (
-          <Badge variant="secondary" size="sm">
-            Draft
-          </Badge>
-        );
-    }
+    const label = status ? String(status) : "Draft";
+    return <StatusDot tone={getDocumentStatusTone(label)} label={label} />;
   };
 
   return (
@@ -643,8 +619,8 @@ export function Invoices() {
               ) : paginatedInvoices.length === 0 ? (
                 <TableEmpty colSpan={7}>
                   <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-8">
-                    <div className="size-14 rounded-2xl bg-muted/60 flex items-center justify-center">
-                      <FileText className="size-7 text-muted-foreground/40" />
+                    <div className="size-12 rounded-lg bg-muted/60 flex items-center justify-center">
+                      <FileText className="size-6 text-muted-foreground/60" />
                     </div>
                     <div className="space-y-1 text-center">
                       <h3 className="text-sm font-bold text-foreground">No invoices found</h3>
@@ -737,7 +713,7 @@ export function Invoices() {
                                 <MoreHorizontal className="size-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48 rounded-xl p-1 shadow-xl">
+                            <DropdownMenuContent align="end" className="w-48">
                               <DropdownMenuItem
                                 onClick={(e) => handleToggleBookmark(inv, e)}
                                 className="cursor-pointer gap-2 text-xs font-medium"
@@ -857,7 +833,7 @@ export function Invoices() {
               <ChevronRight className="size-3.5 rotate-90 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="center" className="w-40 rounded-xl p-1 shadow-xl">
+          <DropdownMenuContent align="center" className="w-40">
             <DropdownMenuItem onClick={() => void handleBulkStatus("Draft")} className="text-xs cursor-pointer">
               Mark as Draft
             </DropdownMenuItem>

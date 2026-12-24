@@ -7,6 +7,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/Select";
 import { DatePicker } from "@/components/ui/DatePicker";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { CustomFieldRenderer } from "@/components/ui/CustomFieldRenderer";
 import { Trash2, Plus } from "lucide-react";
 import {
@@ -635,20 +643,20 @@ export function CreateCreditNoteModal({
             Line Items
           </h3>
           <div className="overflow-x-auto border border-border rounded-lg bg-card">
-            <table className="w-full text-left border-collapse min-w-[650px] text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40 text-xs font-medium text-muted-foreground">
-                  <th className="py-2.5 px-4 w-1/3">Item / Service</th>
-                  <th className="py-2.5 px-2 w-20 text-center">Qty</th>
-                  <th className="py-2.5 px-2 w-32 text-right">Rate ({currencySymbol})</th>
-                  <th className="py-2.5 px-4 w-28 text-right">Row Total</th>
-                  <th className="py-2.5 px-2 w-10 text-center"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
+            <Table className="min-w-[650px]">
+              <TableHeader>
+                <TableRow className="bg-muted/40 hover:bg-muted/40">
+                  <TableHead className="px-4 w-1/3">Item / Service</TableHead>
+                  <TableHead className="px-2 w-20 text-center">Qty</TableHead>
+                  <TableHead className="px-2 w-32 text-right">Rate ({currencySymbol})</TableHead>
+                  <TableHead className="px-4 w-28 text-right">Row Total</TableHead>
+                  <TableHead className="px-2 w-10 text-center"></TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {items.map((item, idx) => (
-                  <tr key={idx} className="align-top">
-                    <td className="py-3 px-4">
+                  <TableRow key={idx} className="align-top hover:bg-transparent">
+                    <TableCell className="py-3 px-4">
                       <Select
                         value={item.itemId}
                         onChange={(val) => handleItemSelect(idx, val)}
@@ -665,8 +673,8 @@ export function CreateCreditNoteModal({
                         placeholder="Description"
                         className="mt-2"
                       />
-                    </td>
-                    <td className="py-3 px-2 text-center">
+                    </TableCell>
+                    <TableCell className="py-3 px-2 text-center">
                       <Input
                         type="number"
                         value={item.quantity}
@@ -677,8 +685,8 @@ export function CreateCreditNoteModal({
                         }}
                         className="text-center w-20 mx-auto tabular-nums"
                       />
-                    </td>
-                    <td className="py-3 px-2">
+                    </TableCell>
+                    <TableCell className="py-3 px-2">
                       <Input
                         type="number"
                         value={item.rate}
@@ -689,11 +697,11 @@ export function CreateCreditNoteModal({
                         }}
                         className="text-right w-32 ml-auto tabular-nums"
                       />
-                    </td>
-                    <td className="py-3 px-4 text-right tabular-nums font-medium text-sm text-foreground align-middle">
+                    </TableCell>
+                    <TableCell className="py-3 px-4 text-right tabular-nums font-medium text-sm text-foreground align-middle">
                       {formatCurrency(item.quantity * item.rate, currencyCode)}
-                    </td>
-                    <td className="py-3 px-2 text-center align-middle">
+                    </TableCell>
+                    <TableCell className="py-3 px-2 text-center align-middle">
                       <Button
                         type="button"
                         variant="ghost"
@@ -704,11 +712,11 @@ export function CreateCreditNoteModal({
                       >
                         <Trash2 className="size-4" />
                       </Button>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
 
           <Button

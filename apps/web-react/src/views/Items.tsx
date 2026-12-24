@@ -42,6 +42,7 @@ import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { Badge } from "@/components/ui/badge";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { formatCurrency, exportToCsv, exportToJson } from "@accountiva/shared";
@@ -495,8 +496,8 @@ export function Items() {
               ) : paginatedItems.length === 0 ? (
                 <TableEmpty colSpan={7}>
                   <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-8">
-                    <div className="size-14 rounded-2xl bg-muted/60 flex items-center justify-center">
-                      <Package className="size-7 text-muted-foreground/40" />
+                    <div className="size-12 rounded-lg bg-muted/60 flex items-center justify-center">
+                      <Package className="size-6 text-muted-foreground/60" />
                     </div>
                     <div className="space-y-1 text-center">
                       <h3 className="text-sm font-bold text-foreground">No catalog items found</h3>
@@ -546,24 +547,18 @@ export function Items() {
                       </TableCell>
 
                       <TableCell className="py-4 px-6">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold border ${
-                            isService
-                              ? "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20"
-                              : "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20"
-                          }`}
-                        >
+                        <Badge variant={isService ? "info" : "warning"} size="sm">
                           {isService ? <Wrench className="size-3" /> : <Package className="size-3" />}
                           {item.type} {item.productType ? `• ${item.productType}` : ""}
-                        </span>
+                        </Badge>
                       </TableCell>
 
-                      <TableCell className="py-4 px-6 text-center font-mono text-xs font-bold">
+                      <TableCell className="py-4 px-6 text-center tabular-nums text-xs font-medium">
                         {isService ? (
                           <span className="text-muted-foreground font-normal">—</span>
                         ) : (
-                          <span className={stock <= 5 ? "text-rose-600 dark:text-rose-400 font-black" : "text-foreground"}>
-                            {stock} {stock <= 5 && <span className="text-[9px] uppercase tracking-wider block text-rose-500 font-sans">Low</span>}
+                          <span className={stock <= 5 ? "text-destructive font-semibold" : "text-foreground"}>
+                            {stock} {stock <= 5 && <span className="text-[11px] block font-medium text-destructive">Low</span>}
                           </span>
                         )}
                       </TableCell>
@@ -587,7 +582,7 @@ export function Items() {
                               <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-40 rounded-xl p-1 shadow-xl">
+                          <DropdownMenuContent align="end" className="w-40">
                             <DropdownMenuItem
                               onClick={() => {
                                 setEditingItem(item);

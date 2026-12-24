@@ -300,7 +300,7 @@ export function RecentlyDeletedTab() {
                       {title}
                     </Text>
                     <View style={styles.metaRow}>
-                      <Badge variant="outline">{entityType.toUpperCase()}</Badge>
+                      <Badge variant="secondary">{entityType.toUpperCase()}</Badge>
                       <Text style={[styles.daysText, { color: daysLeft <= 7 ? colors.destructive : colors.mutedForeground }]}>
                         {daysLeft} days left
                       </Text>

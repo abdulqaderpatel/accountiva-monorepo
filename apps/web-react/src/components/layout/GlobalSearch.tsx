@@ -10,15 +10,19 @@ import {
   Settings,
   ArrowRight,
   X,
-  CreditCard,
+  Plus,
   FileMinus,
   Building2,
   Bell,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { isFeatureEnabled, formatCurrency } from "@accountiva/shared";
 import { useInvoices, useCustomers, useItems, useEstimates } from "@accountiva/api";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { quickCreate } from "@/lib/quickCreate";
+import { useTheme } from "@/context/ThemeContext";
 
 interface GlobalSearchProps {
   isOpen: boolean;
@@ -29,8 +33,9 @@ interface SearchItem {
   id: string;
   title: string;
   subtitle: string;
-  type: "Invoice" | "Customer" | "Item" | "Estimate" | "Page";
-  route: string;
+  type: "Action" | "Invoice" | "Customer" | "Item" | "Estimate" | "Page";
+  route?: string;
+  action?: () => void;
   shortcut?: string;
   badgeVariant?: "default" | "secondary" | "success" | "warning" | "destructive";
   icon: React.ComponentType<{ className?: string }>;
@@ -43,6 +48,7 @@ export function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
 
 function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
   const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -169,15 +175,103 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
     return links;
   }, []);
 
+  // Quick actions (create & utility commands)
+  const quickActions: SearchItem[] = useMemo(() => {
+    const actions: SearchItem[] = [];
+
+    if (isFeatureEnabled("invoices")) {
+      actions.push({
+        id: "act-new-inv",
+        title: "New Invoice",
+        subtitle: "Create and issue a client invoice",
+        type: "Action",
+        action: () => {
+          quickCreate.trigger("invoice");
+          navigate({ to: "/invoices" as any });
+        },
+        icon: Plus,
+      });
+    }
+
+    if (isFeatureEnabled("estimates")) {
+      actions.push({
+        id: "act-new-est",
+        title: "New Estimate",
+        subtitle: "Draft a quote or proposal",
+        type: "Action",
+        action: () => {
+          quickCreate.trigger("estimate");
+          navigate({ to: "/estimates" as any });
+        },
+        icon: Plus,
+      });
+    }
+
+    if (isFeatureEnabled("customers")) {
+      actions.push({
+        id: "act-new-cust",
+        title: "New Customer",
+        subtitle: "Add a client contact or company",
+        type: "Action",
+        action: () => {
+          quickCreate.trigger("customer");
+          navigate({ to: "/customers" as any });
+        },
+        icon: Plus,
+      });
+    }
+
+    if (isFeatureEnabled("items")) {
+      actions.push({
+        id: "act-new-item",
+        title: "New Item",
+        subtitle: "Add a product or service to catalog",
+        type: "Action",
+        action: () => {
+          quickCreate.trigger("item");
+          navigate({ to: "/products-and-services/items" as any });
+        },
+        icon: Plus,
+      });
+    }
+
+    actions.push({
+      id: "act-toggle-theme",
+      title: isDark ? "Switch to Light Mode" : "Switch to Dark Mode",
+      subtitle: "Toggle interface color appearance",
+      type: "Action",
+      action: () => toggleTheme(),
+      icon: isDark ? Sun : Moon,
+    });
+
+    actions.push({
+      id: "act-org-settings",
+      title: "Organization Settings",
+      subtitle: "Manage business profile, members, and branding",
+      type: "Action",
+      route: "/organization-settings",
+      icon: Building2,
+    });
+
+    return actions;
+  }, [isDark, navigate, toggleTheme]);
+
   // Filtered results
   const searchResults: SearchItem[] = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      // Default: show quick navigation links
-      return quickLinks;
+      // Default: show quick actions followed by navigation links
+      return [...quickActions, ...quickLinks];
     }
 
     const results: SearchItem[] = [];
+
+    // Filter quick actions first
+    quickActions.forEach((act) => {
+      if (act.title.toLowerCase().includes(q) || act.subtitle.toLowerCase().includes(q)) {
+        results.push(act);
+      }
+    });
 
     // Filter quick links
     quickLinks.forEach((link) => {
@@ -290,7 +384,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
     }
 
     return results;
-  }, [query, quickLinks, apiInvoices, apiCustomers, apiItems, apiEstimates]);
+  }, [query, quickActions, quickLinks, apiInvoices, apiCustomers, apiItems, apiEstimates]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -320,7 +414,11 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
 
   const handleSelect = (item: SearchItem) => {
     onClose();
-    navigate({ to: item.route as any });
+    if (item.action) {
+      item.action();
+    } else if (item.route) {
+      navigate({ to: item.route as any });
+    }
   };
 
   if (!isOpen) return null;
@@ -417,7 +515,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
                       </span>
                     )}
                     <Badge
-                      variant={item.badgeVariant || "outline"}
+                      variant={item.badgeVariant || "secondary"}
                       size="sm"
                     >
                       {item.type}

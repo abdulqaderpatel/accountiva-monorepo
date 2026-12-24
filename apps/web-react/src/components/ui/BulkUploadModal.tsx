@@ -2,6 +2,14 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui/table";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { ENTITY_TEMPLATES, downloadSampleCsv } from "@accountiva/shared/csvTemplates";
@@ -360,28 +368,28 @@ export function BulkUploadModal({
           {/* Preview Table Container */}
           <div className="border border-border rounded-lg overflow-hidden">
             <div className="max-h-60 overflow-y-auto overflow-x-auto text-xs">
-              <table className="w-full border-collapse text-left">
-                <thead className="bg-muted/50 sticky top-0 border-b border-border text-muted-foreground font-medium">
-                  <tr>
-                    <th className="py-2 px-3 w-12 text-center">#</th>
-                    <th className="py-2 px-3 w-24">Status</th>
+              <Table className="text-xs">
+                <TableHeader className="bg-muted/50 sticky top-0 z-10">
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="py-2 px-3 w-12 text-center">#</TableHead>
+                    <TableHead className="py-2 px-3 w-24">Status</TableHead>
                     {previewColumns.map((col) => (
-                      <th key={col} className="py-2 px-3 whitespace-nowrap">
+                      <TableHead key={col} className="py-2 px-3 whitespace-nowrap">
                         {formatHeaderKey(col)}
-                      </th>
+                      </TableHead>
                     ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {parseResult?.rows.slice(0, 10).map((row) => (
-                    <tr
+                    <TableRow
                       key={row.rowIndex}
-                      className={row.isValid ? "hover:bg-muted/30" : "bg-destructive/5 hover:bg-destructive/10"}
+                      className={row.isValid ? "" : "bg-destructive/5 hover:bg-destructive/10"}
                     >
-                      <td className="py-2 px-3 text-center text-muted-foreground tabular-nums">
+                      <TableCell className="py-2 px-3 text-center text-muted-foreground tabular-nums">
                         {row.rowIndex}
-                      </td>
-                      <td className="py-2 px-3">
+                      </TableCell>
+                      <TableCell className="py-2 px-3">
                         {row.isValid ? (
                           <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
                             <CheckCircle2 className="size-3.5" />
@@ -396,19 +404,19 @@ export function BulkUploadModal({
                             {row.errors[0] || "Error"}
                           </span>
                         )}
-                      </td>
+                      </TableCell>
                       {previewColumns.map((col) => (
-                        <td
+                        <TableCell
                           key={col}
                           className="py-2 px-3 max-w-[180px] truncate text-foreground"
                         >
                           {row.mappedData[col] || "-"}
-                        </td>
+                        </TableCell>
                       ))}
-                    </tr>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
             {(parseResult?.rows.length || 0) > 10 && (
               <div className="p-2 bg-muted/30 text-center border-t border-border">

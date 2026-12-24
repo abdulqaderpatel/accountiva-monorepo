@@ -17,6 +17,7 @@ import {
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -382,17 +383,16 @@ export function Dashboard() {
                             {inv.date}
                           </TableCell>
                           <TableCell className="text-center">
-                            <Badge
-                              variant={
+                            <StatusDot
+                              tone={
                                 inv.isPaid
                                   ? "success"
                                   : inv.isOverdue
                                   ? "danger"
-                                  : "warning"
+                                  : getDocumentStatusTone(inv.status)
                               }
-                            >
-                              {inv.status}
-                            </Badge>
+                              label={inv.status}
+                            />
                           </TableCell>
                           <TableCell
                             className={`px-6 text-right font-medium tabular-nums ${

@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { Search, Plus, FileMinus } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
-import { Badge } from '../components/ui/Badge';
+import { StatusDot, getStatusTone } from '../components/ui/StatusDot';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SkeletonList } from '../components/ui/Skeleton';
 import { formatCurrency } from '@accountiva/shared';
@@ -230,7 +230,7 @@ export function CreditNotesScreen({ onNavigate }: CreditNotesScreenProps) {
                     </Text>
                   </View>
                 </View>
-                <Badge variant={cn.variant}>{cn.status}</Badge>
+                <StatusDot label={cn.status} tone={getStatusTone(cn.status)} />
               </View>
 
               <View style={[styles.divider, { backgroundColor: colors.border }]} />

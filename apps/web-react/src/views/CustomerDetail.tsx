@@ -16,6 +16,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableEmpty,
+} from "@/components/ui/table";
 import { formatCurrency, formatDate, exportToCsv } from "@accountiva/shared";
 import {
   useCustomer,
@@ -517,35 +526,25 @@ export function CustomerDetail() {
                   </div>
                 </CardHeader>
                 <CardContent className="p-0 overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-border bg-muted/30">
-                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground">
-                          Date
-                        </th>
-                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground">
-                          Reference
-                        </th>
-                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground text-right">
-                          Amount
-                        </th>
-                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground text-right">
-                          Balance
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/30 hover:bg-muted/30">
+                        <TableHead className="px-6">Date</TableHead>
+                        <TableHead className="px-6">Reference</TableHead>
+                        <TableHead className="px-6 text-right">Amount</TableHead>
+                        <TableHead className="px-6 text-right">Balance</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {statements.length === 0 ? (
-                        <tr>
-                          <td colSpan={4} className="px-6 py-8 text-center text-sm text-muted-foreground">
-                            No statement records found
-                          </td>
-                        </tr>
+                        <TableEmpty colSpan={4}>
+                          No statement records found
+                        </TableEmpty>
                       ) : (
                         statements.map((item, index) => (
-                          <tr key={item.id} className="hover:bg-muted/30 transition-colors">
-                            <td className="px-6 py-3.5 text-sm text-muted-foreground tabular-nums">{formatDate(item.date)}</td>
-                            <td className="px-6 py-3.5">
+                          <TableRow key={item.id}>
+                            <TableCell className="px-6 text-muted-foreground tabular-nums">{formatDate(item.date)}</TableCell>
+                            <TableCell className="px-6">
                               <p className="text-sm font-medium text-foreground tabular-nums">
                                 {item.invoice_number ||
                                   item.estimate_number ||
@@ -557,20 +556,20 @@ export function CustomerDetail() {
                               <p className="text-xs text-muted-foreground">
                                 {item.type}
                               </p>
-                            </td>
-                            <td className="px-6 py-3.5 text-sm font-medium text-right text-foreground tabular-nums">
+                            </TableCell>
+                            <TableCell className="px-6 font-medium text-right text-foreground tabular-nums">
                               {formatCurrency(item.amount)}
-                            </td>
-                            <td className="px-6 py-3.5 text-sm font-semibold text-right text-foreground tabular-nums">
+                            </TableCell>
+                            <TableCell className="px-6 font-semibold text-right text-foreground tabular-nums">
                               {formatCurrency(
                                 statements.slice(index).reduce((sum, s) => sum + Number(s.amount || 0), 0)
                               )}
-                            </td>
-                          </tr>
+                            </TableCell>
+                          </TableRow>
                         ))
                       )}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </CardContent>
               </Card>
             </div>

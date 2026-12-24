@@ -257,7 +257,7 @@ export function EstimatePreviewModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 backdrop-blur-xl animate-in fade-in duration-200 printable-preview-modal print:static print:inset-auto print:z-auto print:block print:bg-transparent print:backdrop-blur-none print:p-0 print:m-0 print:overflow-visible">
       <div className="w-full h-full flex flex-col md:flex-row overflow-hidden print:block print:h-auto print:overflow-visible">
         {/* Left Control Sidebar */}
-        <div className="w-full md:w-80 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col shadow-2xl z-10 shrink-0 print:hidden">
+        <div className="w-full md:w-80 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col z-10 shrink-0 print:hidden">
           <div className="p-5 border-b border-border flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-foreground">Estimate Preview</h2>
@@ -320,7 +320,7 @@ export function EstimatePreviewModal({
           <div className="flex-1 overflow-y-auto p-5 custom-scrollbar">
             {activeTab === "templates" && (
               <div className="space-y-3">
-                <p className="text-[10px] font-black uppercase tracking-wider text-muted-foreground mb-1">
+                <p className="text-xs font-medium text-muted-foreground mb-1">
                   Choose Quotation Design
                 </p>
                 {templates.map((tpl) => {
@@ -354,7 +354,7 @@ export function EstimatePreviewModal({
 
             {activeTab === "properties" && (
               <div className="space-y-4">
-                <p className="text-[10px] font-black uppercase tracking-wider text-muted-foreground mb-1">
+                <p className="text-xs font-medium text-muted-foreground mb-1">
                   Visible Elements
                 </p>
                 <div className="space-y-3 divide-y divide-border/40">

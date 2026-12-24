@@ -43,6 +43,7 @@ import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
+import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
@@ -486,33 +487,8 @@ export function CreditNotes() {
   };
 
   const renderStatusBadge = (status: string) => {
-    const s = String(status || "").toLowerCase();
-    switch (s) {
-      case "closed":
-        return (
-          <Badge variant="success" size="sm" className="gap-1">
-            <CheckCircle2 className="size-3" /> Closed
-          </Badge>
-        );
-      case "open":
-        return (
-          <Badge variant="info" size="sm">
-            Open
-          </Badge>
-        );
-      case "void":
-        return (
-          <Badge variant="destructive" size="sm">
-            Void
-          </Badge>
-        );
-      default:
-        return (
-          <Badge variant="secondary" size="sm">
-            Draft
-          </Badge>
-        );
-    }
+    const label = status ? String(status) : "Draft";
+    return <StatusDot tone={getDocumentStatusTone(label)} label={label} />;
   };
 
   const filters = ["All", "Draft", "Open", "Closed", "Void"];
@@ -1013,30 +989,30 @@ export function CreditNotes() {
             {selectedDetail.items && selectedDetail.items.length > 0 && (
               <div>
                 <h4 className="text-sm font-medium text-foreground mb-2.5">Item Details</h4>
-                <div className="border border-border rounded-lg overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-sm min-w-[560px]">
-                    <thead>
-                      <tr className="bg-muted/40 border-b border-border text-xs font-medium text-muted-foreground">
-                        <th className="p-3">Item / Service</th>
-                        <th className="p-3 text-center w-16">Qty</th>
-                        <th className="p-3 text-right w-32">Rate</th>
-                        <th className="p-3 text-right w-32">Total</th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                <div className="border border-border rounded-lg overflow-hidden">
+                  <Table className="min-w-[560px]">
+                    <TableHeader>
+                      <TableRow className="bg-muted/40 hover:bg-muted/40">
+                        <TableHead className="px-3">Item / Service</TableHead>
+                        <TableHead className="px-3 text-center w-16">Qty</TableHead>
+                        <TableHead className="px-3 text-right w-32">Rate</TableHead>
+                        <TableHead className="px-3 text-right w-32">Total</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {selectedDetail.items.map((item, index) => (
-                        <tr key={item.id || index} className="border-b border-border last:border-0">
-                          <td className="p-3">
+                        <TableRow key={item.id || index}>
+                          <TableCell className="px-3">
                             <span className="font-medium text-foreground">{item.itemName || item.description || "Item"}</span>
                             {item.description && <span className="block text-xs text-muted-foreground mt-0.5">{item.description}</span>}
-                          </td>
-                          <td className="p-3 text-center tabular-nums">{item.quantity}</td>
-                          <td className="p-3 text-right tabular-nums">{formatCurrency(item.rate)}</td>
-                          <td className="p-3 text-right tabular-nums font-medium">{formatCurrency(item.amount)}</td>
-                        </tr>
+                          </TableCell>
+                          <TableCell className="px-3 text-center tabular-nums">{item.quantity}</TableCell>
+                          <TableCell className="px-3 text-right tabular-nums">{formatCurrency(item.rate)}</TableCell>
+                          <TableCell className="px-3 text-right tabular-nums font-medium">{formatCurrency(item.amount)}</TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               </div>
             )}
@@ -1092,25 +1068,25 @@ export function CreditNotes() {
             {selectedDetail.applications && selectedDetail.applications.length > 0 && (
               <div>
                 <h4 className="text-sm font-medium text-foreground mb-2.5">Applied to Invoices</h4>
-                <div className="border border-border rounded-lg overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-sm min-w-[500px]">
-                    <thead>
-                      <tr className="bg-muted/40 border-b border-border text-xs font-medium text-muted-foreground">
-                        <th className="p-3">Invoice Number</th>
-                        <th className="p-3">Applied Date</th>
-                        <th className="p-3 text-right">Amount Applied</th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                <div className="border border-border rounded-lg overflow-hidden">
+                  <Table className="min-w-[500px]">
+                    <TableHeader>
+                      <TableRow className="bg-muted/40 hover:bg-muted/40">
+                        <TableHead className="px-3">Invoice Number</TableHead>
+                        <TableHead className="px-3">Applied Date</TableHead>
+                        <TableHead className="px-3 text-right">Amount Applied</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {selectedDetail.applications.map((application) => (
-                        <tr key={application.id} className="border-b border-border last:border-0">
-                          <td className="p-3 font-medium tabular-nums">{application.invoiceNumber || "Invoice"}</td>
-                          <td className="p-3 text-muted-foreground tabular-nums">{formatDate(application.appliedAt)}</td>
-                          <td className="p-3 text-right font-medium tabular-nums text-success">{formatCurrency(application.amountApplied)}</td>
-                        </tr>
+                        <TableRow key={application.id}>
+                          <TableCell className="px-3 font-medium tabular-nums">{application.invoiceNumber || "Invoice"}</TableCell>
+                          <TableCell className="px-3 text-muted-foreground tabular-nums">{formatDate(application.appliedAt)}</TableCell>
+                          <TableCell className="px-3 text-right font-medium tabular-nums text-success">{formatCurrency(application.amountApplied)}</TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               </div>
             )}

@@ -156,7 +156,7 @@ export function CustomFieldRenderer({
             </View>
             <Text style={[styles.title, { color: colors.foreground }]}>{title}</Text>
           </View>
-          <Badge variant="outline">{fields.length}</Badge>
+          <Badge variant="secondary">{fields.length}</Badge>
         </View>
       )}
 

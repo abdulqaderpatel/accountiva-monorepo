@@ -374,7 +374,7 @@ export function CustomFieldsTab() {
               {/* Entity Badges */}
               <View style={styles.entitiesWrap}>
                 {(field.entities || []).map((ent) => (
-                  <Badge key={ent} variant="outline">
+                  <Badge key={ent} variant="secondary">
                     {ent.charAt(0).toUpperCase() + ent.slice(1).replace('_', ' ')}
                   </Badge>
                 ))}

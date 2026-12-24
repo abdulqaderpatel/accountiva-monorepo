@@ -39,53 +39,46 @@ export function AccessRestricted({ moduleName }: AccessRestrictedProps) {
       {/* Icon */}
       <div className="flex flex-col items-center">
         <div className="relative">
-          <div className="w-20 h-20 rounded-3xl bg-muted/50 flex items-center justify-center border border-border/50 shadow-sm">
-            <ShieldAlert className="w-10 h-10 text-muted-foreground/40" />
+          <div className="size-16 rounded-xl bg-muted flex items-center justify-center border border-border">
+            <ShieldAlert className="size-8 text-muted-foreground" />
           </div>
-          <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-lg bg-destructive flex items-center justify-center shadow-lg border-2 border-background">
-            <Lock className="w-3.5 h-3.5 text-white" />
+          <div className="absolute -bottom-1 -right-1 size-6 rounded-md bg-destructive flex items-center justify-center border-2 border-background">
+            <Lock className="size-3 text-destructive-foreground" />
           </div>
         </div>
       </div>
 
       {/* Header Content */}
-      <div className="text-center space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+      <div className="text-center space-y-1.5">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Access Restricted
         </h1>
-        <p className="text-xs text-muted-foreground max-w-md mx-auto">
+        <p className="text-sm text-muted-foreground max-w-md mx-auto">
           You don&apos;t have the necessary permissions to view {displayModuleName}.
         </p>
       </div>
 
       {/* Information Card */}
-      <div className="bg-card border border-border/50 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 text-left">
-        <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
+      <div className="bg-card border border-border rounded-lg p-6 space-y-4 text-left">
+        <p className="text-sm text-foreground leading-relaxed">
           Your current staff role does not include permission to view or manage this area.
         </p>
 
-        <div className="pt-4 border-t border-border/50">
-          <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">
+        <div className="pt-4 border-t border-border">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             If you require access to this feature, please contact your organization{" "}
-            <span className="text-foreground font-bold">Owner</span> or an administrator to update your staff permissions.
+            <span className="text-foreground font-medium">Owner</span> or an administrator to update your staff permissions.
           </p>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="flex flex-col sm:flex-row items-center gap-3 justify-center pt-2">
-        <Button
-          onClick={goBack}
-          variant="outline"
-          className="h-10 px-5 rounded-xl font-bold uppercase tracking-wider text-[11px] gap-2 border-border/60 hover:bg-muted min-w-[130px] cursor-pointer"
-        >
+      <div className="flex flex-col sm:flex-row items-center gap-2.5 justify-center pt-1">
+        <Button onClick={goBack} variant="outline" size="sm" className="min-w-[130px]">
           <ArrowLeft className="size-3.5" />
           <span>Go Back</span>
         </Button>
-        <Button
-          onClick={() => navigate({ to: "/dashboard" })}
-          className="h-10 px-5 rounded-xl font-bold uppercase tracking-wider text-[11px] gap-2 min-w-[130px] cursor-pointer"
-        >
+        <Button onClick={() => navigate({ to: "/dashboard" })} size="sm" className="min-w-[130px]">
           <LayoutDashboard className="size-3.5" />
           <span>Dashboard</span>
         </Button>

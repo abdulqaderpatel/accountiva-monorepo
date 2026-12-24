@@ -136,7 +136,7 @@ export function VendorDetailModal({
                     </Text>
                   ) : null}
                   <View style={{ marginTop: 6, alignSelf: 'flex-start' }}>
-                    <Badge variant={safeGst ? 'warning' : 'outline'}>
+                    <Badge variant={safeGst ? 'warning' : 'secondary'}>
                       {safeGst ? 'GST Registered' : 'Regular Vendor'}
                     </Badge>
                   </View>

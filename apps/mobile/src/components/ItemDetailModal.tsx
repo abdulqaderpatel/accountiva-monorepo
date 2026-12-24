@@ -108,7 +108,7 @@ export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: I
                     </Text>
                   ) : null}
                   <View style={{ marginTop: 6, alignSelf: 'flex-start' }}>
-                    <Badge variant={isProduct ? 'default' : 'outline'}>
+                    <Badge variant={isProduct ? 'default' : 'secondary'}>
                       {item.type || 'Product'}
                     </Badge>
                   </View>

@@ -32,7 +32,7 @@ export function BrandingTab() {
             <Text style={[styles.orgSub, { color: colors.mutedForeground }]}>
               Base Currency: {currentOrg?.currency || 'INR'}
             </Text>
-            <Badge variant="outline" style={{ marginTop: 6, alignSelf: 'flex-start' }}>
+            <Badge variant="secondary" style={{ marginTop: 6, alignSelf: 'flex-start' }}>
               Active Workspace
             </Badge>
           </View>

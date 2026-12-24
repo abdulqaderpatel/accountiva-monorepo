@@ -321,7 +321,7 @@ export function CustomerDetailModal({
                     </Text>
                   ) : null}
                   <View style={{ marginTop: 6, alignSelf: 'flex-start' }}>
-                    <Badge variant={safeStatus === 'Active' || safeStatus === 'GST Registered' ? 'success' : 'outline'}>
+                    <Badge variant={safeStatus === 'Active' || safeStatus === 'GST Registered' ? 'success' : 'secondary'}>
                       {safeStatus}
                     </Badge>
                   </View>
@@ -617,7 +617,7 @@ export function CustomerDetailModal({
                         <View style={styles.statementRow}>
                           <View style={{ flex: 1 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                              <Badge variant={tx.type === 'Invoice' ? 'default' : 'outline'}>{tx.type}</Badge>
+                              <Badge variant={tx.type === 'Invoice' ? 'default' : 'secondary'}>{tx.type}</Badge>
                               <Text style={[styles.invNumber, { color: colors.foreground }]}>{tx.reference}</Text>
                             </View>
                             <Text style={[styles.invDate, { color: colors.mutedForeground }]}>{tx.date}</Text>

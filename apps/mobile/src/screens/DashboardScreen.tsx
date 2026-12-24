@@ -18,7 +18,7 @@ import {
 import { useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { Card } from '../components/ui/Card';
-import { Badge } from '../components/ui/Badge';
+import { StatusDot, getStatusTone } from '../components/ui/StatusDot';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Skeleton } from '../components/ui/Skeleton';
 import { formatCurrency, isFeatureEnabled } from '@accountiva/shared';
@@ -472,7 +472,7 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
                     >
                       {formatCurrency(inv.amount, currency)}
                     </Text>
-                    <Badge variant={variant}>{inv.status}</Badge>
+                    <StatusDot label={inv.status} tone={getStatusTone(inv.status)} />
                   </View>
                 </TouchableOpacity>
               );

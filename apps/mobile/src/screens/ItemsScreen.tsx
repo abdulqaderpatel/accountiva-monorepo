@@ -229,7 +229,7 @@ export function ItemsScreen({ onNavigate }: ItemsScreenProps) {
                 </View>
 
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                  <Badge variant={item.type === 'Product' ? 'default' : 'outline'}>
+                  <Badge variant={item.type === 'Product' ? 'default' : 'secondary'}>
                     {item.type}
                   </Badge>
                   {item.stockOnHand !== null && item.stockOnHand !== undefined ? (

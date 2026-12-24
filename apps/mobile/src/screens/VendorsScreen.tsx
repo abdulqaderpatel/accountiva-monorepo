@@ -220,7 +220,7 @@ export function VendorsScreen({ onNavigate, onSelectVendorForBill }: VendorsScre
                     </View>
                   </View>
 
-                  <Badge variant={gst ? 'warning' : 'outline'}>
+                  <Badge variant={gst ? 'warning' : 'secondary'}>
                     {gst ? 'GST' : 'Regular'}
                   </Badge>
                 </View>

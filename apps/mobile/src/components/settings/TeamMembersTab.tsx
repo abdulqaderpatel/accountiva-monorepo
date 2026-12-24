@@ -293,7 +293,7 @@ export function TeamMembersTab() {
                   </View>
 
                   <View style={styles.memberRight}>
-                    <Badge variant={isOwner ? 'default' : 'outline'}>
+                    <Badge variant={isOwner ? 'default' : 'secondary'}>
                       {m.role.charAt(0).toUpperCase() + m.role.slice(1)}
                     </Badge>
 

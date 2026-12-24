@@ -145,7 +145,7 @@ export function ExpenseDetailModal({
                     {formatCurrency(rawAmount, currency)}
                   </Text>
                 </View>
-                <Badge variant="outline">{category}</Badge>
+                <Badge variant="secondary">{category}</Badge>
               </View>
 
               <View style={[styles.divider, { backgroundColor: colors.border }]} />

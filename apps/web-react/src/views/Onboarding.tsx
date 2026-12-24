@@ -126,15 +126,15 @@ export function Onboarding() {
       {/* Top Header */}
       <div className="w-full max-w-2xl flex items-center justify-between mb-8">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-black text-sm shadow-xs">
+          <div className="w-8 h-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
             A
           </div>
-          <span className="font-display font-bold text-base tracking-tight text-foreground">
+          <span className="font-semibold text-base tracking-tight text-foreground">
             Accountiva
           </span>
         </div>
 
-        <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+        <Button variant="ghost" size="sm" onClick={handleSignOut}>
           <LogOut className="size-3.5" />
           <span>Sign Out</span>
         </Button>
@@ -142,12 +142,12 @@ export function Onboarding() {
 
       {/* Main Choice Card */}
       {step === "choice" && (
-        <Card className="w-full max-w-xl border-border/80 bg-card shadow-xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+        <Card className="w-full max-w-xl border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
           <div className="text-center space-y-1">
-            <h1 className="text-2xl font-bold font-display tracking-tight text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Setup Your Workspace
             </h1>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Welcome{user?.name ? `, ${user.name}` : ""}! Choose how you would like to get started with Accountiva.
             </p>
           </div>
@@ -156,36 +156,36 @@ export function Onboarding() {
             {/* Create New Org Option */}
             <button
               onClick={() => setStep("create")}
-              className="flex flex-col items-start p-5 rounded-2xl border border-border/80 bg-muted/20 hover:border-primary hover:bg-primary/5 transition-all text-left group cursor-pointer"
+              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring transition-colors text-left group cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-foreground mb-4">
+              <div className="size-10 rounded-md bg-muted flex items-center justify-center text-foreground mb-4">
                 <Building2 className="size-5" />
               </div>
-              <h3 className="text-sm font-bold text-foreground">Create New Workspace</h3>
+              <h3 className="text-sm font-semibold text-foreground">Create New Workspace</h3>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                 Establish a new company organization for invoicing, tax filing, and bookkeeping.
               </p>
-              <div className="flex items-center gap-1 text-xs font-semibold text-primary mt-4 group-hover:translate-x-1 transition-transform">
+              <div className="flex items-center gap-1 text-xs font-medium text-foreground mt-4">
                 <span>Configure details</span>
-                <ArrowRight className="size-3.5" />
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </button>
 
             {/* Join via Invite Option */}
             <button
               onClick={() => setStep("join")}
-              className="flex flex-col items-start p-5 rounded-2xl border border-border/80 bg-muted/20 hover:border-primary hover:bg-primary/5 transition-all text-left group cursor-pointer"
+              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring transition-colors text-left group cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl bg-accent/40 border border-border flex items-center justify-center text-foreground mb-4 group-hover:scale-110 transition-transform">
+              <div className="size-10 rounded-md bg-muted flex items-center justify-center text-foreground mb-4">
                 <UserPlus className="size-5" />
               </div>
-              <h3 className="text-sm font-bold text-foreground">Join with Invitation</h3>
+              <h3 className="text-sm font-semibold text-foreground">Join with Invitation</h3>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                 Have an invitation token or email link from an existing workspace owner?
               </p>
-              <div className="flex items-center gap-1 text-xs font-semibold text-muted-foreground group-hover:text-foreground mt-4 group-hover:translate-x-1 transition-transform">
+              <div className="flex items-center gap-1 text-xs font-medium text-muted-foreground group-hover:text-foreground mt-4">
                 <span>Enter code</span>
-                <ArrowRight className="size-3.5" />
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </button>
           </div>
@@ -194,31 +194,31 @@ export function Onboarding() {
 
       {/* Create Organization Form */}
       {step === "create" && (
-        <Card className="w-full max-w-2xl border-border/80 bg-card shadow-xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
-          <div className="flex items-center justify-between pb-3 border-b border-border/60">
+        <Card className="w-full max-w-2xl border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
             <button
               onClick={() => setStep("choice")}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <ChevronLeft className="size-4" />
               <span>Back</span>
             </button>
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              Step 1 of 1: Organization Details
+            <span className="text-xs font-medium text-muted-foreground">
+              Organization Details
             </span>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold font-display tracking-tight text-foreground">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
               Company Registration
             </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Enter your legal corporate entity information for invoicing headers and compliance.
             </p>
           </div>
 
           <form onSubmit={handleCreateOrg} className="space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="orgName">Organization / Legal Business Name *</Label>
               <Input
                 id="orgName"
@@ -226,12 +226,11 @@ export function Onboarding() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="text-xs"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgCurrency">Base Billing Currency</Label>
                 <Select
                   value={currency}
@@ -243,11 +242,10 @@ export function Onboarding() {
                     { id: "GBP", name: "GBP (£ - British Pound)" },
                     { id: "AED", name: "AED (د.إ - UAE Dirham)" },
                   ]}
-                  className="text-xs"
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgCountry">Country / Region</Label>
                 <CountrySelect
                   value={country}
@@ -256,11 +254,10 @@ export function Onboarding() {
                     setCountry(c.name);
                     setCurrency(c.currency);
                   }}
-                  className="text-xs"
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgGstin">GSTIN (Optional)</Label>
                 <Input
                   id="orgGstin"
@@ -268,11 +265,11 @@ export function Onboarding() {
                   value={gstin}
                   onChange={(e) => handleGstinChange(e.target.value)}
                   maxLength={15}
-                  className="text-xs font-mono uppercase"
+                  className="uppercase tabular-nums"
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgPan">PAN (Optional)</Label>
                 <Input
                   id="orgPan"
@@ -280,33 +277,31 @@ export function Onboarding() {
                   value={pan}
                   onChange={(e) => setPan(e.target.value.toUpperCase())}
                   maxLength={10}
-                  className="text-xs font-mono uppercase"
+                  className="uppercase tabular-nums"
                 />
               </div>
 
-              <div className="space-y-1.5 sm:col-span-2">
+              <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="orgAddress">Business Street Address</Label>
                 <Input
                   id="orgAddress"
                   placeholder="Suite 400, Financial Tech Park"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="text-xs"
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgCity">City</Label>
                 <Input
                   id="orgCity"
                   placeholder="Mumbai"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="text-xs"
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="orgPostalCode">PIN / Postal Code</Label>
                 <Input
                   id="orgPostalCode"
@@ -314,16 +309,16 @@ export function Onboarding() {
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
                   maxLength={6}
-                  className="text-xs font-mono"
+                  className="tabular-nums"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/60">
+            <div className="flex items-center justify-end gap-2 pt-4 border-t border-border">
               <Button type="button" variant="outline" size="sm" onClick={() => setStep("choice")}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" loading={loading} className="gap-2 font-bold shadow-xs">
+              <Button type="submit" size="sm" loading={loading}>
                 <span>{loading ? "Creating..." : "Launch Organization"}</span>
                 {!loading && <ArrowRight className="size-3.5" />}
               </Button>
@@ -334,31 +329,31 @@ export function Onboarding() {
 
       {/* Join with Invite Form */}
       {step === "join" && (
-        <Card className="w-full max-w-lg border-border/80 bg-card shadow-xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
-          <div className="flex items-center justify-between pb-3 border-b border-border/60">
+        <Card className="w-full max-w-lg border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
             <button
               onClick={() => setStep("choice")}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <ChevronLeft className="size-4" />
               <span>Back</span>
             </button>
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            <span className="text-xs font-medium text-muted-foreground">
               Invitation Code
             </span>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold font-display tracking-tight text-foreground">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
               Accept Team Invitation
             </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Paste the invite link or security token from your administrator.
             </p>
           </div>
 
           <form onSubmit={handleJoinInvite} className="space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="inviteToken">Invitation Token or URL *</Label>
               <Input
                 id="inviteToken"
@@ -366,16 +361,15 @@ export function Onboarding() {
                 value={inviteToken}
                 onChange={(e) => setInviteToken(e.target.value)}
                 required
-                className="text-xs font-mono"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex items-center justify-end gap-2 pt-2">
               <Button type="button" variant="outline" size="sm" onClick={() => setStep("choice")}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" className="gap-2 font-bold shadow-xs">
-                <span>Verify & Join</span>
+              <Button type="submit" size="sm">
+                <span>Verify &amp; Join</span>
                 <ArrowRight className="size-3.5" />
               </Button>
             </div>

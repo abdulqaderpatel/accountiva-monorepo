@@ -45,6 +45,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
+import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
@@ -442,39 +443,8 @@ export function Estimates() {
   };
 
   const renderStatusBadge = (status: string) => {
-    const s = String(status || "").toLowerCase();
-    switch (s) {
-      case "accepted":
-        return (
-          <Badge variant="success" size="sm">
-            <CheckCircle2 className="size-3" /> Accepted
-          </Badge>
-        );
-      case "sent":
-        return (
-          <Badge variant="info" size="sm">
-            <Clock className="size-3" /> Sent
-          </Badge>
-        );
-      case "invoiced":
-        return (
-          <Badge variant="default" size="sm">
-            <FileText className="size-3" /> Invoiced
-          </Badge>
-        );
-      case "declined":
-        return (
-          <Badge variant="danger" size="sm">
-            Declined
-          </Badge>
-        );
-      default:
-        return (
-          <Badge variant="secondary" size="sm">
-            Draft
-          </Badge>
-        );
-    }
+    const label = status ? String(status) : "Draft";
+    return <StatusDot tone={getDocumentStatusTone(label)} label={label} />;
   };
 
   const filters = ["All", "Draft", "Sent", "Accepted", "Declined", "Invoiced"];
@@ -648,8 +618,8 @@ export function Estimates() {
               ) : paginatedEstimates.length === 0 ? (
                 <TableEmpty colSpan={7}>
                   <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-8">
-                    <div className="size-14 rounded-2xl bg-muted/60 flex items-center justify-center">
-                      <Calculator className="size-7 text-muted-foreground/40" />
+                    <div className="size-12 rounded-lg bg-muted/60 flex items-center justify-center">
+                      <Calculator className="size-6 text-muted-foreground/60" />
                     </div>
                     <div className="space-y-1 text-center">
                       <h3 className="text-sm font-bold text-foreground">No estimates found</h3>
@@ -737,7 +707,7 @@ export function Estimates() {
                                 <MoreHorizontal className="size-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48 rounded-xl p-1 shadow-xl">
+                            <DropdownMenuContent align="end" className="w-48">
                               <DropdownMenuItem
                                 onClick={(e) => handleToggleBookmark(est, e)}
                                 className="cursor-pointer gap-2 text-xs font-medium"

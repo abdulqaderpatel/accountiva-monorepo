@@ -160,40 +160,40 @@ export function AcceptInvitation() {
         {/* Success / Accept State */}
         {!loading && !error && invitation && (
           <>
-            <CardHeader className="pb-4 text-center bg-muted/30 border-b border-border/50">
-              <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center mx-auto mb-3 text-foreground">
+            <CardHeader className="pb-4 text-center border-b border-border">
+              <div className="size-12 bg-muted rounded-lg flex items-center justify-center mx-auto mb-3 text-foreground">
                 <Building2 className="size-6" />
               </div>
-              <CardTitle className="text-xl font-bold tracking-tight">Organization Invitation</CardTitle>
-              <CardDescription className="text-xs">
-                You've been invited to join{" "}
-                <span className="text-foreground font-bold">{invitation.organizations.name}</span>
+              <CardTitle className="text-xl font-semibold tracking-tight">Organization Invitation</CardTitle>
+              <CardDescription className="text-sm">
+                You&apos;ve been invited to join{" "}
+                <span className="text-foreground font-medium">{invitation.organizations.name}</span>
               </CardDescription>
             </CardHeader>
 
             <CardContent className="pt-6 space-y-4">
-              <div className="p-4 rounded-xl bg-muted/20 border border-border/50 space-y-3">
+              <div className="p-4 rounded-lg bg-muted/40 border border-border space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-card border border-border">
-                    <Shield className="w-4 h-4 text-primary" />
+                  <div className="p-2 rounded-md bg-background border border-border text-foreground">
+                    <Shield className="size-4" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Assigned Role
                     </span>
-                    <span className="text-xs font-bold capitalize">{invitation.role}</span>
+                    <span className="text-sm font-medium capitalize">{invitation.role}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-card border border-border">
-                    <LogIn className="w-4 h-4 text-primary" />
+                  <div className="p-2 rounded-md bg-background border border-border text-foreground">
+                    <LogIn className="size-4" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Invited Email
                     </span>
-                    <span className="text-xs font-bold">{invitation.email}</span>
+                    <span className="text-sm font-medium">{invitation.email}</span>
                   </div>
                 </div>
               </div>
@@ -201,38 +201,34 @@ export function AcceptInvitation() {
               {/* Account Mismatch Warning */}
               {isWrongAccount && (
                 <div className="p-3.5 rounded-lg bg-destructive/12 space-y-1">
-                  <p className="text-xs text-destructive font-bold flex items-center gap-1.5 uppercase tracking-tight">
-                    <UserCircle className="w-3.5 h-3.5" />
-                    Account Mismatch
+                  <p className="text-xs text-destructive font-semibold flex items-center gap-1.5">
+                    <UserCircle className="size-3.5" />
+                    Account mismatch
                   </p>
-                  <p className="text-[11px] text-destructive/90 leading-relaxed">
-                    You are logged in as <span className="font-bold">{user?.email}</span>. Please switch to{" "}
-                    <span className="font-bold underline">{invitation.email}</span> to accept this invitation.
+                  <p className="text-xs text-destructive leading-relaxed">
+                    You are logged in as <span className="font-medium">{user?.email}</span>. Please switch to{" "}
+                    <span className="font-medium underline">{invitation.email}</span> to accept this invitation.
                   </p>
                 </div>
               )}
             </CardContent>
 
-            <CardFooter className="flex flex-col gap-3 pb-6">
+            <CardFooter className="flex flex-col gap-2.5 pb-6">
               {isAuthenticated ? (
                 <>
                   <Button
                     onClick={handleAccept}
+                    loading={accepting}
                     disabled={accepting || isWrongAccount}
-                    className="w-full h-10 rounded-xl font-bold text-xs group"
+                    className="w-full"
                   >
-                    {accepting && <Spinner size="sm" className="mr-2" />}
-                    <span>Accept & Join Organization</span>
-                    {!accepting && <ArrowRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />}
+                    <span>Accept &amp; Join Organization</span>
+                    {!accepting && <ArrowRight className="size-4" />}
                   </Button>
 
                   {isWrongAccount && (
-                    <Button
-                      variant="outline"
-                      onClick={handleSwitchAccount}
-                      className="w-full h-10 rounded-xl text-xs font-bold"
-                    >
-                      Sign Out & Switch Account
+                    <Button variant="outline" onClick={handleSwitchAccount} className="w-full">
+                      Sign Out &amp; Switch Account
                     </Button>
                   )}
                 </>
@@ -245,11 +241,11 @@ export function AcceptInvitation() {
                         search: { email: invitation.email, redirect: `/invite/${token}` } as any,
                       })
                     }
-                    className="w-full h-10 rounded-xl font-bold text-xs group"
+                    className="w-full"
                   >
-                    <UserPlus className="w-3.5 h-3.5 mr-2" />
-                    Create Account & Accept
-                    <ArrowRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
+                    <UserPlus className="size-4" />
+                    Create Account &amp; Accept
+                    <ArrowRight className="size-4" />
                   </Button>
 
                   <Button
@@ -260,12 +256,12 @@ export function AcceptInvitation() {
                         search: { email: invitation.email, redirect: `/invite/${token}` } as any,
                       })
                     }
-                    className="w-full h-10 rounded-xl text-xs font-bold"
+                    className="w-full"
                   >
-                    <LogIn className="w-3.5 h-3.5 mr-2" />
+                    <LogIn className="size-4" />
                     Sign In Instead
                   </Button>
-                  <p className="text-[11px] text-muted-foreground text-center">
+                  <p className="text-xs text-muted-foreground text-center">
                     Use the invited email above so we can match your account.
                   </p>
                 </>

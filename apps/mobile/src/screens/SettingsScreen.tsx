@@ -150,7 +150,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
                 <Text style={[styles.orgName, { color: colors.foreground }]} numberOfLines={1}>
                   {currentOrg?.name || 'Default Workspace'}
                 </Text>
-                <Badge variant="outline">{currentOrg?.role || 'Member'}</Badge>
+                <Badge variant="secondary">{currentOrg?.role || 'Member'}</Badge>
               </View>
               <Text style={[styles.orgCurrency, { color: colors.mutedForeground }]}>
                 Base Currency: {currentOrg?.currency || 'INR'}
@@ -238,7 +238,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
                 </Text>
               </View>
             </View>
-            <Badge variant="outline">Active</Badge>
+            <Badge variant="success">Active</Badge>
           </View>
         </Card>
 

@@ -308,7 +308,7 @@ export function OrganizationBrandingSettings() {
                 >
                   {removeSmall ? (
                     <div className="flex flex-col items-center gap-1.5 py-3">
-                      <div className="size-10 rounded-md bg-destructive/10 text-destructive flex items-center justify-center border border-destructive/20">
+                      <div className="size-10 rounded-md bg-destructive/12 text-destructive flex items-center justify-center">
                         <Trash2 className="size-5" />
                       </div>
                       <p className="text-sm font-medium text-destructive">Marked for removal</p>
@@ -332,7 +332,7 @@ export function OrganizationBrandingSettings() {
                         )}
                       </div>
                       {smallFile && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/10 text-warning border border-warning/25">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
                           <Crown className="size-3" />
                           Pending save
                         </span>
@@ -451,7 +451,7 @@ export function OrganizationBrandingSettings() {
                 >
                   {removeLarge ? (
                     <div className="flex flex-col items-center gap-1.5 py-3">
-                      <div className="size-10 rounded-md bg-destructive/10 text-destructive flex items-center justify-center border border-destructive/20">
+                      <div className="size-10 rounded-md bg-destructive/12 text-destructive flex items-center justify-center">
                         <Trash2 className="size-5" />
                       </div>
                       <p className="text-sm font-medium text-destructive">Marked for removal</p>
@@ -475,7 +475,7 @@ export function OrganizationBrandingSettings() {
                         )}
                       </div>
                       {largeFile && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/10 text-warning border border-warning/25">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
                           <Crown className="size-3" />
                           Pending save
                         </span>

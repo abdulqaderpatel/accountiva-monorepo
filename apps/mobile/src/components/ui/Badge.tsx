@@ -22,27 +22,22 @@ export function Badge({ children, variant = 'default', style }: BadgeProps) {
     case 'success':
       bg = colors.successBg;
       text = colors.success;
-      border = colors.successBorder;
       break;
     case 'warning':
       bg = colors.warningBg;
       text = colors.warning;
-      border = colors.warningBorder;
       break;
     case 'info':
       bg = colors.infoBg;
       text = colors.info;
-      border = colors.infoBorder;
       break;
     case 'destructive':
       bg = colors.destructiveBg;
       text = colors.destructive;
-      border = colors.destructiveBorder;
       break;
     case 'outline':
-      bg = 'transparent';
-      text = colors.foreground;
-      border = colors.border;
+      bg = colors.secondary;
+      text = colors.secondaryForeground;
       break;
   }
 
@@ -56,9 +51,9 @@ export function Badge({ children, variant = 'default', style }: BadgeProps) {
 const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
     borderRadius: 6,
-    borderWidth: 1,
+    borderWidth: 0,
     alignSelf: 'flex-start',
   },
   text: {

@@ -161,8 +161,8 @@ export function AcceptInvitation() {
         {!loading && !error && invitation && (
           <>
             <CardHeader className="pb-4 text-center bg-muted/30 border-b border-border/50">
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-primary/20">
-                <Building2 className="w-7 h-7 text-primary" />
+              <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center mx-auto mb-3 text-foreground">
+                <Building2 className="size-6" />
               </div>
               <CardTitle className="text-xl font-bold tracking-tight">Organization Invitation</CardTitle>
               <CardDescription className="text-xs">
@@ -200,7 +200,7 @@ export function AcceptInvitation() {
 
               {/* Account Mismatch Warning */}
               {isWrongAccount && (
-                <div className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/20 space-y-1">
+                <div className="p-3.5 rounded-lg bg-destructive/12 space-y-1">
                   <p className="text-xs text-destructive font-bold flex items-center gap-1.5 uppercase tracking-tight">
                     <UserCircle className="w-3.5 h-3.5" />
                     Account Mismatch

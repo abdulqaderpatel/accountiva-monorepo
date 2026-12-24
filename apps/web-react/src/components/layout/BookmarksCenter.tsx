@@ -151,28 +151,28 @@ export function BookmarksCenter() {
         return {
           label: "Invoice",
           icon: FileText,
-          bgClass: "bg-info/10 text-info border-info/25",
-          badgeClass: "bg-info/10 text-info border-info/25",
+          bgClass: "bg-info/12 text-info border-transparent",
+          badgeClass: "bg-info/12 text-info border-transparent",
         };
       case "expense":
         return {
           label: "Expense",
           icon: Receipt,
-          bgClass: "bg-destructive/10 text-destructive border-destructive/25",
-          badgeClass: "bg-destructive/10 text-destructive border-destructive/25",
+          bgClass: "bg-destructive/12 text-destructive border-transparent",
+          badgeClass: "bg-destructive/12 text-destructive border-transparent",
         };
       case "bill":
         return {
           label: "Bill",
           icon: FileText,
-          bgClass: "bg-warning/10 text-warning border-warning/25",
-          badgeClass: "bg-warning/10 text-warning border-warning/25",
+          bgClass: "bg-warning/12 text-warning border-transparent",
+          badgeClass: "bg-warning/12 text-warning border-transparent",
         };
       case "estimate":
         return {
           label: "Estimate",
           icon: Calculator,
-          bgClass: "bg-muted text-foreground border-border",
+          bgClass: "bg-muted text-foreground border-transparent",
           badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       case "customer":
@@ -180,29 +180,29 @@ export function BookmarksCenter() {
         return {
           label: type === "customer" ? "Customer" : "Vendor",
           icon: Users,
-          bgClass: "bg-success/10 text-success border-success/25",
-          badgeClass: "bg-success/10 text-success border-success/25",
+          bgClass: "bg-success/12 text-success border-transparent",
+          badgeClass: "bg-success/12 text-success border-transparent",
         };
       case "journal":
         return {
           label: "Journal",
           icon: BookOpen,
-          bgClass: "bg-muted text-foreground border-border",
+          bgClass: "bg-muted text-foreground border-transparent",
           badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       case "report":
         return {
           label: "Report",
           icon: BarChart3,
-          bgClass: "bg-muted text-foreground border-border",
+          bgClass: "bg-muted text-foreground border-transparent",
           badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
       default:
         return {
           label: "Item",
           icon: Package,
-          bgClass: "bg-muted text-muted-foreground border-border",
-          badgeClass: "bg-muted text-muted-foreground border-border",
+          bgClass: "bg-muted text-muted-foreground border-transparent",
+          badgeClass: "bg-secondary text-secondary-foreground border-transparent",
         };
     }
   };
@@ -210,16 +210,16 @@ export function BookmarksCenter() {
   const getStatusBadgeClass = (status: string) => {
     const s = (status || "").toLowerCase();
     if (s === "paid" || s === "approved" || s === "completed") {
-      return "bg-success/10 text-success border-success/25";
+      return "bg-success/12 text-success border-transparent";
     }
     if (s === "draft") {
       return "bg-secondary text-secondary-foreground border-transparent";
     }
     if (s === "outstanding" || s === "pending" || s === "open" || s === "sent") {
-      return "bg-warning/10 text-warning border-warning/25";
+      return "bg-warning/12 text-warning border-transparent";
     }
     if (s === "overdue" || s === "cancelled" || s === "void") {
-      return "bg-destructive/10 text-destructive border-destructive/25";
+      return "bg-destructive/12 text-destructive border-transparent";
     }
     return "bg-secondary text-secondary-foreground border-transparent";
   };

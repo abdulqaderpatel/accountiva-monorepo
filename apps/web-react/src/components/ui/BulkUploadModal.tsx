@@ -344,12 +344,12 @@ export function BulkUploadModal({
               <span className="px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border tabular-nums">
                 {parseResult?.totalRows} Rows
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-success/10 text-success font-medium border border-success/25 flex items-center gap-1 tabular-nums">
+              <span className="px-2 py-0.5 rounded-md bg-success/12 text-success font-medium flex items-center gap-1 tabular-nums">
                 <CheckCircle2 className="size-3" />
                 {parseResult?.validRows} Valid
               </span>
               {(parseResult?.invalidRows || 0) > 0 && (
-                <span className="px-2 py-0.5 rounded-md bg-destructive/10 text-destructive font-medium border border-destructive/25 flex items-center gap-1 tabular-nums">
+                <span className="px-2 py-0.5 rounded-md bg-destructive/12 text-destructive font-medium flex items-center gap-1 tabular-nums">
                   <AlertCircle className="size-3" />
                   {parseResult?.invalidRows} Errors
                 </span>
@@ -487,7 +487,7 @@ export function BulkUploadModal({
       {/* STEP 3: Results Summary Screen */}
       {step === 3 && (
         <div className="space-y-6 text-center py-4">
-          <div className="size-14 rounded-full bg-success/10 text-success border border-success/25 mx-auto flex items-center justify-center">
+          <div className="size-14 rounded-full bg-success/12 text-success mx-auto flex items-center justify-center">
             <CheckCircle2 className="size-7" />
           </div>
 

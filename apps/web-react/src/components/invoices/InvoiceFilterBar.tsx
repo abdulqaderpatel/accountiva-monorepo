@@ -125,16 +125,16 @@ export function InvoiceFilterBar({
   const getStatusBadgeClass = (status?: string | null) => {
     switch (status) {
       case "Paid":
-        return "bg-success/10 text-success border-success/25";
+        return "bg-success/12 text-success border-transparent";
       case "Due":
       case "Outstanding":
-        return "bg-warning/10 text-warning border-warning/25";
+        return "bg-warning/12 text-warning border-transparent";
       case "Overdue":
-        return "bg-destructive/10 text-destructive border-destructive/25";
+        return "bg-destructive/12 text-destructive border-transparent";
       case "Draft":
         return "bg-secondary text-secondary-foreground border-transparent";
       default:
-        return "bg-secondary text-secondary-foreground";
+        return "bg-secondary text-secondary-foreground border-transparent";
     }
   };
 
@@ -414,7 +414,7 @@ export function InvoiceFilterBar({
           variant="outline"
           size="sm"
           onClick={() => setIsSaveModalOpen(true)}
-          className="h-8 text-xs px-2.5 gap-1.5 cursor-pointer font-medium text-primary hover:text-primary border-primary/30 hover:border-primary/60 bg-primary/5 hover:bg-primary/10 shrink-0"
+          className="h-8 text-xs px-2.5 gap-1.5 cursor-pointer font-medium shrink-0"
         >
           <PlusCircle className="size-3.5" />
           <span>Save View</span>

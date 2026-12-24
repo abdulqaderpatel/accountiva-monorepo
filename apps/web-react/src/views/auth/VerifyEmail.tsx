@@ -68,7 +68,7 @@ export default function VerifyEmail() {
       <Card className="w-full max-w-md shrink-0 border-border/60 bg-card/70 text-foreground shadow-none backdrop-blur-xl">
         <CardHeader className="space-y-4 flex flex-col items-center text-center">
           {status === "loading" && (
-            <div className="p-4 rounded-full bg-primary/10 border border-primary/20">
+            <div className="p-4 rounded-full bg-muted text-foreground">
               <Spinner size="lg" />
             </div>
           )}
@@ -78,7 +78,7 @@ export default function VerifyEmail() {
             </div>
           )}
           {status === "error" && (
-            <div className="p-4 rounded-full bg-destructive/10 border border-destructive/20 text-destructive">
+            <div className="p-4 rounded-full bg-destructive/12 text-destructive">
               <XCircle className="h-10 w-10" />
             </div>
           )}

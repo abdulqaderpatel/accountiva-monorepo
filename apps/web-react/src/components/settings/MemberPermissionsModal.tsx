@@ -170,7 +170,7 @@ export function MemberPermissionsModal({
         <div className="p-6 space-y-4">
           {/* Non-staff warning */}
           {member.role !== "staff" && (
-            <div className="p-3.5 rounded-md bg-warning/10 border border-warning/25 flex gap-3 items-center text-xs text-warning font-medium">
+            <div className="p-3.5 rounded-md bg-warning/12 flex gap-3 items-center text-xs text-warning font-medium">
               <AlertCircle className="size-4 shrink-0" />
               <p>
                 This user has the <strong className="capitalize">{member.role}</strong> role. Owners and Admins have full access regardless of these granular settings.

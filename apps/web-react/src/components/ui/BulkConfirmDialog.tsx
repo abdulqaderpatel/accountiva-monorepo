@@ -67,10 +67,10 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
         <DialogHeader>
           <div className="flex items-start gap-3">
             <div
-              className={`flex size-9 shrink-0 items-center justify-center rounded-md border ${
+              className={`flex size-9 shrink-0 items-center justify-center rounded-md ${
                 variant === "destructive"
-                  ? "border-destructive/20 bg-destructive/10 text-destructive"
-                  : "border-border bg-muted text-foreground"
+                  ? "bg-destructive/12 text-destructive"
+                  : "bg-muted text-foreground"
               }`}
             >
               {variant === "destructive" ? (

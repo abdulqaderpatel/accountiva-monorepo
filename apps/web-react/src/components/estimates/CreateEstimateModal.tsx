@@ -874,10 +874,10 @@ export function CreateEstimateModal({
                   <div
                     key={item.id}
                     onClick={() => addItemToEstimate(item)}
-                    className="p-2.5 bg-card/60 rounded-xl border border-border/80 flex items-center justify-between hover:bg-muted/50 hover:border-primary/40 transition-all cursor-pointer shadow-2xs group"
+                    className="p-2.5 bg-card rounded-lg border border-border flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="size-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                      <div className="size-8 rounded-md bg-muted flex items-center justify-center text-foreground shrink-0">
                         <Package className="size-4" />
                       </div>
                       <div>

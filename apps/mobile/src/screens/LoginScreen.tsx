@@ -112,7 +112,7 @@ export function LoginScreen({
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
             <Text style={[styles.brandTitle, { color: colors.foreground }]}>Accountiva™</Text>
             {IS_UAT && (
-              <View style={{ backgroundColor: colors.warningBg, borderColor: colors.warningBorder, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 }}>
+              <View style={{ backgroundColor: colors.warningBg, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 }}>
                 <Text style={{ color: colors.warning, fontSize: 11, fontWeight: '600', fontFamily: fonts.semiBold }}>UAT</Text>
               </View>
             )}

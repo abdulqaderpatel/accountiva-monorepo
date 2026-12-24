@@ -612,7 +612,7 @@ export function ChatBot() {
           {/* Drag Overlay */}
           {isDragging && (
             <div className="absolute inset-0 z-50 bg-background/95 border-2 border-dashed border-primary rounded-xl backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-3 animate-in fade-in zoom-in duration-150">
-              <div className="w-14 h-14 rounded-lg bg-primary/10 border border-primary/20 text-primary flex items-center justify-center">
+              <div className="w-14 h-14 rounded-lg bg-muted text-foreground flex items-center justify-center">
                 <UploadCloud className="w-7 h-7 animate-bounce" />
               </div>
               <div>
@@ -794,7 +794,7 @@ export function ChatBot() {
                               className="w-8 h-8 rounded object-cover border border-border"
                             />
                           ) : (
-                            <div className="w-8 h-8 rounded bg-destructive/10 border border-destructive/20 text-destructive flex items-center justify-center">
+                            <div className="w-8 h-8 rounded bg-destructive/12 text-destructive flex items-center justify-center">
                               <FileText className="w-4 h-4" />
                             </div>
                           )}
@@ -1005,7 +1005,7 @@ export function ChatBot() {
                         className="w-7 h-7 rounded object-cover border border-border"
                       />
                     ) : (
-                      <div className="w-7 h-7 rounded bg-destructive/10 border border-destructive/20 text-destructive flex items-center justify-center">
+                      <div className="w-7 h-7 rounded bg-destructive/12 text-destructive flex items-center justify-center">
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                     )}

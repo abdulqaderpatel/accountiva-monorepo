@@ -429,8 +429,8 @@ export function CustomerDetail() {
                         <div
                           className={`size-9 rounded-md flex items-center justify-center border ${
                             item.type === "Invoice"
-                              ? "bg-muted text-foreground border-border"
-                              : "bg-warning/10 text-warning border-warning/25"
+                              ? "bg-muted text-foreground border-transparent"
+                              : "bg-warning/12 text-warning border-transparent"
                           }`}
                         >
                           {item.type === "Invoice" ? (
@@ -456,7 +456,7 @@ export function CustomerDetail() {
                             <span
                               className={`text-[11px] font-medium px-2 py-0.5 rounded-md border ${
                                 item.status === "Paid" || item.status === "Accepted"
-                                  ? "border-success/25 bg-success/10 text-success"
+                                  ? "border-transparent bg-success/12 text-success"
                                   : "border-transparent bg-secondary text-secondary-foreground"
                               }`}
                             >

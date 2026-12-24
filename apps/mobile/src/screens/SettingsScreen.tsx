@@ -542,7 +542,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps = {}) {
 
         {/* Sign Out Action */}
         <TouchableOpacity
-          style={[styles.logoutBtn, { borderColor: colors.destructiveBorder, backgroundColor: colors.destructiveBg }]}
+          style={[styles.logoutBtn, { borderColor: 'transparent', backgroundColor: colors.destructiveBg }]}
           onPress={handleLogout}
           activeOpacity={0.7}
         >

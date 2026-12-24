@@ -349,7 +349,7 @@ export function Settings() {
                               disabled
                               className="cursor-not-allowed bg-muted/50 pl-9 pr-20 text-muted-foreground disabled:opacity-100"
                             />
-                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-success/25 bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">
+                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md bg-success/12 px-2 py-0.5 text-[11px] font-medium text-success">
                               Linked
                             </span>
                           </div>

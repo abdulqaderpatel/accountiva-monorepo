@@ -118,13 +118,13 @@ export function Notifications() {
   const getSeverityStyle = (severity: string) => {
     switch (severity) {
       case "error":
-        return "bg-destructive/10 text-destructive border-destructive/20";
+        return "bg-destructive/12 text-destructive border-transparent";
       case "warning":
-        return "bg-warning/10 text-warning border-warning/20";
+        return "bg-warning/12 text-warning border-transparent";
       case "success":
-        return "bg-success/10 text-success border-success/20";
+        return "bg-success/12 text-success border-transparent";
       default:
-        return "bg-muted text-foreground border-border";
+        return "bg-muted text-foreground border-transparent";
     }
   };
 

@@ -482,7 +482,7 @@ export function BulkImportModal({
 
             {/* Invalid Rows Warning */}
             {parseResult.invalidRows > 0 && (
-              <View style={[styles.warningBox, { backgroundColor: colors.warningBg, borderColor: colors.warningBorder }]}>
+              <View style={[styles.warningBox, { backgroundColor: colors.warningBg, borderColor: 'transparent' }]}>
                 <AlertCircle size={16} color={colors.warning} style={{ marginTop: 2 }} />
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.warningTitle, { color: colors.warning }]}>

@@ -314,7 +314,7 @@ export function InvoiceDetailModal({
                 onClick={() => handleStatusUpdate("Paid")}
                 loading={updateStatusMutation.isPending && targetStatus === "Paid"}
                 disabled={updateStatusMutation.isPending}
-                className="text-success border-success/30 hover:bg-success/10 hover:text-success"
+                className="text-success hover:bg-success/10 hover:text-success"
               >
                 {(!updateStatusMutation.isPending || targetStatus !== "Paid") && <Check className="size-3.5" />}
                 <span>Mark Paid</span>

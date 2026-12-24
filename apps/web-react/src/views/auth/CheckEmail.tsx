@@ -22,8 +22,8 @@ export default function CheckEmail() {
 
       <Card className="w-full max-w-md shrink-0 border-border/60 bg-card/70 text-foreground shadow-none backdrop-blur-xl">
         <CardHeader className="space-y-4 flex flex-col items-center">
-          <div className="p-4 rounded-full bg-primary/10 border border-primary/20">
-            <Mail className="h-10 w-10 text-primary" />
+          <div className="p-4 rounded-full bg-muted text-foreground">
+            <Mail className="h-10 w-10" />
           </div>
           <div className="text-center">
             <CardTitle className="text-3xl font-bold tracking-tight">Check your email</CardTitle>

@@ -421,10 +421,10 @@ export function ProductTour() {
           {/* Step Indicator Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20">
+              <div className="p-1.5 rounded-md bg-muted text-foreground">
                 <Compass className="size-4" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">
                 Step {currentStep + 1} of {steps.length}
               </span>
             </div>

@@ -18,13 +18,13 @@ export const badgeVariants = cva(
         draft:
           "border-transparent bg-secondary text-secondary-foreground",
         success:
-          "border-success/25 bg-success/10 text-success",
+          "border-transparent bg-success/12 text-success",
         warning:
-          "border-warning/25 bg-warning/10 text-warning",
+          "border-transparent bg-warning/12 text-warning",
         danger:
-          "border-destructive/25 bg-destructive/10 text-destructive",
+          "border-transparent bg-destructive/12 text-destructive",
         info:
-          "border-info/25 bg-info/10 text-info",
+          "border-transparent bg-info/12 text-info",
       },
       size: {
         default: "px-2 py-0.5 text-xs font-medium",

@@ -116,7 +116,7 @@ export function PublicInvoiceView() {
   if (error || !invoice) {
     return (
       <div className="min-h-screen bg-muted/20 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-destructive/10 border border-destructive/20 flex items-center justify-center text-destructive mb-3">
+        <div className="w-12 h-12 rounded-lg bg-destructive/12 flex items-center justify-center text-destructive mb-3">
           <AlertCircle className="size-6" />
         </div>
         <h2 className="text-lg font-bold text-foreground font-display">Invoice Unavailable</h2>
@@ -140,7 +140,7 @@ export function PublicInvoiceView() {
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/80 shadow-2xs print:hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="size-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+            <div className="size-8 rounded-md bg-muted flex items-center justify-center text-foreground shrink-0">
               <FileText className="size-4" />
             </div>
             <div className="min-w-0">

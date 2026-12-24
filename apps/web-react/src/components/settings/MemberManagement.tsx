@@ -404,7 +404,7 @@ export function MemberManagement() {
                           <div className="flex items-center gap-1.5">
                             <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
                             {item.isSelf && (
-                              <Badge variant="outline" size="sm">You</Badge>
+                              <Badge variant="secondary" size="sm">You</Badge>
                             )}
                           </div>
                           <span className="text-xs text-muted-foreground truncate block">{item.email}</span>
@@ -504,7 +504,7 @@ export function MemberManagement() {
                     <TableRow key={inv.id}>
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <div className="size-8 rounded-full bg-warning/10 border border-warning/25 flex items-center justify-center shrink-0">
+                          <div className="size-8 rounded-full bg-warning/12 flex items-center justify-center shrink-0">
                             <Mail className="size-3.5 text-warning" />
                           </div>
                           <div className="min-w-0">

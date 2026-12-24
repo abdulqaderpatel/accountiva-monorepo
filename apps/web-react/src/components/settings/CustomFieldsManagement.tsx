@@ -404,12 +404,12 @@ export function CustomFieldsManagement() {
                     <TableCell className="py-3 px-3 text-center">
                       <div className="flex items-center justify-center gap-1.5">
                         {field.isRequired && (
-                          <Badge variant="destructive" className="text-[9px]">
+                          <Badge variant="danger" size="sm">
                             Required
                           </Badge>
                         )}
                         {field.printOnDocument && (
-                          <Badge variant="outline" className="text-[9px] gap-1">
+                          <Badge variant="secondary" size="sm">
                             <Printer className="size-2.5" /> PDF
                           </Badge>
                         )}

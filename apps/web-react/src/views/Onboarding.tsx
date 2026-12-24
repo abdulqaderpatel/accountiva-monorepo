@@ -158,7 +158,7 @@ export function Onboarding() {
               onClick={() => setStep("create")}
               className="flex flex-col items-start p-5 rounded-2xl border border-border/80 bg-muted/20 hover:border-primary hover:bg-primary/5 transition-all text-left group cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-foreground mb-4">
                 <Building2 className="size-5" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Create New Workspace</h3>

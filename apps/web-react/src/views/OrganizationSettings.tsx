@@ -600,7 +600,7 @@ export function OrganizationSettings() {
                           </Badge>
 
                           {/* Created Date Badge */}
-                          <Badge variant="outline" size="sm" className="text-muted-foreground font-normal">
+                          <Badge variant="secondary" size="sm" className="text-muted-foreground font-normal">
                             <Calendar className="size-3" />
                             <span>
                               {currentOrganization?.created_at
@@ -1131,7 +1131,7 @@ export function OrganizationSettings() {
         <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0">
           <div className="p-6 border-b border-border">
             <DialogHeader className="flex flex-col items-center text-center">
-              <div className="size-10 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mb-3 mx-auto border border-destructive/20">
+              <div className="size-10 rounded-full bg-destructive/12 text-destructive flex items-center justify-center mb-3 mx-auto">
                 <AlertTriangle className="size-5" />
               </div>
               <DialogTitle>Delete Organization</DialogTitle>
@@ -1143,7 +1143,7 @@ export function OrganizationSettings() {
           </div>
 
           <div className="p-6 space-y-4">
-            <div className="flex items-start gap-3 p-3.5 rounded-md bg-destructive/10 border border-destructive/20">
+            <div className="flex items-start gap-3 p-3.5 rounded-md bg-destructive/10">
               <AlertTriangle className="size-4 text-destructive shrink-0 mt-0.5" />
               <div className="text-xs text-destructive leading-relaxed space-y-1">
                 <p>

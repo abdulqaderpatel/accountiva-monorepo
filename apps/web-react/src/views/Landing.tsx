@@ -511,7 +511,7 @@ export function Landing() {
                       {/* Invoice Row 1 */}
                       <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md bg-success/10 text-success flex items-center justify-center font-medium text-xs border border-success/20">
+                          <div className="w-8 h-8 rounded-md bg-success/12 text-success flex items-center justify-center font-medium text-xs">
                             AC
                           </div>
                           <div>
@@ -521,7 +521,7 @@ export function Landing() {
                         </div>
                         <div className="text-right">
                           <div className="font-semibold text-foreground tabular-nums">₹85,000</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-success/10 text-success border border-success/20">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-success/12 text-success">
                             Paid
                           </span>
                         </div>
@@ -530,7 +530,7 @@ export function Landing() {
                       {/* Invoice Row 2 */}
                       <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md bg-warning/10 text-warning flex items-center justify-center font-medium text-xs border border-warning/20">
+                          <div className="w-8 h-8 rounded-md bg-warning/12 text-warning flex items-center justify-center font-medium text-xs">
                             BL
                           </div>
                           <div>
@@ -540,7 +540,7 @@ export function Landing() {
                         </div>
                         <div className="text-right">
                           <div className="font-semibold text-foreground tabular-nums">₹42,500</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-warning/10 text-warning border border-warning/20">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-warning/12 text-warning">
                             Pending
                           </span>
                         </div>
@@ -549,7 +549,7 @@ export function Landing() {
                       {/* Invoice Row 3 */}
                       <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-colors">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center font-medium text-xs border border-border">
+                          <div className="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center font-medium text-xs">
                             NV
                           </div>
                           <div>
@@ -559,7 +559,7 @@ export function Landing() {
                         </div>
                         <div className="text-right">
                           <div className="font-semibold text-foreground tabular-nums">₹1,15,000</div>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-muted text-muted-foreground border border-border">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-secondary text-secondary-foreground">
                             Draft
                           </span>
                         </div>
@@ -614,7 +614,7 @@ export function Landing() {
       <section id="features" className="py-16 md:py-24 border-t border-border/80 bg-muted/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge variant="outline" className="mb-3 text-xs font-semibold px-3 py-1">
+            <Badge variant="secondary" className="mb-3 text-xs font-medium px-3 py-1">
               Built For Real Work
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
@@ -703,7 +703,7 @@ export function Landing() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Plain English explanation */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-secondary text-secondary-foreground text-xs font-medium">
                 Accountiva AI Assistant
               </div>
 
@@ -768,7 +768,7 @@ export function Landing() {
                     </div>
                   </div>
 
-                  <Badge variant="outline" className="text-[11px] font-medium bg-background">
+                  <Badge variant="secondary" className="text-[11px] font-medium">
                     Gemini-Powered
                   </Badge>
                 </div>
@@ -896,7 +896,7 @@ export function Landing() {
                                 <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-3">
                                   <div className="flex items-center justify-between text-xs">
                                     <span className="font-medium text-muted-foreground">Prepared draft invoice</span>
-                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-success/10 text-success border border-success/20">Ready to Review</span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-success/12 text-success">Ready to Review</span>
                                   </div>
 
                                   <div className="grid grid-cols-2 gap-2 text-xs p-3 bg-card rounded-md border border-border">
@@ -940,7 +940,7 @@ export function Landing() {
                                       <div className="text-[11px] text-muted-foreground font-medium">Total Invoiced</div>
                                       <div className="font-semibold text-foreground mt-1 tabular-nums">₹3,85,000</div>
                                     </div>
-                                    <div className="p-2.5 rounded-md bg-success/10 border border-success/20 text-success">
+                                    <div className="p-2.5 rounded-md bg-success/12 text-success">
                                       <div className="text-[11px] font-medium">Collected</div>
                                       <div className="font-semibold text-foreground mt-1 tabular-nums">₹3,42,800</div>
                                     </div>
@@ -1011,7 +1011,7 @@ export function Landing() {
       <section id="modules" className="py-16 md:py-24 border-t border-border/80 bg-muted/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Badge variant="outline" className="mb-3 text-xs font-semibold px-3 py-1">
+            <Badge variant="secondary" className="mb-3 text-xs font-medium px-3 py-1">
               Complete Toolkit
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
@@ -1191,7 +1191,7 @@ export function Landing() {
                     <span className="text-xs font-medium text-muted-foreground tabular-nums">Credit Note #CRN-2026-012</span>
                     <h4 className="text-sm font-semibold text-foreground">Acme Innovations Inc</h4>
                   </div>
-                  <Badge variant="outline" className="text-[11px] text-success border-success/30 bg-success/10">Applied</Badge>
+                  <Badge variant="success" className="text-[11px]">Applied</Badge>
                 </div>
 
                 <div className="space-y-3">
@@ -1263,7 +1263,7 @@ export function Landing() {
                     <Scale className="w-4 h-4 text-muted-foreground" />
                     <span className="text-sm font-semibold text-foreground">Manual Journal Entry #JRN-104</span>
                   </div>
-                  <Badge variant="outline" className="text-[11px] text-success border-success/30 bg-success/10">Balanced</Badge>
+                  <Badge variant="success" className="text-[11px]">Balanced</Badge>
                 </div>
 
                 <div className="space-y-2 text-xs">
@@ -1355,7 +1355,7 @@ export function Landing() {
       <section id="workflow" className="py-16 md:py-24 border-t border-border/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <Badge variant="outline" className="mb-3 text-xs font-semibold px-3 py-1">
+            <Badge variant="secondary" className="mb-3 text-xs font-medium px-3 py-1">
               Simple Workflow
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
@@ -1444,7 +1444,7 @@ export function Landing() {
       <section id="faqs" className="py-16 md:py-24 border-t border-border/80 bg-muted/20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-3 mb-12">
-            <Badge variant="outline" className="text-xs font-semibold px-3 py-1">
+            <Badge variant="secondary" className="text-xs font-medium px-3 py-1">
               Got Questions?
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">

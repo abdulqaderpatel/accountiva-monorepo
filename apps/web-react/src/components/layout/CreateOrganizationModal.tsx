@@ -281,10 +281,10 @@ export function CreateOrganizationModal({
       <form onSubmit={handleSubmit} className="flex flex-col max-h-[80vh]">
         <div className="p-6 space-y-5 overflow-y-auto custom-scrollbar flex-1">
           {/* Logo & Primary Info */}
-          <div className="flex items-start gap-4 pb-4 border-b border-border/60">
+          <div className="flex items-start gap-4 pb-5 border-b border-border">
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="size-16 rounded-xl border-2 border-dashed border-border/80 hover:border-primary/60 bg-muted/20 flex flex-col items-center justify-center cursor-pointer transition-all shrink-0 relative overflow-hidden group"
+              className="size-16 rounded-lg border border-dashed border-border hover:border-ring bg-muted/40 flex flex-col items-center justify-center cursor-pointer transition-colors shrink-0 relative overflow-hidden group"
               title="Upload Organization Logo"
             >
               {previewUrl ? (
@@ -295,8 +295,8 @@ export function CreateOrganizationModal({
                 />
               ) : (
                 <>
-                  <Camera className="size-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <span className="text-[9px] text-muted-foreground font-semibold mt-1">Logo</span>
+                  <Camera className="size-5 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <span className="text-[10px] text-muted-foreground font-medium mt-1">Logo</span>
                 </>
               )}
             </div>
@@ -309,8 +309,8 @@ export function CreateOrganizationModal({
             />
 
             <div className="flex-1 space-y-2">
-              <div className="space-y-1">
-                <Label htmlFor="org-name" className="text-xs font-bold text-foreground">
+              <div className="space-y-2">
+                <Label htmlFor="org-name">
                   Organization Name <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -319,7 +319,6 @@ export function CreateOrganizationModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Acme Corp"
                   required
-                  className="h-9 text-xs"
                 />
               </div>
             </div>
@@ -327,16 +326,16 @@ export function CreateOrganizationModal({
 
           {/* Country & Currency */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <Label className="text-xs font-bold text-foreground">Country / Region</Label>
+            <div className="space-y-2">
+              <Label>Country / Region</Label>
               <CountrySelect
                 value={country}
                 onChange={handleCountryChange}
               />
             </div>
 
-            <div className="space-y-1">
-              <Label className="text-xs font-bold text-foreground">Base Currency</Label>
+            <div className="space-y-2">
+              <Label>Base Currency</Label>
               <Select
                 value={currency}
                 onChange={setCurrency}
@@ -350,11 +349,11 @@ export function CreateOrganizationModal({
 
           {/* GSTIN Toggle & Input (India) */}
           {region === "India" && (
-            <div className="p-4 rounded-xl bg-muted/20 border border-border/60 space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label className="text-xs font-bold text-foreground">GST Registered</Label>
-                  <p className="text-[10px] text-muted-foreground">Is this business registered under GST?</p>
+            <div className="p-4 rounded-lg bg-muted/30 border border-border space-y-3">
+              <div className="flex items-center justify-between gap-4">
+                <div className="space-y-0.5">
+                  <Label>GST Registered</Label>
+                  <p className="text-xs text-muted-foreground">Is this business registered under GST?</p>
                 </div>
                 <Switch
                   checked={isGstRegistered}
@@ -363,10 +362,8 @@ export function CreateOrganizationModal({
               </div>
 
               {isGstRegistered && (
-                <div className="space-y-1 pt-2 border-t border-border/40 animate-in fade-in">
-                  <Label htmlFor="org-gstin" className="text-xs font-bold text-foreground">
-                    GSTIN
-                  </Label>
+                <div className="space-y-2 pt-3 border-t border-border animate-in fade-in">
+                  <Label htmlFor="org-gstin">GSTIN</Label>
                   <div className="relative flex items-center">
                     <Input
                       id="org-gstin"
@@ -374,22 +371,19 @@ export function CreateOrganizationModal({
                       onChange={(e) => handleGstinChange(e.target.value)}
                       placeholder="22AAAAA0000A1Z5"
                       maxLength={15}
-                      className="h-9 font-mono uppercase text-xs pr-28"
+                      className="uppercase tabular-nums pr-32"
                     />
                     <div className="absolute right-1 top-1/2 -translate-y-1/2">
                       <Button
                         type="button"
-                        variant="ghost"
+                        variant="secondary"
                         size="sm"
                         disabled={isFetchingGst || !gstin.trim()}
+                        loading={isFetchingGst}
                         onClick={handleFetchGst}
-                        className="h-7 text-xs px-2 text-primary hover:text-primary hover:bg-primary/10 gap-1 font-medium"
+                        className="h-7 text-xs px-2.5"
                       >
-                        {isFetchingGst ? (
-                          <Loader2 className="w-3 h-3 animate-spin" />
-                        ) : (
-                          <Crown className="w-3 h-3" />
-                        )}
+                        {!isFetchingGst && <Crown className="size-3" />}
                         <span>{isFetchingGst ? "Fetching..." : "Fetch Details"}</span>
                       </Button>
                     </div>
@@ -401,8 +395,8 @@ export function CreateOrganizationModal({
 
           {/* Address Fields */}
           <div className="space-y-3">
-            <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-primary" />
+            <Label className="flex items-center gap-1.5">
+              <MapPin className="size-3.5 text-muted-foreground" />
               <span>Registered Address</span>
             </Label>
             <div className="space-y-2">
@@ -410,13 +404,11 @@ export function CreateOrganizationModal({
                 value={addressLine1}
                 onChange={(e) => setAddressLine1(e.target.value)}
                 placeholder="Address line 1"
-                className="h-9 text-xs"
               />
               <Input
                 value={addressLine2}
                 onChange={(e) => setAddressLine2(e.target.value)}
                 placeholder="Address line 2 (optional)"
-                className="h-9 text-xs"
               />
             </div>
 
@@ -425,7 +417,6 @@ export function CreateOrganizationModal({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="City"
-                className="h-9 text-xs"
               />
               {region === "India" ? (
                 <Select
@@ -442,7 +433,6 @@ export function CreateOrganizationModal({
                   value={state}
                   onChange={(e) => setState(e.target.value)}
                   placeholder="State / Province"
-                  className="h-9 text-xs"
                 />
               )}
               <Input
@@ -450,15 +440,14 @@ export function CreateOrganizationModal({
                 onChange={(e) => setPostalCode(e.target.value)}
                 placeholder={region === "India" ? "PIN Code" : "Postal Code"}
                 maxLength={region === "India" ? 6 : 10}
-                className="h-9 text-xs"
               />
             </div>
           </div>
 
           {/* Industry Type & Nature */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <Label className="text-xs font-bold text-foreground">Industry</Label>
+            <div className="space-y-2">
+              <Label>Industry</Label>
               <Select
                 value={industryType}
                 onChange={setIndustryType}
@@ -470,20 +459,19 @@ export function CreateOrganizationModal({
               />
             </div>
 
-            <div className="space-y-1">
-              <Label className="text-xs font-bold text-foreground">Business Nature</Label>
+            <div className="space-y-2">
+              <Label>Business Nature</Label>
               <Input
                 value={businessNature}
                 onChange={(e) => setBusinessNature(e.target.value)}
                 placeholder="e.g. Consulting, Services"
-                className="h-9 text-xs"
               />
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-muted/15 border-t border-border/60 flex items-center justify-end gap-2 shrink-0">
+        <div className="px-6 py-4 bg-muted/30 border-t border-border flex items-center justify-end gap-2 shrink-0">
           <Button
             type="button"
             variant="outline"
@@ -499,10 +487,9 @@ export function CreateOrganizationModal({
           <Button
             type="submit"
             size="sm"
+            loading={loading}
             disabled={loading || !name.trim()}
-            className="gap-1.5"
           >
-            {loading && <Loader2 className="size-3.5 animate-spin" />}
             <span>Create Organization</span>
           </Button>
         </div>

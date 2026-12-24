@@ -344,10 +344,10 @@ export function CustomerDetail() {
                     <MapPin className="size-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">
+                    <p className="text-xs font-medium text-muted-foreground mb-0.5">
                       Billing Address
                     </p>
-                    <p className="text-sm font-bold text-foreground leading-relaxed whitespace-pre-line">
+                    <p className="text-sm font-medium text-foreground leading-relaxed whitespace-pre-line">
                       {customer?.billingAddress || customer?.address || "No address provided"}
                     </p>
                   </div>
@@ -356,27 +356,27 @@ export function CustomerDetail() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card/60 border-border/60 shadow-2xs overflow-hidden rounded-2xl">
-            <CardHeader className="border-b border-border/60 bg-card/40 py-3.5 px-6">
-              <CardTitle className="text-sm font-bold">Relationship Stats</CardTitle>
+          <Card className="overflow-hidden py-0 gap-0">
+            <CardHeader className="border-b border-border py-4 px-6">
+              <CardTitle className="text-sm font-semibold">Relationship Stats</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Customer Since</span>
-                  <span className="text-xs font-bold text-foreground">
+                  <span className="text-sm text-muted-foreground">Customer Since</span>
+                  <span className="text-sm font-medium text-foreground tabular-nums">
                     {formatDate(customer?.created_at || customer?.createdAt)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Estimated Profit</span>
-                  <span className="text-xs font-bold text-primary font-mono">
+                  <span className="text-sm text-muted-foreground">Estimated Profit</span>
+                  <span className="text-sm font-medium text-foreground tabular-nums">
                     {formatCurrency(summaryEstimatedProfit)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Outstanding Quotes</span>
-                  <span className="text-xs font-bold text-foreground">
+                  <span className="text-sm text-muted-foreground">Outstanding Quotes</span>
+                  <span className="text-sm font-medium text-foreground tabular-nums">
                     {summaryEstimateCount}
                   </span>
                 </div>
@@ -387,16 +387,16 @@ export function CustomerDetail() {
 
         {/* Right Column: Tabs Content */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-muted/50 p-1 rounded-xl border border-border/60 flex gap-1 shadow-2xs">
+          <div className="bg-muted p-1 rounded-lg flex gap-1">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`flex-1 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   activeTab === tab
-                    ? "bg-primary text-primary-foreground shadow-xs"
-                    : "text-muted-foreground/80 hover:text-foreground hover:bg-muted/50"
+                    ? "bg-background text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab}
@@ -406,15 +406,15 @@ export function CustomerDetail() {
 
           {/* Transactions Tab */}
           {activeTab === "Transactions" && (
-            <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
               {isCustLoading ? (
                 <div className="space-y-3">
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Skeleton key={i} className="h-16 w-full rounded-2xl" />
+                    <Skeleton key={i} className="h-16 w-full rounded-lg" />
                   ))}
                 </div>
               ) : sortedTransactions.length > 0 ? (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {sortedTransactions.map((item) => (
                     <div
                       key={`${item.type}-${item.id}`}
@@ -423,27 +423,27 @@ export function CustomerDetail() {
                         else if (item.type === "Credit Note") navigate({ to: "/sales/credit-notes" });
                         else navigate({ to: "/estimates" });
                       }}
-                      className="p-4 rounded-2xl bg-card/60 border border-border/60 hover:border-primary/40 hover:bg-muted/50 shadow-2xs transition-all flex items-center justify-between group cursor-pointer"
+                      className="p-4 rounded-lg bg-card border border-border hover:bg-accent/50 transition-colors flex items-center justify-between group cursor-pointer"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3.5">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-2xs ${
+                          className={`size-9 rounded-md flex items-center justify-center border ${
                             item.type === "Invoice"
-                              ? "bg-primary/10 text-primary border border-primary/20"
-                              : "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20"
+                              ? "bg-muted text-foreground border-border"
+                              : "bg-warning/10 text-warning border-warning/25"
                           }`}
                         >
                           {item.type === "Invoice" ? (
-                            <FileText className="w-4 h-4" />
+                            <FileText className="size-4" />
                           ) : item.type === "Estimate" ? (
-                            <Calculator className="w-4 h-4" />
+                            <Calculator className="size-4" />
                           ) : (
-                            <TrendingDown className="w-4 h-4" />
+                            <TrendingDown className="size-4" />
                           )}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors font-mono">
+                            <p className="text-sm font-medium text-foreground tabular-nums">
                               {item.invoice_number ||
                                 item.estimate_number ||
                                 item.credit_note_number ||
@@ -454,16 +454,16 @@ export function CustomerDetail() {
                                 item.id}
                             </p>
                             <span
-                              className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border shadow-2xs ${
+                              className={`text-[11px] font-medium px-2 py-0.5 rounded-md border ${
                                 item.status === "Paid" || item.status === "Accepted"
-                                  ? "border-transparent bg-emerald-600 text-white dark:bg-emerald-600 dark:text-white"
+                                  ? "border-success/25 bg-success/10 text-success"
                                   : "border-transparent bg-secondary text-secondary-foreground"
                               }`}
                             >
                               {item.status}
                             </span>
                           </div>
-                          <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                          <p className="text-xs text-muted-foreground">
                             {item.type} • {formatDate(item.date)} •{" "}
                             {item.type === "Expense"
                               ? item.expense_account
@@ -478,25 +478,25 @@ export function CustomerDetail() {
                           </p>
                         </div>
                       </div>
-                      <div className="text-right flex items-center gap-4">
+                      <div className="text-right flex items-center gap-3">
                         <div>
-                          <p className="text-sm font-bold text-foreground font-mono">
+                          <p className="text-sm font-semibold text-foreground tabular-nums">
                             {formatCurrency(item.amount)}
                           </p>
-                          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">
+                          <p className="text-xs text-muted-foreground">
                             Amount
                           </p>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                        <ChevronRight className="size-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-muted/10 rounded-3xl border-2 border-dashed border-border">
-                  <FileText className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
-                  <p className="text-sm font-bold text-muted-foreground">No transactions found</p>
-                  <p className="text-xs text-muted-foreground/60 mt-1">
+                <div className="text-center py-16 bg-muted/20 rounded-lg border border-dashed border-border">
+                  <FileText className="size-10 text-muted-foreground/40 mx-auto mb-3" />
+                  <p className="text-sm font-medium text-foreground">No transactions found</p>
+                  <p className="text-xs text-muted-foreground mt-1">
                     Start by creating an invoice for this customer.
                   </p>
                 </div>
@@ -507,51 +507,46 @@ export function CustomerDetail() {
           {/* Statements Tab */}
           {activeTab === "Statements" && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <Card className="bg-card border-border/50 overflow-hidden rounded-2xl">
-                <CardHeader className="border-b border-border/50 bg-muted/20 py-4 px-6">
+              <Card className="overflow-hidden py-0 gap-0">
+                <CardHeader className="border-b border-border py-4 px-6">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-bold">Account Statement</CardTitle>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 text-[10px] font-bold uppercase tracking-widest gap-2 cursor-pointer hover:bg-muted"
-                      onClick={handleExportStatement}
-                    >
-                      <FileText className="w-3 h-3" /> Export Statement
+                    <CardTitle className="text-sm font-semibold">Account Statement</CardTitle>
+                    <Button variant="outline" size="sm" onClick={handleExportStatement}>
+                      <FileText className="size-3.5" /> Export Statement
                     </Button>
                   </div>
                 </CardHeader>
-                <CardContent className="p-0">
-                  <table className="w-full text-left">
+                <CardContent className="p-0 overflow-x-auto">
+                  <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="bg-muted/30 border-b border-border/50">
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                      <tr className="border-b border-border bg-muted/30">
+                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground">
                           Date
                         </th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground">
                           Reference
                         </th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground text-right">
+                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground text-right">
                           Amount
                         </th>
-                        <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground text-right">
+                        <th className="px-6 py-3 text-xs font-medium text-muted-foreground text-right">
                           Balance
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/30">
+                    <tbody className="divide-y divide-border">
                       {statements.length === 0 ? (
                         <tr>
-                          <td colSpan={4} className="px-6 py-8 text-center text-xs text-muted-foreground">
+                          <td colSpan={4} className="px-6 py-8 text-center text-sm text-muted-foreground">
                             No statement records found
                           </td>
                         </tr>
                       ) : (
                         statements.map((item, index) => (
-                          <tr key={item.id} className="hover:bg-muted/20 transition-colors">
-                            <td className="px-6 py-4 text-xs font-bold">{formatDate(item.date)}</td>
-                            <td className="px-6 py-4">
-                              <p className="text-xs font-bold">
+                          <tr key={item.id} className="hover:bg-muted/30 transition-colors">
+                            <td className="px-6 py-3.5 text-sm text-muted-foreground tabular-nums">{formatDate(item.date)}</td>
+                            <td className="px-6 py-3.5">
+                              <p className="text-sm font-medium text-foreground tabular-nums">
                                 {item.invoice_number ||
                                   item.estimate_number ||
                                   item.invoiceNumber ||
@@ -559,14 +554,14 @@ export function CustomerDetail() {
                                   item.number ||
                                   item.id}
                               </p>
-                              <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">
+                              <p className="text-xs text-muted-foreground">
                                 {item.type}
                               </p>
                             </td>
-                            <td className="px-6 py-4 text-xs font-black text-right font-mono">
+                            <td className="px-6 py-3.5 text-sm font-medium text-right text-foreground tabular-nums">
                               {formatCurrency(item.amount)}
                             </td>
-                            <td className="px-6 py-4 text-xs font-black text-right text-primary font-mono">
+                            <td className="px-6 py-3.5 text-sm font-semibold text-right text-foreground tabular-nums">
                               {formatCurrency(
                                 statements.slice(index).reduce((sum, s) => sum + Number(s.amount || 0), 0)
                               )}
@@ -584,92 +579,92 @@ export function CustomerDetail() {
           {/* Details Tab */}
           {activeTab === "Details" && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <Card className="bg-card border-border/50 overflow-hidden rounded-2xl">
-                <CardHeader className="border-b border-border/50 bg-muted/20 py-4 px-6">
-                  <CardTitle className="text-sm font-bold">Full Business Details</CardTitle>
+              <Card className="overflow-hidden py-0 gap-0">
+                <CardHeader className="border-b border-border py-4 px-6">
+                  <CardTitle className="text-sm font-semibold">Full Business Details</CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
                   <div className="grid sm:grid-cols-2 gap-8">
-                    <div className="space-y-6">
+                    <div className="space-y-5">
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Legal Name
                         </p>
-                        <p className="text-sm font-bold">{customer?.name || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground">{customer?.name || "N/A"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Company / Trade Name
                         </p>
-                        <p className="text-sm font-bold">{customer?.company || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground">{customer?.company || "N/A"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           GST Treatment
                         </p>
-                        <p className="text-sm font-bold">
+                        <p className="text-sm font-medium text-foreground">
                           {customer?.gstTreatment || customer?.gst_treatment || "N/A"}
                         </p>
                       </div>
                       {(customer?.gstNumber || customer?.gst_number) && (
                         <div>
-                          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                          <p className="text-xs font-medium text-muted-foreground mb-1">
                             GST Identification Number
                           </p>
-                          <p className="text-sm font-mono font-bold text-primary">
+                          <p className="text-sm tabular-nums font-medium text-foreground">
                             {customer?.gstNumber || customer?.gst_number}
                           </p>
                         </div>
                       )}
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Payment Terms
                         </p>
-                        <p className="text-sm font-bold">{customer?.paymentTerms || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground">{customer?.paymentTerms || "N/A"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Currency
                         </p>
-                        <p className="text-sm font-bold">{customer?.currency || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground">{customer?.currency || "N/A"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Website
                         </p>
-                        <p className="text-sm font-bold">{customer?.website || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground">{customer?.website || "N/A"}</p>
                       </div>
                     </div>
-                    <div className="space-y-6">
+                    <div className="space-y-5">
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           General Address
                         </p>
-                        <p className="text-sm font-bold leading-relaxed">{customer?.address || "N/A"}</p>
+                        <p className="text-sm font-medium text-foreground leading-relaxed">{customer?.address || "N/A"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Billing Address
                         </p>
-                        <p className="text-sm font-bold leading-relaxed whitespace-pre-line">
+                        <p className="text-sm font-medium text-foreground leading-relaxed whitespace-pre-line">
                           {customer?.billingAddress || "N/A"}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Shipping Address
                         </p>
-                        <p className="text-sm font-bold leading-relaxed whitespace-pre-line">
+                        <p className="text-sm font-medium text-foreground leading-relaxed whitespace-pre-line">
                           {customer?.shippingAddress || "N/A"}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">
+                        <p className="text-xs font-medium text-muted-foreground mb-1">
                           Internal Notes
                         </p>
                         <p
-                          className={`text-xs text-muted-foreground leading-relaxed whitespace-pre-line ${
-                            !customer?.notes ? "italic text-muted-foreground/60" : ""
+                          className={`text-sm text-muted-foreground leading-relaxed whitespace-pre-line ${
+                            !customer?.notes ? "italic text-muted-foreground/70" : ""
                           }`}
                         >
                           {customer?.notes || "No internal notes added for this customer."}

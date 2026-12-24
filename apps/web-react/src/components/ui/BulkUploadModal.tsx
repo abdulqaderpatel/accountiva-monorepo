@@ -214,13 +214,12 @@ export function BulkUploadModal({
             {step === 2 && (
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => setStep(1)}
                 disabled={isImporting}
-                className="h-9 px-3 text-xs cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5 mr-1" />
+                <ArrowLeft className="size-3.5" />
                 Back
               </Button>
             )}
@@ -234,7 +233,6 @@ export function BulkUploadModal({
                 size="sm"
                 onClick={onClose}
                 disabled={isImporting}
-                className="h-9 px-3.5 text-xs font-medium cursor-pointer"
               >
                 Cancel
               </Button>
@@ -245,30 +243,16 @@ export function BulkUploadModal({
                 type="button"
                 size="sm"
                 onClick={executeImport}
+                loading={isImporting}
                 disabled={isImporting || !parseResult || parseResult.validRows === 0}
-                className="h-9 px-4 text-xs font-medium shadow-xs cursor-pointer"
               >
-                {isImporting ? (
-                  <>
-                    <Spinner size="sm" className="mr-1.5" />
-                    Importing...
-                  </>
-                ) : (
-                  <>
-                    <ArrowRight className="w-3.5 h-3.5 mr-1.5" />
-                    {`Import ${parseResult?.validRows || 0} Records`}
-                  </>
-                )}
+                {!isImporting && <ArrowRight className="size-3.5" />}
+                {isImporting ? "Importing..." : `Import ${parseResult?.validRows || 0} Records`}
               </Button>
             )}
 
             {step === 3 && (
-              <Button
-                type="button"
-                size="sm"
-                onClick={onClose}
-                className="h-9 px-5 text-xs font-medium shadow-xs cursor-pointer"
-              >
+              <Button type="button" size="sm" onClick={onClose}>
                 Done
               </Button>
             )}
@@ -278,17 +262,17 @@ export function BulkUploadModal({
     >
       {/* STEP 1: Upload & Download Template */}
       {step === 1 && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Drag & Drop Upload Zone */}
           <div
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`relative border-2 border-dashed rounded-2xl p-8 transition-all flex flex-col items-center justify-center text-center gap-3 cursor-pointer group ${
+            className={`relative border border-dashed rounded-lg p-8 transition-colors flex flex-col items-center justify-center text-center gap-3 cursor-pointer ${
               isDragOver
-                ? "border-primary bg-primary/5 scale-[1.01]"
-                : "border-border bg-muted/10 hover:bg-muted/20 hover:border-primary/40"
+                ? "border-primary bg-accent/50"
+                : "border-border bg-muted/20 hover:bg-muted/40 hover:border-ring"
             }`}
           >
             <input
@@ -298,39 +282,33 @@ export function BulkUploadModal({
               accept=".csv"
               onChange={handleFileChange}
             />
-            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-200">
-              <UploadCloud className="w-7 h-7" />
+            <div className="size-12 rounded-lg bg-muted border border-border flex items-center justify-center text-foreground">
+              <UploadCloud className="size-6" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-foreground">Click to upload or drag and drop</p>
-              <p className="text-xs text-muted-foreground mt-0.5 font-medium">
+              <p className="text-sm font-medium text-foreground">Click to upload or drag and drop</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Standard CSV format (.csv) up to 10MB
               </p>
             </div>
           </div>
 
           {/* Sample Template Download & Instructions Card */}
-          <div className="p-4 bg-muted/20 border border-border rounded-xl space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="p-4 bg-muted/30 border border-border rounded-lg space-y-3">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-primary" />
-                <span className="text-xs font-semibold text-foreground">Need the correct CSV format?</span>
+                <FileSpreadsheet className="size-4 text-muted-foreground" />
+                <span className="text-sm font-medium text-foreground">Need the correct CSV format?</span>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleDownloadTemplate}
-                className="h-8 px-3 text-xs font-medium border-border shadow-2xs hover:border-primary/50 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 mr-1.5 text-muted-foreground" />
-                Download Sample CSV
+              <Button type="button" variant="outline" size="sm" onClick={handleDownloadTemplate}>
+                <Download className="size-3.5" />
+                Download Sample
               </Button>
             </div>
 
             {templateConfig?.instructions && templateConfig.instructions.length > 0 && (
-              <div className="pt-2 border-t border-border/60">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-1.5">
+              <div className="pt-3 border-t border-border">
+                <p className="text-xs font-medium text-foreground mb-1.5">
                   Guidelines
                 </p>
                 <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
@@ -348,14 +326,14 @@ export function BulkUploadModal({
       {step === 2 && (
         <div className="space-y-5">
           {/* File stats banner */}
-          <div className="flex items-center justify-between p-3.5 bg-muted/20 border border-border rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-muted/30 border border-border rounded-lg">
             <div className="flex items-center gap-2.5">
-              <FileSpreadsheet className="w-5 h-5 text-primary" />
+              <FileSpreadsheet className="size-5 text-muted-foreground" />
               <div>
-                <p className="text-xs font-semibold text-foreground truncate max-w-[280px]">
+                <p className="text-sm font-medium text-foreground truncate max-w-[280px]">
                   {selectedFile?.name}
                 </p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground tabular-nums">
                   {((selectedFile?.size || 0) / 1024).toFixed(1)} KB
                 </p>
               </div>
@@ -363,16 +341,16 @@ export function BulkUploadModal({
 
             {/* Counter Badges */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-md bg-muted text-foreground font-semibold">
+              <span className="px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border tabular-nums">
                 {parseResult?.totalRows} Rows
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 font-semibold flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+              <span className="px-2 py-0.5 rounded-md bg-success/10 text-success font-medium border border-success/25 flex items-center gap-1 tabular-nums">
+                <CheckCircle2 className="size-3" />
                 {parseResult?.validRows} Valid
               </span>
               {(parseResult?.invalidRows || 0) > 0 && (
-                <span className="px-2.5 py-1 rounded-md bg-destructive/10 text-destructive font-semibold flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" />
+                <span className="px-2 py-0.5 rounded-md bg-destructive/10 text-destructive font-medium border border-destructive/25 flex items-center gap-1 tabular-nums">
+                  <AlertCircle className="size-3" />
                   {parseResult?.invalidRows} Errors
                 </span>
               )}
@@ -380,10 +358,10 @@ export function BulkUploadModal({
           </div>
 
           {/* Preview Table Container */}
-          <div className="border border-border rounded-xl overflow-hidden">
+          <div className="border border-border rounded-lg overflow-hidden">
             <div className="max-h-60 overflow-y-auto overflow-x-auto text-xs">
               <table className="w-full border-collapse text-left">
-                <thead className="bg-muted/40 sticky top-0 border-b border-border text-muted-foreground font-semibold">
+                <thead className="bg-muted/50 sticky top-0 border-b border-border text-muted-foreground font-medium">
                   <tr>
                     <th className="py-2 px-3 w-12 text-center">#</th>
                     <th className="py-2 px-3 w-24">Status</th>
@@ -398,23 +376,23 @@ export function BulkUploadModal({
                   {parseResult?.rows.slice(0, 10).map((row) => (
                     <tr
                       key={row.rowIndex}
-                      className={row.isValid ? "hover:bg-muted/10" : "bg-destructive/5 hover:bg-destructive/10"}
+                      className={row.isValid ? "hover:bg-muted/30" : "bg-destructive/5 hover:bg-destructive/10"}
                     >
-                      <td className="py-2 px-3 text-center text-muted-foreground font-mono">
+                      <td className="py-2 px-3 text-center text-muted-foreground tabular-nums">
                         {row.rowIndex}
                       </td>
                       <td className="py-2 px-3">
                         {row.isValid ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+                            <CheckCircle2 className="size-3.5" />
                             Valid
                           </span>
                         ) : (
                           <span
-                            className="inline-flex items-center gap-1 text-[11px] font-medium text-destructive cursor-help"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-destructive cursor-help"
                             title={row.errors.join(", ")}
                           >
-                            <AlertCircle className="w-3.5 h-3.5" />
+                            <AlertCircle className="size-3.5" />
                             {row.errors[0] || "Error"}
                           </span>
                         )}
@@ -422,7 +400,7 @@ export function BulkUploadModal({
                       {previewColumns.map((col) => (
                         <td
                           key={col}
-                          className="py-2 px-3 max-w-[180px] truncate text-foreground font-medium"
+                          className="py-2 px-3 max-w-[180px] truncate text-foreground"
                         >
                           {row.mappedData[col] || "-"}
                         </td>
@@ -433,8 +411,8 @@ export function BulkUploadModal({
               </table>
             </div>
             {(parseResult?.rows.length || 0) > 10 && (
-              <div className="p-2 bg-muted/20 text-center border-t border-border">
-                <span className="text-[11px] text-muted-foreground">
+              <div className="p-2 bg-muted/30 text-center border-t border-border">
+                <span className="text-xs text-muted-foreground">
                   Showing first 10 of {parseResult?.rows.length} rows
                 </span>
               </div>
@@ -442,17 +420,17 @@ export function BulkUploadModal({
           </div>
 
           {/* Duplicate Handling Strategy Selector */}
-          <div className="p-3.5 bg-muted/20 border border-border rounded-xl space-y-2">
-            <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-primary" />
+          <div className="p-4 bg-muted/30 border border-border rounded-lg space-y-2.5">
+            <label className="text-xs font-medium text-foreground flex items-center gap-1.5">
+              <Layers className="size-3.5 text-muted-foreground" />
               If duplicate records are found:
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <label
-                className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
+                className={`flex items-center gap-2 p-2.5 rounded-md border text-xs cursor-pointer transition-colors ${
                   duplicateStrategy === "skip"
-                    ? "border-primary bg-primary/5 text-foreground font-medium"
-                    : "border-border bg-background hover:bg-muted/20 text-muted-foreground"
+                    ? "border-primary bg-background text-foreground font-medium"
+                    : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
                 }`}
               >
                 <input
@@ -461,16 +439,16 @@ export function BulkUploadModal({
                   value="skip"
                   checked={duplicateStrategy === "skip"}
                   onChange={() => setDuplicateStrategy("skip")}
-                  className="text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
+                  className="accent-primary h-3.5 w-3.5 cursor-pointer"
                 />
                 <span>Skip duplicate</span>
               </label>
 
               <label
-                className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
+                className={`flex items-center gap-2 p-2.5 rounded-md border text-xs cursor-pointer transition-colors ${
                   duplicateStrategy === "update"
-                    ? "border-primary bg-primary/5 text-foreground font-medium"
-                    : "border-border bg-background hover:bg-muted/20 text-muted-foreground"
+                    ? "border-primary bg-background text-foreground font-medium"
+                    : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
                 }`}
               >
                 <input
@@ -479,16 +457,16 @@ export function BulkUploadModal({
                   value="update"
                   checked={duplicateStrategy === "update"}
                   onChange={() => setDuplicateStrategy("update")}
-                  className="text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
+                  className="accent-primary h-3.5 w-3.5 cursor-pointer"
                 />
                 <span>Overwrite existing</span>
               </label>
 
               <label
-                className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs cursor-pointer transition-all ${
+                className={`flex items-center gap-2 p-2.5 rounded-md border text-xs cursor-pointer transition-colors ${
                   duplicateStrategy === "error"
-                    ? "border-primary bg-primary/5 text-foreground font-medium"
-                    : "border-border bg-background hover:bg-muted/20 text-muted-foreground"
+                    ? "border-primary bg-background text-foreground font-medium"
+                    : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
                 }`}
               >
                 <input
@@ -497,7 +475,7 @@ export function BulkUploadModal({
                   value="error"
                   checked={duplicateStrategy === "error"}
                   onChange={() => setDuplicateStrategy("error")}
-                  className="text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer"
+                  className="accent-primary h-3.5 w-3.5 cursor-pointer"
                 />
                 <span>Reject import</span>
               </label>
@@ -509,30 +487,30 @@ export function BulkUploadModal({
       {/* STEP 3: Results Summary Screen */}
       {step === 3 && (
         <div className="space-y-6 text-center py-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-600 mx-auto flex items-center justify-center">
-            <CheckCircle2 className="w-8 h-8" />
+          <div className="size-14 rounded-full bg-success/10 text-success border border-success/25 mx-auto flex items-center justify-center">
+            <CheckCircle2 className="size-7" />
           </div>
 
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-foreground">Import Completed Successfully</h3>
-            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+            <h3 className="text-base font-semibold text-foreground">Import Completed Successfully</h3>
+            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
               {importResults?.message}
             </p>
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-3 p-4 bg-muted/20 border border-border rounded-xl">
-            <div className="p-2 bg-background border border-border/60 rounded-lg">
-              <p className="text-[11px] text-muted-foreground font-medium">Created</p>
-              <p className="text-lg font-bold text-emerald-600">{importResults?.successCount}</p>
+          <div className="grid grid-cols-3 gap-3 p-4 bg-muted/30 border border-border rounded-lg">
+            <div className="p-3 bg-background border border-border rounded-md">
+              <p className="text-xs text-muted-foreground font-medium">Created</p>
+              <p className="text-xl font-semibold text-success tabular-nums mt-0.5">{importResults?.successCount}</p>
             </div>
-            <div className="p-2 bg-background border border-border/60 rounded-lg">
-              <p className="text-[11px] text-muted-foreground font-medium">Skipped</p>
-              <p className="text-lg font-bold text-amber-600">{importResults?.skippedCount}</p>
+            <div className="p-3 bg-background border border-border rounded-md">
+              <p className="text-xs text-muted-foreground font-medium">Skipped</p>
+              <p className="text-xl font-semibold text-warning tabular-nums mt-0.5">{importResults?.skippedCount}</p>
             </div>
-            <div className="p-2 bg-background border border-border/60 rounded-lg">
-              <p className="text-[11px] text-muted-foreground font-medium">Errors</p>
-              <p className="text-lg font-bold text-destructive">{importResults?.errorCount}</p>
+            <div className="p-3 bg-background border border-border rounded-md">
+              <p className="text-xs text-muted-foreground font-medium">Errors</p>
+              <p className="text-xl font-semibold text-destructive tabular-nums mt-0.5">{importResults?.errorCount}</p>
             </div>
           </div>
         </div>

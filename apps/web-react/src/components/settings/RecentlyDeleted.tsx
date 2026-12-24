@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -209,20 +210,20 @@ export function RecentlyDeleted() {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
-      <Card className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-        <CardHeader className="p-5 md:p-6 border-b border-border/50 bg-muted/10">
-          <CardTitle className="text-sm md:text-base font-bold text-foreground">
+      <Card className="overflow-hidden py-0 gap-0">
+        <CardHeader className="p-5 md:p-6 border-b border-border">
+          <CardTitle className="text-base font-semibold text-foreground">
             Recently Deleted
           </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground mt-0.5">
+          <CardDescription className="text-sm text-muted-foreground mt-0.5">
             Recover deleted records within your workspace data retention window, or delete them permanently.
           </CardDescription>
         </CardHeader>
 
         {/* Tab & Search Toolbar */}
-        <div className="p-3.5 border-b border-border/60 bg-muted/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Category Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0">
+          <div className="inline-flex h-9 items-center rounded-lg bg-muted p-1 gap-1 overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -234,13 +235,13 @@ export function RecentlyDeleted() {
                     setActiveTab(tab.id);
                     setSelectedIds([]);
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                      ? "bg-background text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="size-3.5" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -248,21 +249,21 @@ export function RecentlyDeleted() {
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-60 shrink-0">
-            <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full md:w-64 shrink-0">
+            <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search deleted records..."
-              className="h-8 pl-8 pr-7 text-xs bg-background border-border/60"
+              className="pl-9 pr-8"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
               >
-                <X className="w-3 h-3" />
+                <X className="size-3.5" />
               </button>
             )}
           </div>
@@ -270,19 +271,13 @@ export function RecentlyDeleted() {
 
         {/* Bulk Action Header when items selected */}
         {selectedIds.length > 0 && (
-          <div className="px-4 py-2 bg-primary/10 border-b border-primary/20 flex items-center justify-between gap-3">
-            <span className="text-xs font-bold text-primary">
+          <div className="px-4 py-2.5 bg-muted/50 border-b border-border flex items-center justify-between gap-3">
+            <span className="text-xs font-medium text-foreground">
               {selectedIds.length} item{selectedIds.length > 1 ? "s" : ""} selected
             </span>
             <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-7 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
-                onClick={handleBulkRestore}
-              >
-                <RotateCcw className="w-3 h-3 text-primary" />
+              <Button type="button" variant="outline" size="sm" onClick={handleBulkRestore}>
+                <RotateCcw className="size-3.5" />
                 Restore Selected
               </Button>
               {canPermanentlyDelete && (
@@ -290,10 +285,9 @@ export function RecentlyDeleted() {
                   type="button"
                   variant="destructive"
                   size="sm"
-                  className="h-7 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
                   onClick={() => setIsBulkModalOpen(true)}
                 >
-                  <Trash2 className="w-3 h-3" />
+                  <Trash2 className="size-3.5" />
                   Delete Permanently
                 </Button>
               )}
@@ -305,21 +299,21 @@ export function RecentlyDeleted() {
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center p-12">
-              <Loader2 className="w-6 h-6 text-primary animate-spin" />
+              <Loader2 className="size-6 text-muted-foreground animate-spin" />
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="text-center py-12 px-4">
-              <Trash2 className="w-8 h-8 text-muted-foreground mx-auto mb-2 opacity-50" />
-              <p className="text-xs font-semibold text-foreground">Trash is empty</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <Trash2 className="size-8 text-muted-foreground mx-auto mb-2 opacity-50" />
+              <p className="text-sm font-medium text-foreground">Trash is empty</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Deleted invoices, estimates, credit notes, and customer records will appear here.
               </p>
             </div>
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-transparent bg-muted/10 border-border/60">
-                  <TableHead className="w-10 py-2.5">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-10">
                     <Checkbox
                       checked={
                         filteredItems.length > 0 && selectedIds.length === filteredItems.length
@@ -327,50 +321,49 @@ export function RecentlyDeleted() {
                       onCheckedChange={(checked) => toggleSelectAll(Boolean(checked))}
                     />
                   </TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Record</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Category</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5">Deleted At</TableHead>
-                  <TableHead className="text-[11px] font-bold uppercase tracking-wider py-2.5 text-right">Actions</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Record</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Category</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground">Deleted At</TableHead>
+                  <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredItems.map((item) => {
                   const isSelected = selectedIds.includes(item.id);
                   return (
-                    <TableRow key={item.id} className="border-border/50 hover:bg-muted/20">
-                      <TableCell className="py-2.5">
+                    <TableRow key={item.id}>
+                      <TableCell>
                         <Checkbox
                           checked={isSelected}
                           onCheckedChange={() => toggleSelectItem(item.id)}
                         />
                       </TableCell>
 
-                      <TableCell className="py-2.5">
-                        <span className="text-xs font-semibold text-foreground">
+                      <TableCell>
+                        <span className="text-sm font-medium text-foreground">
                           {item.title || item.name || item.number || "Untitled Record"}
                         </span>
                       </TableCell>
 
-                      <TableCell className="py-2.5">
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-muted text-muted-foreground capitalize">
+                      <TableCell>
+                        <Badge variant="secondary" size="sm" className="capitalize">
                           {item.entity_type.replace("_", " ")}
-                        </span>
+                        </Badge>
                       </TableCell>
 
-                      <TableCell className="py-2.5 text-xs text-muted-foreground font-mono">
+                      <TableCell className="text-xs text-muted-foreground tabular-nums">
                         {formatDate(item.deleted_at)}
                       </TableCell>
 
-                      <TableCell className="py-2.5 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <TableCell className="text-right">
+                        <div className="flex items-center justify-end gap-2">
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant="outline"
                             size="sm"
-                            className="h-7 px-2 text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/10 gap-1 cursor-pointer"
                             onClick={() => handleRestore(item)}
                           >
-                            <RotateCcw className="w-3 h-3" />
+                            <RotateCcw className="size-3.5" />
                             Restore
                           </Button>
                           {canPermanentlyDelete && (
@@ -378,13 +371,13 @@ export function RecentlyDeleted() {
                               type="button"
                               variant="ghost"
                               size="sm"
-                              className="h-7 px-2 text-[10px] font-bold uppercase tracking-wider text-destructive hover:bg-destructive/10 gap-1 cursor-pointer"
+                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
                               onClick={() => {
                                 setItemToDelete(item);
                                 setIsPermanentModalOpen(true);
                               }}
                             >
-                              <Trash2 className="w-3 h-3" />
+                              <Trash2 className="size-3.5" />
                               Delete
                             </Button>
                           )}
@@ -401,33 +394,32 @@ export function RecentlyDeleted() {
 
       {/* Delete Single Permanent Confirmation Dialog */}
       <Dialog open={isPermanentModalOpen} onOpenChange={setIsPermanentModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl bg-card border border-border">
-          <div className="p-6 border-b border-border/40 bg-muted/20">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
+          <div className="p-6 border-b border-border">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold text-destructive flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" />
+              <DialogTitle className="text-destructive flex items-center gap-2">
+                <AlertTriangle className="size-4" />
                 Permanently Delete Record
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-1">
+              <DialogDescription className="mt-1">
                 Are you sure you want to permanently delete{" "}
-                <span className="text-foreground font-bold">
+                <span className="text-foreground font-medium">
                   {itemToDelete?.title || itemToDelete?.name || itemToDelete?.entity_type}
                 </span>?
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="p-5 text-xs text-destructive font-medium leading-relaxed bg-destructive/5 border-y border-destructive/15">
+          <div className="p-6 text-sm text-muted-foreground">
             This action cannot be undone. All database records associated with this item will be completely removed.
           </div>
 
-          <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex justify-end gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={() => setIsPermanentModalOpen(false)}
-              className="text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -435,15 +427,11 @@ export function RecentlyDeleted() {
               type="button"
               variant="destructive"
               size="sm"
+              loading={isDeletingPermanent}
               disabled={isDeletingPermanent}
               onClick={handlePermanentDelete}
-              className="text-xs font-bold gap-1.5"
             >
-              {isDeletingPermanent ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Trash2 className="w-3.5 h-3.5" />
-              )}
+              {!isDeletingPermanent && <Trash2 className="size-3.5" />}
               Delete Permanently
             </Button>
           </DialogFooter>
@@ -452,30 +440,29 @@ export function RecentlyDeleted() {
 
       {/* Bulk Permanent Delete Dialog */}
       <Dialog open={isBulkModalOpen} onOpenChange={setIsBulkModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl bg-card border border-border">
-          <div className="p-6 border-b border-border/40 bg-muted/20">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
+          <div className="p-6 border-b border-border">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold text-destructive flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" />
+              <DialogTitle className="text-destructive flex items-center gap-2">
+                <AlertTriangle className="size-4" />
                 Permanently Delete {selectedIds.length} Records
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-1">
+              <DialogDescription className="mt-1">
                 This will permanently delete all selected items from the trash.
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="p-5 text-xs text-destructive font-medium leading-relaxed bg-destructive/5 border-y border-destructive/15">
+          <div className="p-6 text-sm text-muted-foreground">
             This action is irreversible. All selected records will be erased forever.
           </div>
 
-          <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex justify-end gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={() => setIsBulkModalOpen(false)}
-              className="text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -483,15 +470,11 @@ export function RecentlyDeleted() {
               type="button"
               variant="destructive"
               size="sm"
+              loading={isBulkDeleting}
               disabled={isBulkDeleting}
               onClick={handleBulkPermanentDelete}
-              className="text-xs font-bold gap-1.5"
             >
-              {isBulkDeleting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Trash2 className="w-3.5 h-3.5" />
-              )}
+              {!isBulkDeleting && <Trash2 className="size-3.5" />}
               Delete Permanently
             </Button>
           </DialogFooter>

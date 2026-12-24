@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Mail, ArrowLeft } from "lucide-react";
 import { useAccountivaLogo } from "@/lib/brand";
 
@@ -39,12 +40,13 @@ export default function CheckEmail() {
         </CardContent>
 
         <CardFooter>
-          <Button asChild variant="ghost" className="w-full text-muted-foreground hover:text-foreground">
-            <Link to="/login">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to login
-            </Link>
-          </Button>
+          <Link
+            to="/login"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full text-muted-foreground hover:text-foreground")}
+          >
+            <ArrowLeft className="size-4" />
+            Back to login
+          </Link>
         </CardFooter>
       </Card>
     </div>

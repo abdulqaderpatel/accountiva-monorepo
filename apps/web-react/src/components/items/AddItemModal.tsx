@@ -342,14 +342,13 @@ export function AddItemModal({
       title={itemToEdit ? "Edit Item / Service" : "New Item / Service"}
       description="Create or manage catalog entries with automated stock valuation and pricing."
       footer={
-        <div className="flex items-center justify-end gap-3 w-full">
+        <div className="flex items-center justify-end gap-2 w-full">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
             disabled={isSaving}
-            className="cursor-pointer"
           >
             Cancel
           </Button>
@@ -358,7 +357,6 @@ export function AddItemModal({
             size="sm"
             loading={isSaving}
             onClick={handleSubmit}
-            className="gap-2 font-bold cursor-pointer"
           >
             <span>{itemToEdit ? "Update Item" : "Save Item"}</span>
           </Button>
@@ -367,22 +365,22 @@ export function AddItemModal({
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* ================= 1. TWO-LEVEL CLASSIFICATION ENGINE ================= */}
-        <div className="space-y-4 rounded-xl border border-border/80 bg-muted/20 p-4">
-          <Label className="text-xs font-semibold block text-foreground">Item Type</Label>
+        <div className="space-y-4 rounded-lg border border-border bg-muted/30 p-4">
+          <Label className="block">Item Type</Label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* PRODUCT CARD */}
             <div
               onClick={() => selectType("Product")}
               className={cn(
-                "p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3",
+                "p-3.5 rounded-lg border transition-colors cursor-pointer flex items-start gap-3",
                 type === "Product"
-                  ? "border-primary bg-background shadow-xs ring-1 ring-primary/20"
-                  : "border-border bg-card/60 hover:bg-muted/40 text-muted-foreground"
+                  ? "border-primary bg-background shadow-xs"
+                  : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
               )}
             >
               <div
                 className={cn(
-                  "size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors",
+                  "size-9 rounded-md flex items-center justify-center shrink-0 transition-colors",
                   type === "Product" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                 )}
               >
@@ -390,9 +388,9 @@ export function AddItemModal({
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-semibold text-foreground">Product</h4>
+                  <h4 className="text-sm font-medium text-foreground">Product</h4>
                   {type === "Product" && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20">
+                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
                       Selected
                     </span>
                   )}
@@ -407,15 +405,15 @@ export function AddItemModal({
             <div
               onClick={() => selectType("Service")}
               className={cn(
-                "p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3",
+                "p-3.5 rounded-lg border transition-colors cursor-pointer flex items-start gap-3",
                 type === "Service"
-                  ? "border-primary bg-background shadow-xs ring-1 ring-primary/20"
-                  : "border-border bg-card/60 hover:bg-muted/40 text-muted-foreground"
+                  ? "border-primary bg-background shadow-xs"
+                  : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
               )}
             >
               <div
                 className={cn(
-                  "size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors",
+                  "size-9 rounded-md flex items-center justify-center shrink-0 transition-colors",
                   type === "Service" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                 )}
               >
@@ -423,9 +421,9 @@ export function AddItemModal({
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-semibold text-foreground">Service</h4>
+                  <h4 className="text-sm font-medium text-foreground">Service</h4>
                   {type === "Service" && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20">
+                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
                       Selected
                     </span>
                   )}
@@ -439,17 +437,17 @@ export function AddItemModal({
 
           {/* SUB-TYPE (PRODUCT ONLY) */}
           {type === "Product" && (
-            <div className="pt-3 border-t border-border/60 space-y-2">
-              <Label className="text-xs font-medium text-muted-foreground block">
+            <div className="pt-3 border-t border-border space-y-2">
+              <Label className="text-xs text-muted-foreground block">
                 Inventory Tracking Method
               </Label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label
                   className={cn(
-                    "flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all",
+                    "flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors",
                     productType === "Inventory"
                       ? "border-primary bg-background shadow-xs"
-                      : "border-border bg-card/60 hover:bg-muted/40 text-muted-foreground"
+                      : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
                   )}
                 >
                   <input
@@ -460,17 +458,17 @@ export function AddItemModal({
                     className="accent-primary size-4"
                   />
                   <div>
-                    <span className="text-xs font-semibold block text-foreground">Inventory Product</span>
-                    <span className="text-[11px] text-muted-foreground">Quantities & stock movement dynamically tracked</span>
+                    <span className="text-xs font-medium block text-foreground">Inventory Product</span>
+                    <span className="text-[11px] text-muted-foreground">Quantities &amp; stock movement dynamically tracked</span>
                   </div>
                 </label>
 
                 <label
                   className={cn(
-                    "flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all",
+                    "flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors",
                     productType === "Non-Inventory"
                       ? "border-primary bg-background shadow-xs"
-                      : "border-border bg-card/60 hover:bg-muted/40 text-muted-foreground"
+                      : "border-border bg-card hover:bg-accent/50 text-muted-foreground"
                   )}
                 >
                   <input
@@ -481,7 +479,7 @@ export function AddItemModal({
                     className="accent-primary size-4"
                   />
                   <div>
-                    <span className="text-xs font-semibold block text-foreground">Non-Inventory Product</span>
+                    <span className="text-xs font-medium block text-foreground">Non-Inventory Product</span>
                     <span className="text-[11px] text-muted-foreground">Goods bought/sold without quantity tracking</span>
                   </div>
                 </label>
@@ -491,14 +489,14 @@ export function AddItemModal({
         </div>
 
         {/* ================= 2. BASIC DETAILS ================= */}
-        <div className="space-y-4 rounded-xl border border-border/80 bg-card p-4 shadow-2xs">
-          <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
+        <div className="space-y-4 rounded-lg border border-border bg-card p-4">
+          <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
             <Layers className="size-4 text-muted-foreground" /> Basic Information
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5 md:col-span-2">
-              <Label htmlFor="itemName" className="text-xs font-semibold">
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="itemName">
                 {type === "Product" ? "Product Name" : "Service Name"} <span className="text-destructive">*</span>
               </Label>
               <Input
@@ -506,7 +504,7 @@ export function AddItemModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={type === "Product" ? "e.g. Wireless Ergonomic Mouse" : "e.g. Financial Consulting"}
-                className={cn("text-xs", errors.name && "border-destructive")}
+                className={cn(errors.name && "border-destructive")}
                 required
               />
               {errors.name && (
@@ -516,13 +514,13 @@ export function AddItemModal({
               )}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="itemSku" className="text-xs font-semibold">Item Code / SKU</Label>
+                <Label htmlFor="itemSku">Item Code / SKU</Label>
                 <button
                   type="button"
                   onClick={generateSku}
-                  className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-muted-foreground hover:text-foreground hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className="size-3" /> Auto-generate
                 </button>
@@ -532,7 +530,7 @@ export function AddItemModal({
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
                 placeholder="e.g. PRD-1002"
-                className={cn("font-mono text-xs", errors.sku && "border-destructive ring-destructive/20")}
+                className={cn("tabular-nums", errors.sku && "border-destructive")}
               />
               {errors.sku && (
                 <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -541,8 +539,8 @@ export function AddItemModal({
               )}
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Unit of Measure (UOM)</Label>
+            <div className="space-y-2">
+              <Label>Unit of Measure (UOM)</Label>
               <Select
                 value={uom}
                 onChange={setUom}
@@ -550,14 +548,14 @@ export function AddItemModal({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="hsnCode" className="text-xs font-semibold">HSN / SAC Code</Label>
+            <div className="space-y-2">
+              <Label htmlFor="hsnCode">HSN / SAC Code</Label>
               <Input
                 id="hsnCode"
                 value={hsnSacCode}
                 onChange={(e) => setHsnSacCode(e.target.value)}
                 placeholder="e.g. 84713010"
-                className={cn("font-mono text-xs", errors.hsnSacCode && "border-destructive ring-destructive/20")}
+                className={cn("tabular-nums", errors.hsnSacCode && "border-destructive")}
               />
               {errors.hsnSacCode && (
                 <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -566,8 +564,8 @@ export function AddItemModal({
               )}
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Tax Preference</Label>
+            <div className="space-y-2">
+              <Label>Tax Preference</Label>
               <Select
                 value={taxPreference}
                 onChange={setTaxPreference}
@@ -580,13 +578,13 @@ export function AddItemModal({
         {/* ================= 3. SALES & PURCHASE PRICING ================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Sales Information */}
-          <div className="space-y-4 rounded-xl border border-border/80 bg-card p-4 shadow-2xs">
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
+          <div className="space-y-4 rounded-lg border border-border bg-card p-4">
+            <h3 className="text-sm font-medium text-foreground">
               Sales Information
             </h3>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="sellingPrice" className="text-xs font-semibold">
+            <div className="space-y-2">
+              <Label htmlFor="sellingPrice">
                 Selling Price ({currencySymbol}) <span className="text-destructive">*</span>
               </Label>
               <Input
@@ -596,7 +594,7 @@ export function AddItemModal({
                 value={sellingPrice}
                 onChange={(e) => setSellingPrice(e.target.value)}
                 placeholder="0.00"
-                className={cn("text-xs font-mono", errors.sellingPrice && "border-destructive ring-destructive/20")}
+                className={cn("tabular-nums", errors.sellingPrice && "border-destructive")}
                 required
               />
               {errors.sellingPrice && (
@@ -606,8 +604,8 @@ export function AddItemModal({
               )}
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Sales Tax Rate</Label>
+            <div className="space-y-2">
+              <Label>Sales Tax Rate</Label>
               <Select
                 value={salesTaxRate}
                 onChange={setSalesTaxRate}
@@ -615,8 +613,8 @@ export function AddItemModal({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Income Account</Label>
+            <div className="space-y-2">
+              <Label>Income Account</Label>
               <Select
                 value={incomeAccount}
                 onChange={setIncomeAccount}
@@ -624,29 +622,26 @@ export function AddItemModal({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="salesDesc" className="text-xs font-semibold">Sales Description</Label>
+            <div className="space-y-2">
+              <Label htmlFor="salesDesc">Sales Description</Label>
               <Textarea
                 id="salesDesc"
                 rows={2}
                 value={salesDescription}
                 onChange={(e) => setSalesDescription(e.target.value)}
                 placeholder="Description shown on client invoices..."
-                className="text-xs"
               />
             </div>
           </div>
 
           {/* Purchase Information */}
-          <div className="space-y-4 rounded-xl border border-border/80 bg-card p-4 shadow-2xs">
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
+          <div className="space-y-4 rounded-lg border border-border bg-card p-4">
+            <h3 className="text-sm font-medium text-foreground">
               Purchase Information
             </h3>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="costPrice" className="text-xs font-semibold">
-                Cost Price ({currencySymbol})
-              </Label>
+            <div className="space-y-2">
+              <Label htmlFor="costPrice">Cost Price ({currencySymbol})</Label>
               <Input
                 id="costPrice"
                 type="number"
@@ -654,7 +649,7 @@ export function AddItemModal({
                 value={costPrice}
                 onChange={(e) => setCostPrice(e.target.value)}
                 placeholder="0.00"
-                className={cn("text-xs font-mono", errors.costPrice && "border-destructive ring-destructive/20")}
+                className={cn("tabular-nums", errors.costPrice && "border-destructive")}
               />
               {errors.costPrice && (
                 <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -663,8 +658,8 @@ export function AddItemModal({
               )}
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Purchase Tax Rate</Label>
+            <div className="space-y-2">
+              <Label>Purchase Tax Rate</Label>
               <Select
                 value={purchaseTaxRate}
                 onChange={setPurchaseTaxRate}
@@ -672,8 +667,8 @@ export function AddItemModal({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Expense / COGS Account</Label>
+            <div className="space-y-2">
+              <Label>Expense / COGS Account</Label>
               <Select
                 value={expenseAccount}
                 onChange={setExpenseAccount}
@@ -681,15 +676,14 @@ export function AddItemModal({
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="purchDesc" className="text-xs font-semibold">Purchase Description</Label>
+            <div className="space-y-2">
+              <Label htmlFor="purchDesc">Purchase Description</Label>
               <Textarea
                 id="purchDesc"
                 rows={2}
                 value={purchaseDescription}
                 onChange={(e) => setPurchaseDescription(e.target.value)}
                 placeholder="Description shown on purchase bills..."
-                className="text-xs"
               />
             </div>
           </div>
@@ -697,14 +691,14 @@ export function AddItemModal({
 
         {/* ================= 4. INVENTORY DETAILS (IF INVENTORY PRODUCT) ================= */}
         {type === "Product" && productType === "Inventory" && (
-          <div className="space-y-4 rounded-xl border border-border/80 bg-card p-4 shadow-2xs">
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
-              <Package className="size-4 text-muted-foreground" /> Inventory Tracking & Valuation
+          <div className="space-y-4 rounded-lg border border-border bg-card p-4">
+            <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
+              <Package className="size-4 text-muted-foreground" /> Inventory Tracking &amp; Valuation
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-semibold">Inventory Asset Account</Label>
+              <div className="space-y-2 sm:col-span-2">
+                <Label>Inventory Asset Account</Label>
                 <Select
                   value={inventoryAccount}
                   onChange={setInventoryAccount}
@@ -712,8 +706,8 @@ export function AddItemModal({
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="openingStock" className="text-xs font-semibold">
+              <div className="space-y-2">
+                <Label htmlFor="openingStock">
                   Opening Stock Quantity <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -722,7 +716,7 @@ export function AddItemModal({
                   value={openingStock}
                   onChange={(e) => setOpeningStock(e.target.value)}
                   placeholder="0"
-                  className={cn("text-xs font-mono", errors.openingStock && "border-destructive ring-destructive/20")}
+                  className={cn("tabular-nums", errors.openingStock && "border-destructive")}
                 />
                 {errors.openingStock && (
                   <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -731,12 +725,12 @@ export function AddItemModal({
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="valuationRate" className="text-xs font-semibold">
+              <div className="space-y-2">
+                <Label htmlFor="valuationRate">
                   Cost Per Unit / Valuation Rate ({currencySymbol}) <span className="text-destructive">*</span>
                 </Label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs text-muted-foreground font-mono">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                     {currencySymbol}
                   </span>
                   <Input
@@ -746,7 +740,7 @@ export function AddItemModal({
                     value={valuationRate}
                     onChange={(e) => setValuationRate(e.target.value)}
                     placeholder="0.00"
-                    className={cn("pl-7 text-xs font-mono", errors.valuationRate && "border-destructive ring-destructive/20")}
+                    className={cn("pl-7 tabular-nums", errors.valuationRate && "border-destructive")}
                   />
                 </div>
                 {errors.valuationRate && (
@@ -756,8 +750,8 @@ export function AddItemModal({
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="asOfDate" className="text-xs font-semibold">
+              <div className="space-y-2">
+                <Label htmlFor="asOfDate">
                   As of Date <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -765,7 +759,7 @@ export function AddItemModal({
                   type="date"
                   value={asOfDate}
                   onChange={(e) => setAsOfDate(e.target.value)}
-                  className={cn("text-xs", errors.asOfDate && "border-destructive ring-destructive/20")}
+                  className={cn(errors.asOfDate && "border-destructive")}
                 />
                 {errors.asOfDate && (
                   <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -774,10 +768,10 @@ export function AddItemModal({
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="reorderPoint" className="text-xs font-semibold flex items-center justify-between">
-                  <span>Reorder Point / Safety Stock Level</span>
-                  <span className="text-[10px] text-muted-foreground font-normal">Triggers Low Stock Alert</span>
+              <div className="space-y-2">
+                <Label htmlFor="reorderPoint" className="flex items-center justify-between">
+                  <span>Reorder Point</span>
+                  <span className="text-xs text-muted-foreground font-normal">Low stock alert</span>
                 </Label>
                 <Input
                   id="reorderPoint"
@@ -785,7 +779,7 @@ export function AddItemModal({
                   value={reorderPoint}
                   onChange={(e) => setReorderPoint(e.target.value)}
                   placeholder="5"
-                  className={cn("text-xs font-mono", errors.reorderPoint && "border-destructive ring-destructive/20")}
+                  className={cn("tabular-nums", errors.reorderPoint && "border-destructive")}
                 />
                 {errors.reorderPoint && (
                   <p className="text-xs text-destructive flex items-center gap-1 mt-1">

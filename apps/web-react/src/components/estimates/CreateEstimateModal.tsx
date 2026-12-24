@@ -620,7 +620,6 @@ export function CreateEstimateModal({
               size="sm"
               onClick={onClose}
               disabled={isSaving}
-              className="cursor-pointer"
             >
               Cancel
             </Button>
@@ -631,10 +630,9 @@ export function CreateEstimateModal({
                 size="sm"
                 disabled={isSaving}
                 onClick={() => void handleSubmit(undefined, "print")}
-                className="gap-1.5 font-medium cursor-pointer"
               >
                 <Printer className="size-3.5" />
-                <span>Save & Print</span>
+                <span>Save &amp; Print</span>
               </Button>
               <Button
                 type="button"
@@ -643,10 +641,9 @@ export function CreateEstimateModal({
                 loading={isSavingAndSending}
                 disabled={isSaving}
                 onClick={() => void handleSubmit(undefined, "email")}
-                className="gap-1.5 font-medium border-primary/30 text-primary hover:bg-primary/5 cursor-pointer"
               >
-                <Mail className="size-3.5" />
-                <span>Save & Email</span>
+                {!isSavingAndSending && <Mail className="size-3.5" />}
+                <span>Save &amp; Email</span>
               </Button>
               <Button
                 type="button"
@@ -654,7 +651,6 @@ export function CreateEstimateModal({
                 loading={!isSavingAndSending && isSaving}
                 disabled={isSaving}
                 onClick={(e) => void handleSubmit(e, "close")}
-                className="gap-2 font-bold cursor-pointer"
               >
                 <span>Save &amp; Close</span>
               </Button>
@@ -1121,10 +1117,10 @@ export function CreateEstimateModal({
                       <button
                         type="button"
                         onClick={() => setAutoRoundOff((prev) => !prev)}
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-medium transition-colors cursor-pointer ${
+                        className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
                           autoRoundOff
                             ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-muted-foreground hover:text-foreground"
+                            : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                         }`}
                       >
                         Auto {autoRoundOff ? "ON" : "OFF"}
@@ -1162,16 +1158,16 @@ export function CreateEstimateModal({
           </div>
 
           {/* Estimate Live Breakdown Card */}
-          <div className="rounded-xl border border-border/80 bg-muted/30 p-4 space-y-2 text-xs">
+          <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-2 text-xs">
             <div className="flex items-center justify-between font-medium text-muted-foreground">
               <span>Line Items Subtotal</span>
-              <span className="font-mono text-foreground font-semibold">
+              <span className="tabular-nums text-foreground font-semibold">
                 {formatCurrency(subtotal, currencyCode)}
               </span>
             </div>
 
             {Boolean(discountType && discountAmount > 0) && (
-              <div className="flex items-center justify-between font-medium text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center justify-between font-medium text-success">
                 <span>
                   Discount{" "}
                   {discountType === "percentage"

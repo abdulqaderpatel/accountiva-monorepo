@@ -297,7 +297,7 @@ export function InvoiceFilterBar({
 
           <DropdownMenuContent align="start" className="w-64">
             {/* Default Views */}
-            <DropdownMenuLabel className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-2 py-1.5">
+            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground px-2 py-1.5">
               Default Views
             </DropdownMenuLabel>
             <DropdownMenuGroup>
@@ -326,7 +326,7 @@ export function InvoiceFilterBar({
             {customPresets.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-2 py-1.5">
+                <DropdownMenuLabel className="text-xs font-medium text-muted-foreground px-2 py-1.5">
                   My Custom Views
                 </DropdownMenuLabel>
                 <DropdownMenuGroup>
@@ -347,7 +347,7 @@ export function InvoiceFilterBar({
                             {preset.name}
                           </span>
                           {preset.is_default && (
-                            <span className="text-[9px] px-1 py-0.2 rounded bg-muted text-muted-foreground uppercase font-bold">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">
                               Default
                             </span>
                           )}
@@ -628,7 +628,7 @@ export function InvoiceFilterBar({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label className="text-[10px] text-muted-foreground font-medium uppercase">
+                <Label className="text-xs text-muted-foreground font-medium">
                   Min ({currencySymbol})
                 </Label>
                 <Input
@@ -636,12 +636,12 @@ export function InvoiceFilterBar({
                   value={draftMin}
                   onChange={(e) => setDraftMin(e.target.value)}
                   placeholder="0"
-                  className="h-7 text-xs"
+                  className="h-8 text-xs"
                   onKeyDown={(e) => e.key === "Enter" && applyAmount()}
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-[10px] text-muted-foreground font-medium uppercase">
+                <Label className="text-xs text-muted-foreground font-medium">
                   Max ({currencySymbol})
                 </Label>
                 <Input
@@ -649,7 +649,7 @@ export function InvoiceFilterBar({
                   value={draftMax}
                   onChange={(e) => setDraftMax(e.target.value)}
                   placeholder="Max"
-                  className="h-7 text-xs"
+                  className="h-8 text-xs"
                   onKeyDown={(e) => e.key === "Enter" && applyAmount()}
                 />
               </div>
@@ -733,9 +733,9 @@ export function InvoiceFilterBar({
           variant="outline"
           size="sm"
           className={cn(
-            "h-8 text-xs px-2.5 gap-1.5 cursor-pointer font-normal transition-all shrink-0 select-none",
+            "h-8 text-xs px-2.5 gap-1.5 cursor-pointer font-normal transition-colors shrink-0 select-none",
             filters.bookmarkedOnly
-              ? "bg-blue-600 text-white dark:bg-blue-600 dark:text-white border-blue-600 hover:bg-blue-700 hover:text-white font-semibold shadow-xs"
+              ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 hover:text-primary-foreground font-medium"
               : "border-dashed text-muted-foreground hover:text-foreground"
           )}
           onClick={() => onUpdateFilter("bookmarkedOnly", !filters.bookmarkedOnly)}
@@ -743,7 +743,7 @@ export function InvoiceFilterBar({
           <BookmarkIcon
             className={cn(
               "size-3.5",
-              filters.bookmarkedOnly ? "fill-white text-white" : "text-muted-foreground"
+              filters.bookmarkedOnly ? "fill-current" : "text-muted-foreground"
             )}
           />
           <span>Bookmarked</span>

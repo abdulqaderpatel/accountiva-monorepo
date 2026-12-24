@@ -136,129 +136,126 @@ export function SavePresetDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[460px] p-6">
-        <DialogHeader className="space-y-1">
-          <DialogTitle className="text-base font-bold">Save Current View as Preset</DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
+      <DialogContent className="sm:max-w-[460px] p-0 gap-0 overflow-hidden">
+        <DialogHeader className="p-6 border-b border-border space-y-1">
+          <DialogTitle>Save Current View as Preset</DialogTitle>
+          <DialogDescription>
             Save this customized filter configuration to your quick views bar for 1-click access.
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSave} className="space-y-4 py-2">
-          {/* Active criteria chips preview */}
-          {filterChips.length > 0 && (
-            <div className="p-3 bg-muted/40 rounded-xl border border-border/50 space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
-                Included Filter Conditions
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {filterChips.map((chip, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center text-[11px] px-2 py-0.5 rounded-md bg-background border border-border text-foreground font-medium"
-                  >
-                    <span className="text-muted-foreground mr-1">{chip.label}:</span>
-                    {chip.value}
-                  </span>
-                ))}
+        <form onSubmit={handleSave}>
+          <div className="p-6 space-y-4">
+            {/* Active criteria chips preview */}
+            {filterChips.length > 0 && (
+              <div className="p-3 bg-muted/40 rounded-md border border-border space-y-2">
+                <span className="text-xs font-medium text-muted-foreground block">
+                  Included filter conditions
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {filterChips.map((chip, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center text-xs px-2 py-0.5 rounded-md bg-background border border-border text-foreground font-medium"
+                    >
+                      <span className="text-muted-foreground mr-1">{chip.label}:</span>
+                      {chip.value}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Name Field */}
+            <div className="space-y-2">
+              <Label htmlFor="preset-name">
+                View Name <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="preset-name"
+                placeholder="e.g. Overdue Invoices > ₹50,000"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (nameError) setNameError("");
+                }}
+                error={Boolean(nameError)}
+                autoFocus
+              />
+              {nameError && <p className="text-xs text-destructive">{nameError}</p>}
+            </div>
+
+            {/* Description Field */}
+            <div className="space-y-2">
+              <Label htmlFor="preset-desc">Description (Optional)</Label>
+              <Input
+                id="preset-desc"
+                placeholder="Brief note on what this view tracks"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </div>
+
+            {/* Icon Selector */}
+            <div className="space-y-2">
+              <Label>Icon</Label>
+              <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
+                {AVAILABLE_ICONS.map((item) => {
+                  const IconComp = item.component;
+                  const isSelected = selectedIcon === item.name;
+                  return (
+                    <button
+                      key={item.name}
+                      type="button"
+                      onClick={() => setSelectedIcon(item.name)}
+                      className={cn(
+                        "size-8 rounded-md border flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                        isSelected
+                          ? "border-primary bg-accent text-foreground"
+                          : "border-border hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <IconComp className="size-4" />
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          )}
 
-          {/* Name Field */}
-          <div className="space-y-1.5">
-            <Label htmlFor="preset-name" className="text-xs font-semibold">
-              View Name <span className="text-destructive">*</span>
-            </Label>
-            <Input
-              id="preset-name"
-              placeholder="e.g. Overdue Invoices > ₹50,000"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (nameError) setNameError("");
-              }}
-              className={cn("h-9 text-xs", nameError && "border-destructive")}
-              autoFocus
-            />
-            {nameError && <p className="text-[11px] text-destructive">{nameError}</p>}
-          </div>
-
-          {/* Description Field */}
-          <div className="space-y-1.5">
-            <Label htmlFor="preset-desc" className="text-xs font-semibold">
-              Description (Optional)
-            </Label>
-            <Input
-              id="preset-desc"
-              placeholder="Brief note on what this view tracks"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="h-9 text-xs"
-            />
-          </div>
-
-          {/* Icon Selector */}
-          <div className="space-y-1.5">
-            <Label className="text-xs font-semibold">Select Icon</Label>
-            <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-              {AVAILABLE_ICONS.map((item) => {
-                const IconComp = item.component;
-                const isSelected = selectedIcon === item.name;
-                return (
-                  <button
-                    key={item.name}
-                    type="button"
-                    onClick={() => setSelectedIcon(item.name)}
-                    className={cn(
-                      "size-8 rounded-lg border flex items-center justify-center transition-all cursor-pointer shrink-0",
-                      isSelected
-                        ? "border-primary bg-primary/10 text-primary shadow-xs"
-                        : "border-border/60 hover:bg-muted text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    <IconComp className="size-4" />
-                  </button>
-                );
-              })}
+            {/* Options Checkboxes */}
+            <div className="space-y-2.5 pt-3 border-t border-border">
+              <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
+                <Checkbox
+                  checked={isPinned}
+                  onCheckedChange={(c) => setIsPinned(Boolean(c))}
+                />
+                <span>Pin to filter bar for quick 1-click switching</span>
+              </label>
+              <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
+                <Checkbox
+                  checked={isDefault}
+                  onCheckedChange={(c) => setIsDefault(Boolean(c))}
+                />
+                <span>Set as default view when opening Invoices</span>
+              </label>
             </div>
           </div>
 
-          {/* Options Checkboxes */}
-          <div className="space-y-2 pt-1 border-t border-border/50">
-            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
-              <Checkbox
-                checked={isPinned}
-                onCheckedChange={(c) => setIsPinned(Boolean(c))}
-              />
-              <span>Pin to filter bar for quick 1-click switching</span>
-            </label>
-            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
-              <Checkbox
-                checked={isDefault}
-                onCheckedChange={(c) => setIsDefault(Boolean(c))}
-              />
-              <span>Set as default view when opening Invoices</span>
-            </label>
-          </div>
-
-          <DialogFooter className="pt-2 gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => onOpenChange(false)}
-              className="text-xs h-8 cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               size="sm"
+              loading={submitting || loading}
               disabled={submitting || loading}
-              className="text-xs h-8 cursor-pointer gap-1.5"
             >
-              {(submitting || loading) && <Loader2 className="size-3 animate-spin" />}
               <span>Save View</span>
             </Button>
           </DialogFooter>

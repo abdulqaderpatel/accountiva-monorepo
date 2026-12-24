@@ -525,14 +525,13 @@ export function CreateCreditNoteModal({
       title={isEditing ? "Edit Credit Note" : "New Credit Note"}
       description="Create a customer credit with the same details and calculations used across sales documents."
       footer={
-        <div className="flex items-center justify-end gap-3 w-full">
+        <div className="flex items-center justify-end gap-2 w-full">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
             disabled={isSaving}
-            className="cursor-pointer"
           >
             Cancel
           </Button>
@@ -543,7 +542,6 @@ export function CreateCreditNoteModal({
             loading={isSaving && submittingAction === "Draft"}
             disabled={isSaving}
             onClick={() => void handleSubmit("Draft")}
-            className="gap-2 font-bold cursor-pointer"
           >
             <span>Save as Draft</span>
           </Button>
@@ -553,7 +551,6 @@ export function CreateCreditNoteModal({
             loading={isSaving && submittingAction === "Open"}
             disabled={isSaving}
             onClick={() => void handleSubmit("Open")}
-            className="gap-2 font-bold cursor-pointer"
           >
             <span>{isEditing && status === "Open" ? "Update & Keep Open" : "Save & Open"}</span>
           </Button>
@@ -562,9 +559,9 @@ export function CreateCreditNoteModal({
     >
       <form onSubmit={(event) => event.preventDefault()} className="space-y-6">
         {/* Header Form Fields (grid of 3) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="space-y-1.5">
-            <Label className="text-xs font-semibold">Customer *</Label>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <Label>Customer <span className="text-destructive">*</span></Label>
             <Select
               value={customerId}
               onChange={handleCustomerChange}
@@ -573,26 +570,26 @@ export function CreateCreditNoteModal({
             />
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="cnNumber" className="text-xs font-semibold">Credit Note # *</Label>
+          <div className="space-y-2">
+            <Label htmlFor="cnNumber">Credit Note # <span className="text-destructive">*</span></Label>
             <Input
               id="cnNumber"
               value={creditNoteNumber}
               onChange={(e) => setCreditNoteNumber(e.target.value)}
               placeholder="e.g. CN-0001"
-              className="text-xs font-mono"
+              className="tabular-nums"
               required
             />
             {!isEditing && isNumberLoading && (
-              <p className="text-[10px] text-muted-foreground">Loading the next credit note number...</p>
+              <p className="text-xs text-muted-foreground">Loading the next credit note number...</p>
             )}
             {!isEditing && numberError && (
-              <div className="flex items-center justify-between gap-2 text-[10px] text-destructive">
+              <div className="flex items-center justify-between gap-2 text-xs text-destructive">
                 <span>{numberError}</span>
                 <button
                   type="button"
                   onClick={() => void loadNextCreditNoteNumber()}
-                  className="font-semibold underline underline-offset-2"
+                  className="font-medium underline underline-offset-2 cursor-pointer"
                 >
                   Retry
                 </button>
@@ -600,27 +597,26 @@ export function CreateCreditNoteModal({
             )}
           </div>
 
-          <div className="space-y-1.5">
-            <Label className="text-xs font-semibold">Date *</Label>
+          <div className="space-y-2">
+            <Label>Date <span className="text-destructive">*</span></Label>
             <DatePicker value={date} onChange={setDate} />
           </div>
         </div>
 
         {/* Reference Fields */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 border-t border-border/60 pt-5">
-          <div className="space-y-1.5">
-            <Label htmlFor="cnRefNumber" className="text-xs font-semibold">Reference Number</Label>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-border pt-5">
+          <div className="space-y-2">
+            <Label htmlFor="cnRefNumber">Reference Number</Label>
             <Input
               id="cnRefNumber"
               value={referenceNumber}
               onChange={(e) => setReferenceNumber(e.target.value)}
               placeholder="Optional reference number"
-              className="text-xs"
             />
           </div>
 
-          <div className="space-y-1.5">
-            <Label className="text-xs font-semibold">Reference Invoice (Optional)</Label>
+          <div className="space-y-2">
+            <Label>Reference Invoice (Optional)</Label>
             <Select
               value={referenceInvoiceId}
               onChange={handleReferenceInvoiceChange}
@@ -634,14 +630,14 @@ export function CreateCreditNoteModal({
         </div>
 
         {/* Line Items Table */}
-        <div className="border-t border-border/60 pt-5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+        <div className="border-t border-border pt-5">
+          <h3 className="text-sm font-medium text-foreground mb-3">
             Line Items
           </h3>
-          <div className="overflow-x-auto border border-border/80 rounded-xl bg-card">
-            <table className="w-full text-left border-collapse min-w-[650px] text-xs">
+          <div className="overflow-x-auto border border-border rounded-lg bg-card">
+            <table className="w-full text-left border-collapse min-w-[650px] text-sm">
               <thead>
-                <tr className="border-b border-border/60 bg-muted/30 text-[10px] uppercase font-bold tracking-widest text-muted-foreground">
+                <tr className="border-b border-border bg-muted/40 text-xs font-medium text-muted-foreground">
                   <th className="py-2.5 px-4 w-1/3">Item / Service</th>
                   <th className="py-2.5 px-2 w-20 text-center">Qty</th>
                   <th className="py-2.5 px-2 w-32 text-right">Rate ({currencySymbol})</th>
@@ -649,7 +645,7 @@ export function CreateCreditNoteModal({
                   <th className="py-2.5 px-2 w-10 text-center"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/40">
+              <tbody className="divide-y divide-border">
                 {items.map((item, idx) => (
                   <tr key={idx} className="align-top">
                     <td className="py-3 px-4">
@@ -667,7 +663,7 @@ export function CreateCreditNoteModal({
                           setItems(updated);
                         }}
                         placeholder="Description"
-                        className="mt-2 text-xs"
+                        className="mt-2"
                       />
                     </td>
                     <td className="py-3 px-2 text-center">
@@ -679,7 +675,7 @@ export function CreateCreditNoteModal({
                           updated[idx].quantity = Math.max(1, Number(e.target.value) || 1);
                           setItems(updated);
                         }}
-                        className="text-center w-20 mx-auto text-xs font-mono"
+                        className="text-center w-20 mx-auto tabular-nums"
                       />
                     </td>
                     <td className="py-3 px-2">
@@ -691,22 +687,22 @@ export function CreateCreditNoteModal({
                           updated[idx].rate = Math.max(0, Number(e.target.value) || 0);
                           setItems(updated);
                         }}
-                        className="text-right w-32 ml-auto text-xs font-mono"
+                        className="text-right w-32 ml-auto tabular-nums"
                       />
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-semibold text-xs text-foreground align-middle">
+                    <td className="py-3 px-4 text-right tabular-nums font-medium text-sm text-foreground align-middle">
                       {formatCurrency(item.quantity * item.rate, currencyCode)}
                     </td>
                     <td className="py-3 px-2 text-center align-middle">
                       <Button
                         type="button"
                         variant="ghost"
-                        size="icon"
+                        size="icon-sm"
                         onClick={() => removeLineItem(idx)}
                         disabled={items.length <= 1}
-                        className="text-destructive hover:bg-destructive/10 rounded-lg size-8 cursor-pointer"
+                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
                       >
-                        <Trash2 className="size-3.5" />
+                        <Trash2 className="size-4" />
                       </Button>
                     </td>
                   </tr>
@@ -720,37 +716,35 @@ export function CreateCreditNoteModal({
             variant="outline"
             size="sm"
             onClick={addLineItem}
-            className="mt-3 gap-1.5 text-xs font-semibold cursor-pointer"
+            className="mt-3"
           >
             <Plus className="size-3.5" /> Add Line
           </Button>
         </div>
 
         {/* Calculations and Notes 2-Col Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-border/60 pt-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-border pt-5">
           {/* Address, Notes, Custom Fields */}
           <div className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="cnBilling" className="text-xs font-semibold">Billing Address</Label>
+            <div className="space-y-2">
+              <Label htmlFor="cnBilling">Billing Address</Label>
               <Textarea
                 id="cnBilling"
                 rows={2}
                 value={billingAddress}
                 onChange={(e) => setBillingAddress(e.target.value)}
                 placeholder="Customer billing details"
-                className="text-xs"
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="cnNotes" className="text-xs font-semibold">Notes</Label>
+            <div className="space-y-2">
+              <Label htmlFor="cnNotes">Notes</Label>
               <Textarea
                 id="cnNotes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Enter notes visible to the customer"
-                className="text-xs"
               />
             </div>
 
@@ -763,15 +757,15 @@ export function CreateCreditNoteModal({
           </div>
 
           {/* Totals Summary Card */}
-          <div className="bg-muted/30 p-5 rounded-2xl border border-border/60 space-y-3.5 text-xs">
-            <div className="flex justify-between text-muted-foreground font-semibold">
+          <div className="bg-muted/30 p-5 rounded-lg border border-border space-y-3.5 text-sm">
+            <div className="flex justify-between text-muted-foreground">
               <span>Subtotal</span>
-              <span className="font-mono text-foreground font-bold">{formatCurrency(subtotal, currencyCode)}</span>
+              <span className="tabular-nums text-foreground font-medium">{formatCurrency(subtotal, currencyCode)}</span>
             </div>
 
             {/* Discount */}
-            <div className="space-y-1.5">
-              <span className="text-muted-foreground font-semibold block">Discount</span>
+            <div className="space-y-2">
+              <span className="text-muted-foreground block">Discount</span>
               <div className="grid grid-cols-1 sm:grid-cols-[1fr_110px] gap-2">
                 <Select
                   value={discountType}
@@ -786,40 +780,40 @@ export function CreateCreditNoteModal({
                   onChange={(e) => setDiscountValue(Number(e.target.value) || 0)}
                   disabled={!discountType}
                   placeholder="0"
-                  className="w-full text-right font-mono text-xs"
+                  className="w-full text-right tabular-nums"
                 />
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium text-[11px]">
+                <div className="flex justify-between text-success font-medium text-xs">
                   <span>Discount Applied</span>
-                  <span className="font-mono">-{formatCurrency(discountAmount, currencyCode)}</span>
+                  <span className="tabular-nums">-{formatCurrency(discountAmount, currencyCode)}</span>
                 </div>
               )}
             </div>
 
             {/* Shipping Charges */}
             <div className="flex justify-between items-center gap-4">
-              <span className="text-muted-foreground font-semibold">Shipping Charges ({currencySymbol})</span>
+              <span className="text-muted-foreground">Shipping Charges ({currencySymbol})</span>
               <Input
                 type="number"
                 step="0.01"
                 value={shippingCharges}
                 onChange={(e) => setShippingCharges(Number(e.target.value) || 0)}
                 placeholder="0.00"
-                className="w-28 text-right font-mono text-xs"
+                className="w-28 text-right tabular-nums"
               />
             </div>
 
             {/* Packaging Charges */}
             <div className="flex justify-between items-center gap-4">
-              <span className="text-muted-foreground font-semibold">Packaging Charges ({currencySymbol})</span>
+              <span className="text-muted-foreground">Packaging Charges ({currencySymbol})</span>
               <Input
                 type="number"
                 step="0.01"
                 value={packagingCharges}
                 onChange={(e) => setPackagingCharges(Number(e.target.value) || 0)}
                 placeholder="0.00"
-                className="w-28 text-right font-mono text-xs"
+                className="w-28 text-right tabular-nums"
               />
             </div>
 
@@ -832,7 +826,7 @@ export function CreateCreditNoteModal({
                 />
                 <Label
                   htmlFor="cn-tax-on-charges"
-                  className="text-[11px] font-medium cursor-pointer text-muted-foreground"
+                  className="text-xs font-normal cursor-pointer text-muted-foreground"
                 >
                   Apply GST/Tax on Shipping &amp; Packing charges
                 </Label>
@@ -840,15 +834,15 @@ export function CreateCreditNoteModal({
             )}
 
             {(discountAmount > 0 || (totals.taxOnCharges && (shippingCharges > 0 || packagingCharges > 0))) && (
-              <div className="flex justify-between text-muted-foreground font-medium">
+              <div className="flex justify-between text-muted-foreground">
                 <span>Taxable Value</span>
-                <span className="font-mono text-foreground font-semibold">{formatCurrency(totals.taxableValue, currencyCode)}</span>
+                <span className="tabular-nums text-foreground font-medium">{formatCurrency(totals.taxableValue, currencyCode)}</span>
               </div>
             )}
 
             {/* Tax */}
             <div className="flex justify-between items-center gap-4">
-              <span className="text-muted-foreground font-semibold">Tax / GST (%)</span>
+              <span className="text-muted-foreground">Tax / GST (%)</span>
               <div className="flex items-center gap-2">
                 <Input
                   type="number"
@@ -856,9 +850,9 @@ export function CreateCreditNoteModal({
                   value={taxPercent}
                   onChange={(e) => setTaxPercent(Number(e.target.value) || 0)}
                   placeholder="0"
-                  className="w-20 text-right font-mono text-xs"
+                  className="w-20 text-right tabular-nums"
                 />
-                <span className="font-mono text-foreground font-semibold text-[11px] min-w-[78px] text-right">
+                <span className="tabular-nums text-foreground font-medium text-xs min-w-[78px] text-right">
                   {formatCurrency(taxAmount, currencyCode)}
                 </span>
               </div>
@@ -867,14 +861,14 @@ export function CreateCreditNoteModal({
             {/* Round Off / Adjustment */}
             <div className="flex justify-between items-center gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-muted-foreground font-semibold">Round Off ({currencySymbol})</span>
+                <span className="text-muted-foreground">Round Off ({currencySymbol})</span>
                 <button
                   type="button"
                   onClick={() => setAutoRoundOff((prev) => !prev)}
-                  className={`text-[10px] px-1.5 py-0.5 rounded font-medium transition-colors cursor-pointer ${
+                  className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
                     autoRoundOff
                       ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:text-foreground"
+                      : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                   }`}
                 >
                   Auto {autoRoundOff ? "ON" : "OFF"}
@@ -887,14 +881,14 @@ export function CreateCreditNoteModal({
                 disabled={autoRoundOff}
                 onChange={(e) => setAdjustment(Number(e.target.value) || 0)}
                 placeholder="0.00"
-                className="w-28 text-right font-mono text-xs"
+                className="w-28 text-right tabular-nums"
               />
             </div>
 
             {/* Grand Total */}
-            <div className="pt-3 border-t border-border/60 flex justify-between items-center text-sm font-bold text-foreground">
+            <div className="pt-3 border-t border-border flex justify-between items-center text-base font-semibold text-foreground">
               <span>Total Credit Amount</span>
-              <span className="font-mono text-primary text-base">
+              <span className="tabular-nums">
                 {formatCurrency(grandTotal, currencyCode)}
               </span>
             </div>

@@ -428,16 +428,16 @@ export function MemberManagement() {
                       )}
                     </TableCell>
 
-                    <TableCell className="py-2.5 text-xs text-muted-foreground hidden sm:table-cell">
+                    <TableCell className="text-xs text-muted-foreground hidden sm:table-cell">
                       {formatDate(item.date)}
                     </TableCell>
 
-                    <TableCell className="py-2.5 text-right">
+                    <TableCell className="text-right">
                       {item.role !== "owner" && !item.isSelf ? (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-7 w-7 cursor-pointer">
-                              <MoreHorizontal className="w-3.5 h-3.5" />
+                            <Button variant="ghost" size="icon-sm" aria-label="Member actions">
+                              <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-48">
@@ -446,9 +446,9 @@ export function MemberManagement() {
                                 setSelectedMemberForPermissions(item);
                                 setIsPermissionsModalOpen(true);
                               }}
-                              className="cursor-pointer text-xs"
+                              className="cursor-pointer"
                             >
-                              <Shield className="w-3.5 h-3.5 mr-2 text-primary" />
+                              <Shield className="size-4 mr-2 text-muted-foreground" />
                               Manage Permissions
                             </DropdownMenuItem>
                             {canRemoveMember(item) && (
@@ -459,9 +459,9 @@ export function MemberManagement() {
                                     setMemberToRemove(item);
                                     setIsRemoveModalOpen(true);
                                   }}
-                                  className="text-destructive focus:text-destructive cursor-pointer text-xs"
+                                  className="text-destructive focus:text-destructive cursor-pointer"
                                 >
-                                  <UserMinus className="w-3.5 h-3.5 mr-2" />
+                                  <UserMinus className="size-4 mr-2" />
                                   Remove Member
                                 </DropdownMenuItem>
                               </>
@@ -469,7 +469,7 @@ export function MemberManagement() {
                           </DropdownMenuContent>
                         </DropdownMenu>
                       ) : (
-                        <span className="text-[11px] text-muted-foreground/60">—</span>
+                        <span className="text-xs text-muted-foreground">—</span>
                       )}
                     </TableCell>
                   </TableRow>
@@ -520,25 +520,20 @@ export function MemberManagement() {
                         </Badge>
                       </TableCell>
 
-                      <TableCell className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
+                      <TableCell className="text-xs text-muted-foreground hidden sm:table-cell">
                         {formatDate(inv.created_at)}
                       </TableCell>
 
-                      <TableCell className="py-3 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <TableCell className="text-right">
+                        <div className="flex items-center justify-end gap-2">
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant="outline"
                             size="sm"
-                            className="h-8 px-2.5 rounded-lg text-xs font-medium text-primary hover:bg-primary/10 cursor-pointer"
-                            disabled={resendingId === inv.id}
+                            loading={resendingId === inv.id}
                             onClick={() => handleResendInvite(inv)}
                           >
-                            {resendingId === inv.id ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
-                            ) : (
-                              <Send className="w-3.5 h-3.5 mr-1.5" />
-                            )}
+                            {resendingId !== inv.id && <Send className="size-3.5" />}
                             Resend
                           </Button>
 
@@ -546,13 +541,13 @@ export function MemberManagement() {
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-8 px-2.5 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 cursor-pointer"
+                            className="text-destructive hover:text-destructive hover:bg-destructive/10"
                             onClick={() => {
                               setInviteToDelete(inv);
                               setIsDeleteInviteModalOpen(true);
                             }}
                           >
-                            <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                            <Trash2 className="size-3.5" />
                             Revoke
                           </Button>
                         </div>

@@ -690,11 +690,11 @@ export function CreditNotes() {
               ) : paginatedCreditNotes.length === 0 ? (
                 <TableEmpty colSpan={8}>
                   <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-8">
-                    <div className="size-14 rounded-2xl bg-muted/60 flex items-center justify-center">
-                      <CreditCard className="size-7 text-muted-foreground/40" />
+                    <div className="size-12 rounded-lg bg-muted border border-border flex items-center justify-center">
+                      <CreditCard className="size-6 text-muted-foreground" />
                     </div>
                     <div className="space-y-1 text-center">
-                      <h3 className="text-sm font-bold text-foreground">No credit notes found</h3>
+                      <h3 className="text-sm font-semibold text-foreground">No credit notes found</h3>
                       <p className="text-xs text-muted-foreground">
                         {search || activeFilter !== "All"
                           ? "No credit notes match the filter criteria."
@@ -764,25 +764,25 @@ export function CreditNotes() {
                             <Button
                               variant="ghost"
                               size="icon-sm"
-                              className="size-8 rounded-lg text-muted-foreground/70 hover:text-foreground hover:bg-primary/10 transition-colors opacity-70 group-hover:opacity-100 cursor-pointer"
+                              aria-label="Credit note actions"
                             >
                               <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-48 rounded-xl p-1 shadow-xl">
+                          <DropdownMenuContent align="end" className="w-48">
                             <DropdownMenuItem
                               disabled={Boolean(actionLoading)}
                               onClick={() => void handleViewPreview(cn)}
-                              className="cursor-pointer gap-2 text-xs font-semibold"
+                              className="cursor-pointer gap-2"
                             >
-                              <Eye className="size-3.5 text-muted-foreground" />
+                              <Eye className="size-4 text-muted-foreground" />
                               Print Preview
                             </DropdownMenuItem>
 
                             <DropdownMenuItem
                               disabled={Boolean(actionLoading)}
                               onClick={() => openEmailModal(cn)}
-                              className="cursor-pointer gap-2 text-xs font-semibold"
+                              className="cursor-pointer gap-2"
                             >
                               <Mail className="size-3.5 text-muted-foreground" />
                               Send via Email
@@ -991,32 +991,32 @@ export function CreditNotes() {
               </div>
               {renderStatusBadge(selectedDetail.status)}
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-muted/20 p-6 rounded-2xl border border-border/50">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-5 bg-muted/30 p-5 rounded-lg border border-border">
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Customer</span>
-                <span className="text-xs font-bold">{selectedDetail.customerName || selectedDetail.customers?.name || "Unknown Client"}</span>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Customer</span>
+                <span className="text-sm font-medium text-foreground">{selectedDetail.customerName || selectedDetail.customers?.name || "Unknown Client"}</span>
               </div>
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Date</span>
-                <span className="text-xs font-semibold">{formatDate(selectedDetail.date)}</span>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Date</span>
+                <span className="text-sm font-medium text-foreground tabular-nums">{formatDate(selectedDetail.date)}</span>
               </div>
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Total Credit</span>
-                <span className="text-xs font-bold font-mono">{formatCurrency(cnSummary.total)}</span>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Total Credit</span>
+                <span className="text-sm font-semibold text-foreground tabular-nums">{formatCurrency(cnSummary.total)}</span>
               </div>
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Remaining Balance</span>
-                <span className="text-xs font-bold font-mono text-primary">{formatCurrency(selectedDetail.remainingAmount ?? selectedDetail.amount)}</span>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Remaining Balance</span>
+                <span className="text-sm font-semibold text-foreground tabular-nums">{formatCurrency(selectedDetail.remainingAmount ?? selectedDetail.amount)}</span>
               </div>
             </div>
 
             {selectedDetail.items && selectedDetail.items.length > 0 && (
               <div>
-                <h4 className="text-xs uppercase font-bold tracking-widest text-muted-foreground mb-3">Item details</h4>
-                <div className="border border-border/50 rounded-2xl overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-xs min-w-[560px]">
+                <h4 className="text-sm font-medium text-foreground mb-2.5">Item Details</h4>
+                <div className="border border-border rounded-lg overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-sm min-w-[560px]">
                     <thead>
-                      <tr className="bg-muted/30 border-b border-border/50 font-bold uppercase tracking-wider text-muted-foreground">
+                      <tr className="bg-muted/40 border-b border-border text-xs font-medium text-muted-foreground">
                         <th className="p-3">Item / Service</th>
                         <th className="p-3 text-center w-16">Qty</th>
                         <th className="p-3 text-right w-32">Rate</th>
@@ -1025,14 +1025,14 @@ export function CreditNotes() {
                     </thead>
                     <tbody>
                       {selectedDetail.items.map((item, index) => (
-                        <tr key={item.id || index} className="border-b border-border/30 last:border-0">
+                        <tr key={item.id || index} className="border-b border-border last:border-0">
                           <td className="p-3">
-                            <span className="font-bold">{item.itemName || item.description || "Item"}</span>
-                            {item.description && <span className="block text-[10px] text-muted-foreground mt-1">{item.description}</span>}
+                            <span className="font-medium text-foreground">{item.itemName || item.description || "Item"}</span>
+                            {item.description && <span className="block text-xs text-muted-foreground mt-0.5">{item.description}</span>}
                           </td>
-                          <td className="p-3 text-center">{item.quantity}</td>
-                          <td className="p-3 text-right font-mono">{formatCurrency(item.rate)}</td>
-                          <td className="p-3 text-right font-mono font-semibold">{formatCurrency(item.amount)}</td>
+                          <td className="p-3 text-center tabular-nums">{item.quantity}</td>
+                          <td className="p-3 text-right tabular-nums">{formatCurrency(item.rate)}</td>
+                          <td className="p-3 text-right tabular-nums font-medium">{formatCurrency(item.amount)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1043,59 +1043,59 @@ export function CreditNotes() {
 
             {/* Totals Breakdown in exact order: Subtotal > Discount > Charges > GST > Round Off > Total */}
             <div className="flex justify-end">
-              <div className="w-72 space-y-1.5 text-xs">
+              <div className="w-72 space-y-1.5 text-sm">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span className="font-mono font-semibold text-foreground">{formatCurrency(cnSummary.subtotal)}</span>
+                  <span className="tabular-nums font-medium text-foreground">{formatCurrency(cnSummary.subtotal)}</span>
                 </div>
                 {cnSummary.discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-600">
+                  <div className="flex justify-between text-success">
                     <span>
                       Discount{cnSummary.discountType === "percentage" && cnSummary.discountValue ? ` (${cnSummary.discountValue}%)` : ""}
                     </span>
-                    <span className="font-mono font-semibold">-{formatCurrency(cnSummary.discountAmount)}</span>
+                    <span className="tabular-nums font-medium">-{formatCurrency(cnSummary.discountAmount)}</span>
                   </div>
                 )}
                 {cnSummary.shippingCharges > 0 && (
                   <div className="flex justify-between text-muted-foreground">
                     <span>Shipping Charges</span>
-                    <span className="font-mono font-semibold text-foreground">+{formatCurrency(cnSummary.shippingCharges)}</span>
+                    <span className="tabular-nums font-medium text-foreground">+{formatCurrency(cnSummary.shippingCharges)}</span>
                   </div>
                 )}
                 {cnSummary.packagingCharges > 0 && (
                   <div className="flex justify-between text-muted-foreground">
                     <span>Packaging Charges</span>
-                    <span className="font-mono font-semibold text-foreground">+{formatCurrency(cnSummary.packagingCharges)}</span>
+                    <span className="tabular-nums font-medium text-foreground">+{formatCurrency(cnSummary.packagingCharges)}</span>
                   </div>
                 )}
                 {cnSummary.taxAmount > 0 && (
                   <div className="flex justify-between text-muted-foreground">
                     <span>GST / Tax{cnSummary.taxPercent > 0 ? ` (${cnSummary.taxPercent}%)` : ""}</span>
-                    <span className="font-mono font-semibold text-foreground">{formatCurrency(cnSummary.taxAmount)}</span>
+                    <span className="tabular-nums font-medium text-foreground">{formatCurrency(cnSummary.taxAmount)}</span>
                   </div>
                 )}
                 {cnSummary.roundOff !== 0 && (
                   <div className="flex justify-between text-muted-foreground">
                     <span>Round Off</span>
-                    <span className="font-mono font-semibold text-foreground">
+                    <span className="tabular-nums font-medium text-foreground">
                       {cnSummary.roundOff > 0 ? "+" : ""}{formatCurrency(cnSummary.roundOff)}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between pt-2 border-t border-border/60 text-sm font-bold text-foreground">
+                <div className="flex justify-between pt-2 border-t border-border text-base font-semibold text-foreground">
                   <span>Total Credit</span>
-                  <span className="font-mono text-primary">{formatCurrency(cnSummary.total)}</span>
+                  <span className="tabular-nums">{formatCurrency(cnSummary.total)}</span>
                 </div>
               </div>
             </div>
 
             {selectedDetail.applications && selectedDetail.applications.length > 0 && (
               <div>
-                <h4 className="text-xs uppercase font-bold tracking-widest text-muted-foreground mb-3">Applied To Invoices</h4>
-                <div className="border border-border/50 rounded-2xl overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-xs min-w-[500px]">
+                <h4 className="text-sm font-medium text-foreground mb-2.5">Applied to Invoices</h4>
+                <div className="border border-border rounded-lg overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-sm min-w-[500px]">
                     <thead>
-                      <tr className="bg-muted/30 border-b border-border/50 font-bold uppercase tracking-wider text-muted-foreground">
+                      <tr className="bg-muted/40 border-b border-border text-xs font-medium text-muted-foreground">
                         <th className="p-3">Invoice Number</th>
                         <th className="p-3">Applied Date</th>
                         <th className="p-3 text-right">Amount Applied</th>
@@ -1103,10 +1103,10 @@ export function CreditNotes() {
                     </thead>
                     <tbody>
                       {selectedDetail.applications.map((application) => (
-                        <tr key={application.id} className="border-b border-border/30 last:border-0">
-                          <td className="p-3 font-semibold font-mono">{application.invoiceNumber || "Invoice"}</td>
-                          <td className="p-3 text-muted-foreground">{formatDate(application.appliedAt)}</td>
-                          <td className="p-3 text-right font-bold font-mono text-emerald-600">{formatCurrency(application.amountApplied)}</td>
+                        <tr key={application.id} className="border-b border-border last:border-0">
+                          <td className="p-3 font-medium tabular-nums">{application.invoiceNumber || "Invoice"}</td>
+                          <td className="p-3 text-muted-foreground tabular-nums">{formatDate(application.appliedAt)}</td>
+                          <td className="p-3 text-right font-medium tabular-nums text-success">{formatCurrency(application.amountApplied)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1117,15 +1117,15 @@ export function CreditNotes() {
 
             {selectedDetail.notes && (
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Notes</span>
-                <p className="text-xs text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.notes}</p>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Notes</span>
+                <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.notes}</p>
               </div>
             )}
 
             {selectedDetail.termsConditions && (
               <div>
-                <span className="block text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">Terms &amp; Conditions</span>
-                <p className="text-xs text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.termsConditions}</p>
+                <span className="block text-xs font-medium text-muted-foreground mb-1">Terms &amp; Conditions</span>
+                <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">{selectedDetail.termsConditions}</p>
               </div>
             )}
           </div>

@@ -28,6 +28,7 @@ import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { openRazorpayCheckout } from "@/lib/razorpay";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -493,13 +494,13 @@ export function OrganizationSettings() {
             {activeTab === "info" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
                 {/* Card 1: Workspace Profile */}
-                <Card className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/50 bg-muted/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-5 md:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="min-w-0">
-                      <CardTitle className="text-sm md:text-base font-bold text-foreground">
+                      <CardTitle className="text-base font-semibold text-foreground">
                         Workspace Profile
                       </CardTitle>
-                      <CardDescription className="text-xs text-muted-foreground mt-0.5">
+                      <CardDescription className="text-sm text-muted-foreground mt-0.5">
                         Update your organization display name, tax registration status, and official business address.
                       </CardDescription>
                     </div>
@@ -508,21 +509,21 @@ export function OrganizationSettings() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleSelectTab("branding")}
-                      className="shrink-0 self-start sm:self-auto h-8 px-3 rounded-lg border-border/70 hover:bg-primary/5 hover:border-primary/30 text-muted-foreground hover:text-primary font-semibold text-xs gap-1.5 transition-all cursor-pointer"
+                      className="shrink-0 self-start sm:self-auto"
                     >
-                      <Palette className="w-3.5 h-3.5" />
+                      <Palette className="size-3.5" />
                       <span>Branding</span>
-                      <ArrowUpRight className="w-3 h-3 opacity-60" />
+                      <ArrowUpRight className="size-3 opacity-60" />
                     </Button>
                   </CardHeader>
 
                   <CardContent className="p-5 md:p-6 space-y-6">
                     {/* Profile Identity Banner */}
-                    <div className="rounded-2xl border border-border/60 bg-muted/10 p-4 md:p-5 flex flex-col sm:flex-row gap-4 md:gap-5 items-center sm:items-start shadow-2xs">
+                    <div className="rounded-lg border border-border bg-muted/30 p-4 md:p-5 flex flex-col sm:flex-row gap-4 md:gap-5 items-center sm:items-start">
                       {/* Avatar with Hover Trigger */}
                       <div className="relative group shrink-0">
                         <div
-                          className={`w-18 h-18 md:w-20 md:h-20 rounded-2xl border border-border/70 overflow-hidden bg-background flex items-center justify-center shadow-2xs relative ${
+                          className={`w-18 h-18 md:w-20 md:h-20 rounded-lg border border-border overflow-hidden bg-background flex items-center justify-center relative ${
                             canEdit ? "cursor-pointer" : ""
                           }`}
                           onClick={() => canEdit && fileInputRef.current?.click()}
@@ -534,13 +535,13 @@ export function OrganizationSettings() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <Building2 className="w-8 h-8 text-primary/60" />
+                            <Building2 className="w-8 h-8 text-muted-foreground" />
                           )}
 
                           {canEdit && (
-                            <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
+                            <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
                               <Camera className="w-4 h-4 mb-0.5" />
-                              <span className="text-[9px] font-bold uppercase tracking-wider">Change</span>
+                              <span className="text-[10px] font-medium">Change</span>
                             </div>
                           )}
                         </div>
@@ -549,7 +550,7 @@ export function OrganizationSettings() {
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="absolute -bottom-1 -right-1 p-1.5 bg-primary text-primary-foreground rounded-lg shadow-sm transition-transform hover:scale-110 active:scale-95 z-10 cursor-pointer"
+                            className="absolute -bottom-1.5 -right-1.5 p-1.5 bg-primary text-primary-foreground rounded-md shadow-xs transition-colors hover:bg-primary/90 z-10 cursor-pointer"
                             title="Upload workspace logo"
                           >
                             <Camera className="w-3 h-3" />
@@ -567,41 +568,41 @@ export function OrganizationSettings() {
                       {/* Identity Details & Badges */}
                       <div className="flex-1 min-w-0 text-center sm:text-left">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                          <h2 className="text-lg md:text-xl font-bold tracking-tight text-foreground leading-tight truncate">
+                          <h2 className="text-lg md:text-xl font-semibold tracking-tight text-foreground leading-tight truncate">
                             {formData.name.trim() || currentOrganization?.name || "Workspace"}
                           </h2>
                           {hasFormChanges && (
-                            <span className="rounded-full bg-amber-500/12 border border-amber-500/25 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
-                              Unsaved
-                            </span>
+                            <Badge variant="warning" size="sm">Unsaved</Badge>
                           )}
                         </div>
 
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-2.5">
                           {/* Role Badge */}
-                          <div
-                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold capitalize border ${
+                          <Badge
+                            variant={
                               currentOrganization?.role === "owner"
-                                ? "bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25"
+                                ? "warning"
                                 : currentOrganization?.role === "admin"
-                                ? "bg-blue-500/12 text-blue-700 dark:text-blue-400 border-blue-500/25"
-                                : "bg-secondary text-secondary-foreground border-border/60"
-                            }`}
+                                ? "info"
+                                : "secondary"
+                            }
+                            size="sm"
+                            className="capitalize"
                           >
                             {currentOrganization?.role === "owner" ? (
-                              <Crown className="w-3 h-3" />
+                              <Crown className="size-3" />
                             ) : currentOrganization?.role === "admin" ? (
-                              <ShieldCheck className="w-3 h-3" />
+                              <ShieldCheck className="size-3" />
                             ) : (
-                              <User className="w-3 h-3" />
+                              <User className="size-3" />
                             )}
                             <span>{currentOrganization?.role || "Member"}</span>
-                          </div>
+                          </Badge>
 
                           {/* Created Date Badge */}
-                          <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-2.5 py-1 text-muted-foreground">
-                            <Calendar className="w-3 h-3 text-primary" />
-                            <span className="text-[11px] font-medium">
+                          <Badge variant="outline" size="sm" className="text-muted-foreground font-normal">
+                            <Calendar className="size-3" />
+                            <span>
                               {currentOrganization?.created_at
                                 ? new Date(currentOrganization.created_at).toLocaleDateString("en-US", {
                                     month: "short",
@@ -610,23 +611,17 @@ export function OrganizationSettings() {
                                   })
                                 : "Recently"}
                             </span>
-                          </div>
+                          </Badge>
 
                           {/* GST Status Badge */}
-                          <div
-                            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                              formData.is_gst_registered
-                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
-                                : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"
-                            }`}
-                          >
+                          <Badge variant={formData.is_gst_registered ? "success" : "warning"} size="sm">
                             {formData.is_gst_registered ? (
-                              <CheckCircle2 className="w-3 h-3" />
+                              <CheckCircle2 className="size-3" />
                             ) : (
-                              <Info className="w-3 h-3" />
+                              <Info className="size-3" />
                             )}
                             <span>{formData.is_gst_registered ? "GST Registered" : "Unregistered"}</span>
-                          </div>
+                          </Badge>
                         </div>
                       </div>
                     </div>
@@ -634,30 +629,30 @@ export function OrganizationSettings() {
                     {/* Form Grid */}
                     <div className="space-y-5">
                       {/* Workspace Name Field */}
-                      <div className="space-y-1.5">
-                        <Label htmlFor="org-name" className="text-xs font-semibold text-foreground flex items-center justify-between">
-                          <span>Workspace Display Name <span className="text-destructive">*</span></span>
+                      <div className="space-y-2">
+                        <Label htmlFor="org-name">
+                          Workspace Display Name <span className="text-destructive">*</span>
                         </Label>
                         <div className="relative">
-                          <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/60 pointer-events-none" />
+                          <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                           <Input
                             id="org-name"
                             value={formData.name}
                             onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                             disabled={!canEdit}
                             placeholder="e.g. Acme Corporation"
-                            className="pl-10 h-10 rounded-xl border-border/70 bg-field focus:border-primary focus:ring-primary/20 transition-all text-sm font-medium"
+                            className="pl-9"
                           />
                         </div>
                       </div>
 
                       {/* GST Registration Switch Container */}
-                      <div className="rounded-xl border border-border/60 bg-muted/10 p-4 flex items-center justify-between gap-4 transition-colors">
+                      <div className="rounded-lg border border-border p-4 flex items-center justify-between gap-4">
                         <div className="space-y-0.5">
-                          <Label className="text-xs font-bold text-foreground cursor-pointer" htmlFor="gst-switch">
+                          <Label className="cursor-pointer" htmlFor="gst-switch">
                             Registered under GST
                           </Label>
-                          <p className="text-[11px] text-muted-foreground leading-normal">
+                          <p className="text-xs text-muted-foreground leading-normal">
                             Enable if this workspace operates as a registered tax entity under Goods and Services Tax.
                           </p>
                         </div>
@@ -671,16 +666,16 @@ export function OrganizationSettings() {
 
                       {/* GSTIN Input with Auto-Fetch */}
                       {formData.is_gst_registered && (
-                        <div className="space-y-1.5 animate-in slide-in-from-top-2 fade-in duration-200">
+                        <div className="space-y-2 animate-in slide-in-from-top-2 fade-in duration-200">
                           <div className="flex items-center justify-between">
-                            <Label htmlFor="org-gstin" className="text-xs font-semibold text-foreground">
+                            <Label htmlFor="org-gstin">
                               GSTIN (Tax Identification Number) <span className="text-destructive">*</span>
                             </Label>
-                            <span className="text-[10px] text-muted-foreground font-mono">15 Characters</span>
+                            <span className="text-xs text-muted-foreground">15 characters</span>
                           </div>
 
-                          <div className="relative group">
-                            <Receipt className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/60 pointer-events-none" />
+                          <div className="relative">
+                            <Receipt className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                             <Input
                               id="org-gstin"
                               value={formData.gstin}
@@ -688,37 +683,35 @@ export function OrganizationSettings() {
                               disabled={!canEdit}
                               maxLength={15}
                               placeholder="22AAAAA0000A1Z5"
-                              className="pl-10 pr-28 h-10 rounded-xl border-border/70 bg-field focus:border-primary focus:ring-primary/20 transition-all text-xs font-mono font-bold uppercase tracking-wider"
+                              className="pl-9 pr-32 uppercase tabular-nums"
                             />
                             <Button
                               type="button"
-                              variant="ghost"
+                              variant="secondary"
                               size="sm"
                               onClick={handleFetchGst}
                               disabled={isFetchingGst || !formData.gstin.trim() || !canEdit}
-                              className="absolute right-1 top-1 bottom-1 h-8 px-2.5 rounded-lg font-bold uppercase tracking-wider text-[10px] text-primary hover:bg-primary/10 active:scale-95 transition-all disabled:opacity-30 cursor-pointer"
+                              className="absolute right-1 top-1 h-7 text-xs"
                             >
                               {isFetchingGst ? (
-                                <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+                                <Loader2 className="size-3 animate-spin" />
                               ) : (
-                                <Crown className="mr-1 h-3 w-3 text-primary" />
+                                <Crown className="size-3" />
                               )}
                               {isFetchingGst ? "Fetching..." : "Fetch Details"}
                             </Button>
                           </div>
-                          <p className="text-[10px] text-muted-foreground leading-normal">
-                            Click <strong className="text-foreground">Fetch Details</strong> to automatically retrieve and populate the legal entity name and registered address.
+                          <p className="text-xs text-muted-foreground leading-normal">
+                            Click <strong className="text-foreground font-medium">Fetch Details</strong> to automatically retrieve and populate the legal entity name and registered address.
                           </p>
                         </div>
                       )}
 
                       {/* Business Address Field */}
-                      <div className="space-y-1.5">
-                        <Label htmlFor="org-address" className="text-xs font-semibold text-foreground">
-                          Registered Business Address
-                        </Label>
+                      <div className="space-y-2">
+                        <Label htmlFor="org-address">Registered Business Address</Label>
                         <div className="relative">
-                          <MapPin className="absolute left-3.5 top-3 h-4 w-4 text-muted-foreground/60 pointer-events-none" />
+                          <MapPin className="absolute left-3 top-3 size-4 text-muted-foreground pointer-events-none" />
                           <Textarea
                             id="org-address"
                             value={formData.address}
@@ -726,10 +719,10 @@ export function OrganizationSettings() {
                             disabled={!canEdit}
                             placeholder="Building number, Street, City, State, and Postal Code"
                             rows={3}
-                            className="pl-10 min-h-[90px] rounded-xl border-border/70 bg-field focus:border-primary focus:ring-primary/20 transition-all text-sm leading-relaxed"
+                            className="pl-9 min-h-[88px]"
                           />
                         </div>
-                        <p className="text-[10px] text-muted-foreground leading-normal">
+                        <p className="text-xs text-muted-foreground leading-normal">
                           This address appears on generated tax invoices, estimates, and customer billing statements.
                         </p>
                       </div>
@@ -737,9 +730,9 @@ export function OrganizationSettings() {
                   </CardContent>
 
                   {/* Card Footer with Inline Actions */}
-                  <CardFooter className="p-4 md:px-6 border-t border-border/50 bg-muted/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <CardFooter className="p-4 md:px-6 border-t border-border bg-muted/30 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="text-xs text-muted-foreground flex items-center gap-1.5 text-center sm:text-left">
-                      <Info className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                      <Info className="size-3.5 shrink-0" />
                       {canEdit ? (
                         <span>Changes will apply across all new invoices and workspace documents.</span>
                       ) : (
@@ -752,13 +745,12 @@ export function OrganizationSettings() {
                         {hasFormChanges && (
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant="outline"
                             size="sm"
                             onClick={handleDiscardChanges}
                             disabled={isSavingProfile}
-                            className="h-9 px-3.5 rounded-lg font-medium text-xs text-muted-foreground hover:text-foreground gap-1.5 cursor-pointer"
                           >
-                            <RotateCcw className="w-3.5 h-3.5" />
+                            <RotateCcw className="size-3.5" />
                             Discard
                           </Button>
                         )}
@@ -767,13 +759,9 @@ export function OrganizationSettings() {
                           size="sm"
                           onClick={handleSaveProfile}
                           disabled={!hasFormChanges || isSavingProfile}
-                          className="h-9 px-4 rounded-lg font-semibold text-xs gap-1.5 bg-primary text-primary-foreground shadow-sm hover:bg-primary/95 transition-all active:scale-[0.98] cursor-pointer"
+                          loading={isSavingProfile}
                         >
-                          {isSavingProfile ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          ) : (
-                            <Check className="w-3.5 h-3.5" />
-                          )}
+                          {!isSavingProfile && <Check className="size-3.5" />}
                           <span>{isSavingProfile ? "Saving..." : "Save Changes"}</span>
                         </Button>
                       </div>
@@ -782,25 +770,25 @@ export function OrganizationSettings() {
                 </Card>
 
                 {/* Card 2: Default Workspace */}
-                <Card className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/50 bg-muted/10">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-5 md:p-6 border-b border-border">
+                    <CardTitle className="text-base font-semibold text-foreground">
                       Default Workspace
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground mt-0.5">
+                    <CardDescription className="text-sm text-muted-foreground mt-0.5">
                       Specify which workspace automatically loads when you sign in or launch Accountiva.
                     </CardDescription>
                   </CardHeader>
 
                   <CardContent className="p-5 md:p-6">
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-muted/10 border border-border/60">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-lg border border-border">
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                          <BookmarkCheck className="w-5 h-5" />
+                        <div className="size-10 rounded-lg bg-muted border border-border flex items-center justify-center text-foreground shrink-0">
+                          <BookmarkCheck className="size-5" />
                         </div>
                         <div className="space-y-0.5 min-w-0">
-                          <h4 className="font-bold text-xs text-foreground">Launch on Startup</h4>
-                          <p className="text-[11px] text-muted-foreground leading-normal">
+                          <h4 className="font-medium text-sm text-foreground">Launch on Startup</h4>
+                          <p className="text-xs text-muted-foreground leading-normal">
                             {isDefaultOrg
                               ? "This workspace is currently configured to load automatically on sign-in."
                               : "Make this workspace load automatically instead of the last active organization."}
@@ -809,16 +797,10 @@ export function OrganizationSettings() {
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border shadow-2xs ${
-                            isDefaultOrg
-                              ? "bg-primary/12 text-primary border-primary/25"
-                              : "bg-muted/40 text-muted-foreground border-border/60"
-                          }`}
-                        >
-                          {isDefaultOrg && <Check className="w-3 h-3" />}
+                        <Badge variant={isDefaultOrg ? "default" : "secondary"} size="sm">
+                          {isDefaultOrg && <Check className="size-3" />}
                           {isDefaultOrg ? "Default" : "Standard"}
-                        </span>
+                        </Badge>
                         <Switch
                           checked={isDefaultOrg}
                           onCheckedChange={toggleDefaultOrg}
@@ -830,38 +812,37 @@ export function OrganizationSettings() {
 
                 {/* Card 3: Danger Zone (Delete Workspace) */}
                 {isOwner && (
-                  <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <Card className="bg-card border border-destructive/25 rounded-2xl shadow-2xs overflow-hidden py-0 gap-0">
-                      <CardHeader className="p-5 md:p-6 border-b border-destructive/15 bg-destructive/[0.02]">
-                        <CardTitle className="text-sm md:text-base font-bold text-destructive flex items-center gap-2">
-                          <AlertTriangle className="w-4 h-4" />
-                          Delete Organization
-                        </CardTitle>
-                        <CardDescription className="text-xs text-muted-foreground mt-0.5">
-                          Permanently delete this organization, including all associated invoices, transactions, customer records, and team memberships.
-                        </CardDescription>
-                      </CardHeader>
+                  <Card className="border-destructive/30 overflow-hidden py-0 gap-0">
+                    <CardHeader className="p-5 md:p-6 border-b border-destructive/20 bg-destructive/5">
+                      <CardTitle className="text-base font-semibold text-destructive flex items-center gap-2">
+                        <AlertTriangle className="size-4" />
+                        Delete Organization
+                      </CardTitle>
+                      <CardDescription className="text-sm text-muted-foreground mt-0.5">
+                        Permanently delete this organization, including all associated invoices, transactions, customer records, and team memberships.
+                      </CardDescription>
+                    </CardHeader>
 
-                      <CardContent className="p-5 md:p-6">
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-destructive/[0.03] border border-destructive/20">
-                          <div className="space-y-0.5 text-center sm:text-left">
-                            <h4 className="font-bold text-xs text-foreground">Confirm Permanent Removal</h4>
-                            <p className="text-[11px] text-muted-foreground leading-normal">
-                              This action requires owner privileges and cannot be reversed or undone.
-                            </p>
-                          </div>
-                          <Button
-                            variant="destructive"
-                            onClick={() => setIsDeleteOrgModalOpen(true)}
-                            className="h-9 shrink-0 gap-1.5 px-4 text-[11px] font-bold uppercase tracking-wider rounded-xl shadow-xs cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                            Delete Workspace
-                          </Button>
+                    <CardContent className="p-5 md:p-6">
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-lg border border-destructive/20">
+                        <div className="space-y-0.5 text-center sm:text-left">
+                          <h4 className="font-medium text-sm text-foreground">Confirm Permanent Removal</h4>
+                          <p className="text-xs text-muted-foreground leading-normal">
+                            This action requires owner privileges and cannot be reversed or undone.
+                          </p>
                         </div>
-                      </CardContent>
-                    </Card>
-                  </div>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => setIsDeleteOrgModalOpen(true)}
+                          className="shrink-0"
+                        >
+                          <Trash2 className="size-3.5" />
+                          Delete Workspace
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
                 )}
               </div>
             )}
@@ -872,13 +853,13 @@ export function OrganizationSettings() {
             {/* Invoice Templates Section */}
             {activeTab === "templates" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
-                <Card className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/50 bg-muted/10 text-left">
-                    <CardTitle className="text-sm md:text-base font-bold text-foreground flex items-center gap-2">
-                      <Receipt className="size-4 text-primary" />
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-5 md:p-6 border-b border-border text-left">
+                    <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                      <Receipt className="size-4 text-muted-foreground" />
                       <span>Invoice Template Selection</span>
                     </CardTitle>
-                    <CardDescription className="text-xs text-muted-foreground mt-0.5">
+                    <CardDescription className="text-sm text-muted-foreground mt-0.5">
                       Select the default visual PDF template for generated invoices and estimates in{" "}
                       {currentOrganization?.name || "this workspace"}.
                     </CardDescription>
@@ -897,13 +878,13 @@ export function OrganizationSettings() {
                           type="button"
                           onClick={() => handleUpdateTemplate(t.id)}
                           className={cn(
-                            "p-4 rounded-xl border text-left space-y-3 transition-all group shadow-2xs cursor-pointer",
+                            "p-4 rounded-lg border text-left space-y-3 transition-colors group cursor-pointer",
                             defaultTemplate === t.id
-                              ? "border-primary bg-primary/10 shadow-xs ring-1 ring-primary/20"
-                              : "border-border/60 bg-muted/20 hover:border-primary/40 hover:bg-muted/30"
+                              ? "border-primary bg-accent/50 ring-1 ring-ring"
+                              : "border-border bg-card hover:bg-muted/40"
                           )}
                         >
-                          <div className="w-full aspect-[4/3] bg-muted/20 rounded-lg border border-border flex flex-col items-center justify-center gap-2 overflow-hidden relative">
+                          <div className="w-full aspect-[4/3] bg-muted/30 rounded-md border border-border flex flex-col items-center justify-center gap-2 overflow-hidden relative">
                             {t.id === "standard" && (
                               <div className="w-full h-full p-4 flex flex-col">
                                 <div className="w-10 h-2 rounded-full bg-muted-foreground/20 mb-1" />
@@ -962,19 +943,19 @@ export function OrganizationSettings() {
                             )}
 
                             {defaultTemplate === t.id && (
-                              <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
-                                <Check className="size-8 text-primary opacity-50" />
+                              <div className="absolute inset-0 bg-primary/5 flex items-center justify-center">
+                                <Check className="size-7 text-primary opacity-70" />
                               </div>
                             )}
                           </div>
 
                           <div className="flex items-center justify-between">
                             <div>
-                              <span className="font-bold text-xs">{t.name}</span>
-                              <p className="text-[10px] text-muted-foreground mt-0.5">{t.desc}</p>
+                              <span className="font-medium text-sm text-foreground">{t.name}</span>
+                              <p className="text-xs text-muted-foreground mt-0.5">{t.desc}</p>
                             </div>
                             {defaultTemplate === t.id && (
-                              <div className="size-4 rounded-full bg-primary flex items-center justify-center shadow-none">
+                              <div className="size-4 rounded-full bg-primary flex items-center justify-center">
                                 <div className="size-1.5 rounded-full bg-primary-foreground" />
                               </div>
                             )}
@@ -990,35 +971,35 @@ export function OrganizationSettings() {
             {/* Plans & Billing Section */}
             {activeTab === "plans" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
-                <Card className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xs py-0 gap-0">
-                  <CardHeader className="p-5 md:p-6 border-b border-border/50 bg-muted/10 text-left">
+                <Card className="overflow-hidden py-0 gap-0">
+                  <CardHeader className="p-5 md:p-6 border-b border-border text-left">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                       <div className="grid gap-1">
-                        <CardTitle className="text-sm md:text-base font-bold text-foreground flex items-center gap-2">
-                          <CreditCard className="size-4 text-primary" />
-                          <span>Subscription Plans & Billing</span>
+                        <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                          <CreditCard className="size-4 text-muted-foreground" />
+                          <span>Subscription Plans &amp; Billing</span>
                           {currentOrganization?.name && (
-                            <span className="font-normal text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-md border border-border/40">
+                            <Badge variant="secondary" size="sm" className="font-normal">
                               {currentOrganization.name}
-                            </span>
+                            </Badge>
                           )}
                         </CardTitle>
-                        <CardDescription className="text-xs text-muted-foreground">
+                        <CardDescription className="text-sm text-muted-foreground">
                           Subscription plans and entitlements are managed per-organization. All members in{" "}
                           {currentOrganization?.name || "this workspace"} share plan benefits.
                         </CardDescription>
                       </div>
 
                       {/* Billing Cycle Toggle */}
-                      <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/60 self-start md:self-auto shadow-2xs">
+                      <div className="inline-flex h-9 items-center rounded-lg bg-muted p-1 gap-1 self-start md:self-auto">
                         <button
                           type="button"
                           onClick={() => setIsBillingMonthly(true)}
                           className={cn(
-                            "px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
+                            "px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer",
                             isBillingMonthly
-                              ? "bg-primary text-primary-foreground shadow-xs"
-                              : "text-muted-foreground/80 hover:text-foreground hover:bg-muted/50"
+                              ? "bg-background text-foreground shadow-xs"
+                              : "text-muted-foreground hover:text-foreground"
                           )}
                         >
                           Monthly
@@ -1027,16 +1008,16 @@ export function OrganizationSettings() {
                           type="button"
                           onClick={() => setIsBillingMonthly(false)}
                           className={cn(
-                            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
+                            "flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer",
                             !isBillingMonthly
-                              ? "bg-primary text-primary-foreground shadow-xs"
-                              : "text-muted-foreground/80 hover:text-foreground hover:bg-muted/50"
+                              ? "bg-background text-foreground shadow-xs"
+                              : "text-muted-foreground hover:text-foreground"
                           )}
                         >
                           <span>Annual</span>
-                          <span className="bg-primary-foreground/20 text-primary-foreground text-[8px] font-bold px-1.5 py-0.5 rounded-md">
+                          <Badge variant="secondary" size="sm" className="px-1.5 py-0 text-[10px]">
                             -16%
-                          </span>
+                          </Badge>
                         </button>
                       </div>
                     </div>
@@ -1051,28 +1032,28 @@ export function OrganizationSettings() {
                           <div
                             key={plan.id}
                             className={cn(
-                              "relative flex flex-col p-6 rounded-2xl border transition-all duration-300 shadow-2xs",
+                              "relative flex flex-col p-6 rounded-xl border transition-colors",
                               isCurrent
-                                ? "border-primary/50 bg-primary/[0.04] ring-1 ring-primary/20"
-                                : "border-border/60 hover:border-primary/40 bg-card/50"
+                                ? "border-primary bg-accent/30"
+                                : "border-border bg-card"
                             )}
                           >
                             {plan.popular && (
-                              <span className="absolute top-4 right-4 bg-primary text-primary-foreground text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
+                              <Badge className="absolute top-4 right-4" size="sm">
                                 Most Popular
-                              </span>
+                              </Badge>
                             )}
 
                             <div className="mb-4">
-                              <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
-                              <p className="text-xs text-muted-foreground mt-1">{plan.description}</p>
+                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
+                              <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
                             </div>
 
                             <div className="mb-6">
-                              <span className="text-3xl font-extrabold text-foreground">
+                              <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
                                 ₹{isBillingMonthly ? plan.priceMonthly : plan.priceAnnually}
                               </span>
-                              <span className="text-xs text-muted-foreground ml-1">
+                              <span className="text-sm text-muted-foreground ml-1">
                                 /{isBillingMonthly ? "month" : "year"}
                               </span>
                             </div>
@@ -1082,14 +1063,14 @@ export function OrganizationSettings() {
                                 <li
                                   key={fIdx}
                                   className={cn(
-                                    "flex items-center gap-2 text-xs",
-                                    feat.included ? "text-foreground font-medium" : "text-muted-foreground/50 line-through"
+                                    "flex items-center gap-2 text-sm",
+                                    feat.included ? "text-foreground" : "text-muted-foreground/60 line-through"
                                   )}
                                 >
                                   <Check
                                     className={cn(
-                                      "size-3.5 shrink-0",
-                                      feat.included ? "text-primary" : "text-muted-foreground/30"
+                                      "size-4 shrink-0",
+                                      feat.included ? "text-foreground" : "text-muted-foreground/40"
                                     )}
                                   />
                                   <span>{feat.text}</span>
@@ -1101,20 +1082,13 @@ export function OrganizationSettings() {
                               type="button"
                               disabled={isCurrent || isSwitchingPlan || !canEdit}
                               variant={isCurrent ? "outline" : "default"}
-                              className={cn(
-                                "w-full h-10 rounded-xl font-bold uppercase tracking-wider text-[11px] shadow-sm cursor-pointer",
-                                isCurrent
-                                  ? "border-primary/30 text-primary cursor-default"
-                                  : "bg-primary text-primary-foreground hover:bg-primary/95"
-                              )}
+                              loading={isSwitchingPlan && plan.id === "pro"}
+                              className="w-full"
                               onClick={() => handlePlanUpgrade(plan.id)}
                             >
-                              {isSwitchingPlan && plan.id === "pro" ? (
-                                <Loader2 className="size-3.5 animate-spin mr-1.5" />
-                              ) : null}
                               {isCurrent ? (
                                 <span className="flex items-center gap-1.5">
-                                  <Check className="size-3.5 font-bold" />
+                                  <Check className="size-4" />
                                   Active Plan
                                 </span>
                               ) : !canEdit ? (
@@ -1154,69 +1128,66 @@ export function OrganizationSettings() {
 
       {/* Delete Organization Confirmation Modal */}
       <Dialog open={isDeleteOrgModalOpen} onOpenChange={setIsDeleteOrgModalOpen}>
-        <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden rounded-2xl border border-border shadow-2xl bg-card">
-          <div className="p-6 border-b border-border/40 bg-muted/20">
+        <DialogContent className="sm:max-w-[440px] p-0 overflow-hidden gap-0">
+          <div className="p-6 border-b border-border">
             <DialogHeader className="flex flex-col items-center text-center">
-              <div className="w-11 h-11 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mb-3 mx-auto border border-destructive/20 shadow-xs">
-                <AlertTriangle className="w-5 h-5" />
+              <div className="size-10 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mb-3 mx-auto border border-destructive/20">
+                <AlertTriangle className="size-5" />
               </div>
-              <DialogTitle className="text-base md:text-lg font-bold">Delete Organization</DialogTitle>
-              <DialogDescription className="text-muted-foreground font-medium text-xs mt-1">
+              <DialogTitle>Delete Organization</DialogTitle>
+              <DialogDescription className="mt-1">
                 You are about to permanently delete{" "}
-                <span className="text-foreground font-bold">"{currentOrganization?.name}"</span>.
+                <span className="text-foreground font-medium">&quot;{currentOrganization?.name}&quot;</span>.
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="p-5 space-y-4">
-            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-destructive/5 border border-destructive/15">
-              <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-              <div className="text-[11px] font-medium text-destructive/90 leading-relaxed space-y-1">
+          <div className="p-6 space-y-4">
+            <div className="flex items-start gap-3 p-3.5 rounded-md bg-destructive/10 border border-destructive/20">
+              <AlertTriangle className="size-4 text-destructive shrink-0 mt-0.5" />
+              <div className="text-xs text-destructive leading-relaxed space-y-1">
                 <p>
                   All financial ledgers, tax invoices, customer lists, and member associations within this workspace will be permanently erased.
                 </p>
                 {organizations.length <= 1 && (
-                  <p className="font-bold text-destructive">
+                  <p className="font-semibold">
                     Since this is your only workspace, you will be redirected to onboarding to create or join a new workspace.
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground">
-                Please type <strong className="text-foreground font-bold">"{currentOrganization?.name}"</strong> to confirm:
+            <div className="space-y-2">
+              <Label htmlFor="delete-org-confirm">
+                Type <span className="font-semibold">&quot;{currentOrganization?.name}&quot;</span> to confirm
               </Label>
               <Input
+                id="delete-org-confirm"
                 value={deleteConfirmName}
                 onChange={(e) => setDeleteConfirmName(e.target.value)}
                 placeholder={currentOrganization?.name}
-                className="h-10 rounded-xl border-border/70 focus:border-destructive transition-all bg-background px-3 text-xs font-semibold"
               />
             </div>
           </div>
 
-          <DialogFooter className="p-4 bg-muted/15 border-t border-border/40 flex flex-col sm:flex-row gap-2">
+          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
+              size="sm"
               onClick={() => setIsDeleteOrgModalOpen(false)}
-              className="flex-1 h-9 rounded-xl font-bold uppercase tracking-wider text-[11px] text-muted-foreground cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="button"
               variant="destructive"
+              size="sm"
               onClick={handleDeleteOrganization}
+              loading={isDeletingOrg}
               disabled={isDeletingOrg || deleteConfirmName.trim() !== currentOrganization?.name}
-              className="flex-1 h-9 rounded-xl font-bold uppercase tracking-wider text-[11px] gap-1.5 shadow-xs cursor-pointer"
             >
-              {isDeletingOrg ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Trash2 className="w-3.5 h-3.5" />
-              )}
+              {!isDeletingOrg && <Trash2 className="size-3.5" />}
               {isDeletingOrg ? "Deleting..." : "Delete Workspace"}
             </Button>
           </DialogFooter>

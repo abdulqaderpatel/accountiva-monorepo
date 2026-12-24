@@ -716,7 +716,6 @@ export function CreateInvoiceModal({
               size="sm"
               onClick={onClose}
               disabled={isSaving}
-              className="cursor-pointer"
             >
               Cancel
             </Button>
@@ -727,7 +726,6 @@ export function CreateInvoiceModal({
                 size="sm"
                 disabled={isSaving}
                 onClick={() => void handleSubmit(undefined, false, true)}
-                className="gap-1.5 font-medium cursor-pointer"
               >
                 <Printer className="size-3.5" />
                 <span>Save &amp; Print</span>
@@ -739,9 +737,8 @@ export function CreateInvoiceModal({
                 loading={isSavingAndSending}
                 disabled={isSaving}
                 onClick={() => void handleSubmit(undefined, true, false)}
-                className="gap-1.5 font-medium border-primary/30 text-primary hover:bg-primary/5 cursor-pointer"
               >
-                <Mail className="size-3.5" />
+                {!isSavingAndSending && <Mail className="size-3.5" />}
                 <span>Save &amp; Email</span>
               </Button>
               <Button
@@ -750,7 +747,6 @@ export function CreateInvoiceModal({
                 loading={!isSavingAndSending && isSaving}
                 disabled={isSaving}
                 onClick={(e) => void handleSubmit(e, false, false)}
-                className="gap-2 font-bold cursor-pointer"
               >
                 <span>Save &amp; Close</span>
               </Button>
@@ -1325,10 +1321,10 @@ export function CreateInvoiceModal({
                       <button
                         type="button"
                         onClick={() => setAutoRoundOff((prev) => !prev)}
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-medium transition-colors cursor-pointer ${
+                        className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
                           autoRoundOff
                             ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-muted-foreground hover:text-foreground"
+                            : "bg-muted text-muted-foreground hover:text-foreground border border-border"
                         }`}
                       >
                         Auto {autoRoundOff ? "ON" : "OFF"}
@@ -1366,16 +1362,16 @@ export function CreateInvoiceModal({
           </div>
 
           {/* Invoice Live Breakdown Card */}
-          <div className="rounded-xl border border-border/80 bg-muted/30 p-4 space-y-2 text-xs">
+          <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-2 text-xs">
             <div className="flex items-center justify-between font-medium text-muted-foreground">
               <span>Line Items Subtotal</span>
-              <span className="font-mono text-foreground font-semibold">
+              <span className="tabular-nums text-foreground font-semibold">
                 {formatCurrency(subtotal, currencyCode)}
               </span>
             </div>
 
             {Boolean(discountType && discountAmount > 0) && (
-              <div className="flex items-center justify-between font-medium text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center justify-between font-medium text-success">
                 <span>
                   Discount{" "}
                   {discountType === "percentage"

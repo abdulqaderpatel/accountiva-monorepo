@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { authClient } from "@/lib/auth-client";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
 import { CheckCircle2, XCircle, ArrowRight } from "lucide-react";
 import { useAccountivaLogo } from "@/lib/brand";
@@ -106,12 +107,13 @@ export default function VerifyEmail() {
 
         <CardFooter>
           {status !== "loading" && (
-            <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-              <Link to="/login">
-                Continue to Login
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+            <Link
+              to="/login"
+              className={cn(buttonVariants({ variant: "default" }), "w-full")}
+            >
+              Continue to Login
+              <ArrowRight className="size-4" />
+            </Link>
           )}
         </CardFooter>
       </Card>

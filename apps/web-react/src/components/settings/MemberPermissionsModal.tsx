@@ -151,147 +151,134 @@ export function MemberPermissionsModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl p-6 gap-5 bg-card border-border">
+      <DialogContent className="max-w-2xl p-0 gap-0 overflow-hidden">
         {/* Header */}
-        <DialogHeader className="space-y-1 text-left border-b border-border/60 pb-4">
+        <DialogHeader className="p-6 border-b border-border text-left">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center border border-primary/20 shrink-0">
-              <Shield className="size-5 text-primary" />
+            <div className="size-10 rounded-lg bg-muted border border-border text-foreground flex items-center justify-center shrink-0">
+              <Shield className="size-5" />
             </div>
             <div>
-              <DialogTitle className="text-base font-semibold text-foreground">
-                Manage Granular Permissions
-              </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                Configure module-level access and restrictions for {memberName}.
+              <DialogTitle>Manage Permissions</DialogTitle>
+              <DialogDescription className="mt-0.5">
+                Configure module-level access for {memberName}.
               </DialogDescription>
             </div>
           </div>
         </DialogHeader>
 
-        {/* Non-staff warning */}
-        {member.role !== "staff" && (
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex gap-3 items-center text-xs text-amber-700 dark:text-amber-400 font-medium">
-            <AlertCircle className="size-4 text-amber-500 shrink-0" />
-            <p>
-              This user has the <strong>{member.role}</strong> role. Owners and Admins have full access to all features regardless of these granular settings.
-            </p>
-          </div>
-        )}
+        <div className="p-6 space-y-4">
+          {/* Non-staff warning */}
+          {member.role !== "staff" && (
+            <div className="p-3.5 rounded-md bg-warning/10 border border-warning/25 flex gap-3 items-center text-xs text-warning font-medium">
+              <AlertCircle className="size-4 shrink-0" />
+              <p>
+                This user has the <strong className="capitalize">{member.role}</strong> role. Owners and Admins have full access regardless of these granular settings.
+              </p>
+            </div>
+          )}
 
-        {/* Quick Presets Toolbar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-muted/40 border border-border/60">
-          <span className="text-xs font-medium text-muted-foreground pl-1">Quick Presets:</span>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setAllPermissions("Manage")}
-              className="h-7 px-2.5 text-xs gap-1 cursor-pointer bg-background"
-            >
-              <Settings className="size-3 text-primary" />
-              <span>Full Access</span>
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setAllPermissions("View")}
-              className="h-7 px-2.5 text-xs gap-1 cursor-pointer bg-background"
-            >
-              <Eye className="size-3 text-sky-600 dark:text-sky-400" />
-              <span>View Only</span>
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setAllPermissions("None")}
-              className="h-7 px-2.5 text-xs gap-1 cursor-pointer text-muted-foreground hover:text-foreground"
-            >
-              <CircleSlash className="size-3" />
-              <span>Revoke All</span>
-            </Button>
-          </div>
-        </div>
-
-        {/* Modules List */}
-        <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1 custom-scrollbar">
-          {modules.map((module) => {
-            const Icon = module.icon;
-            const currentLevel = getPermissionLevel(module.id);
-
-            return (
-              <div
-                key={module.id}
-                className="p-3 rounded-xl border border-border/60 bg-card/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:border-border hover:bg-muted/20 transition-all"
+          {/* Quick Presets Toolbar */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-muted/40 border border-border">
+            <span className="text-xs font-medium text-muted-foreground pl-1">Quick presets</span>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setAllPermissions("Manage")}
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="size-8 rounded-lg bg-muted/60 border border-border/60 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:border-primary/40 transition-colors shrink-0">
-                    <Icon className="size-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-xs font-semibold text-foreground truncate">
-                      {module.name}
-                    </h4>
-                    <p className="text-[11px] text-muted-foreground truncate">
-                      {module.description}
-                    </p>
-                  </div>
-                </div>
+                <Settings className="size-3.5" />
+                <span>Full Access</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setAllPermissions("View")}
+              >
+                <Eye className="size-3.5" />
+                <span>View Only</span>
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setAllPermissions("None")}
+              >
+                <CircleSlash className="size-3.5" />
+                <span>Revoke All</span>
+              </Button>
+            </div>
+          </div>
 
-                <div className="flex items-center gap-1 bg-muted/70 p-1 rounded-lg border border-border/60 shrink-0 self-end sm:self-center">
-                  {(["None", "View", "Manage"] as const).map((level) => {
-                    const isSelected = currentLevel === level;
-                    const LevelIcon =
-                      level === "None" ? CircleSlash : level === "View" ? Eye : Settings;
+          {/* Modules List */}
+          <div className="space-y-2 max-h-[48vh] overflow-y-auto pr-1 custom-scrollbar">
+            {modules.map((module) => {
+              const Icon = module.icon;
+              const currentLevel = getPermissionLevel(module.id);
 
-                    return (
-                      <button
-                        key={level}
-                        type="button"
-                        onClick={() => setPermissionLevel(module.id, level)}
-                        className={cn(
-                          "flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer",
-                          isSelected
-                            ? "bg-background text-foreground shadow-2xs font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
-                        )}
-                      >
-                        <LevelIcon
+              return (
+                <div
+                  key={module.id}
+                  className="p-3 rounded-lg border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="size-8 rounded-md bg-muted border border-border flex items-center justify-center text-muted-foreground shrink-0">
+                      <Icon className="size-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-medium text-foreground truncate">
+                        {module.name}
+                      </h4>
+                      <p className="text-xs text-muted-foreground truncate">
+                        {module.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="inline-flex h-8 items-center rounded-md bg-muted p-0.5 gap-0.5 shrink-0 self-end sm:self-center">
+                    {(["None", "View", "Manage"] as const).map((level) => {
+                      const isSelected = currentLevel === level;
+                      const LevelIcon =
+                        level === "None" ? CircleSlash : level === "View" ? Eye : Settings;
+
+                      return (
+                        <button
+                          key={level}
+                          type="button"
+                          onClick={() => setPermissionLevel(module.id, level)}
                           className={cn(
-                            "size-3",
-                            isSelected ? "text-primary" : "text-muted-foreground"
+                            "flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-medium transition-colors cursor-pointer",
+                            isSelected
+                              ? "bg-background text-foreground shadow-xs"
+                              : "text-muted-foreground hover:text-foreground"
                           )}
-                        />
-                        <span>{level}</span>
-                      </button>
-                    );
-                  })}
+                        >
+                          <LevelIcon className="size-3" />
+                          <span>{level}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Footer */}
-        <DialogFooter className="border-t border-border/60 pt-4 flex sm:justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            className="cursor-pointer"
-          >
+        <DialogFooter className="px-6 py-4 border-t border-border bg-muted/30">
+          <Button type="button" variant="outline" size="sm" onClick={onClose}>
             Cancel
           </Button>
           <Button
             type="button"
+            size="sm"
             onClick={handleSave}
+            loading={loading}
             disabled={loading}
-            className="gap-1.5 cursor-pointer"
           >
-            {loading && <Loader2 className="size-3.5 animate-spin mr-1" />}
             <span>Save Permissions</span>
           </Button>
         </DialogFooter>

@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   RefreshControl,
-  Alert,
 } from 'react-native';
 import { Search, Plus, Package, Wrench, Boxes, Upload } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
@@ -89,6 +89,62 @@ export function ItemsScreen({ onNavigate }: ItemsScreenProps) {
     return matchesSearch && matchesType;
   });
 
+  const currency = currentOrg?.currency || 'INR';
+
+  const renderItemCard = useCallback(
+    ({ item }: { item: ItemRecord }) => (
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+        onPress={() => setSelectedItem(item)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.topRow}>
+          <View style={styles.itemAvatarRow}>
+            <View style={[styles.itemAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              {item.type === 'Product' ? (
+                <Package size={16} color={colors.foreground} />
+              ) : (
+                <Wrench size={16} color={colors.foreground} />
+              )}
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.itemName, { color: colors.foreground }]}>{item.name}</Text>
+              {item.sku ? (
+                <Text style={[styles.skuText, { color: colors.mutedForeground }]}>SKU: {item.sku}</Text>
+              ) : null}
+              {item.description ? (
+                <Text style={[styles.descText, { color: colors.mutedForeground }]} numberOfLines={1}>
+                  {item.description}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+
+          <View style={{ alignItems: 'flex-end', gap: 4 }}>
+            <Badge variant={item.type === 'Product' ? 'default' : 'secondary'}>
+              {item.type}
+            </Badge>
+            {item.stockOnHand !== null && item.stockOnHand !== undefined ? (
+              <Text style={[styles.stockText, { color: colors.mutedForeground }]}>
+                {item.stockOnHand} in stock
+              </Text>
+            ) : null}
+          </View>
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        <View style={styles.bottomRow}>
+          <Text style={[styles.label, { color: colors.mutedForeground }]}>Unit Price</Text>
+          <Text style={[styles.price, { color: colors.foreground }]}>
+            {formatCurrency(item.sellingPrice, currency)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    ),
+    [colors, currency],
+  );
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
@@ -164,9 +220,15 @@ export function ItemsScreen({ onNavigate }: ItemsScreenProps) {
       </View>
 
       {/* Items List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredItems}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItemCard}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -175,83 +237,32 @@ export function ItemsScreen({ onNavigate }: ItemsScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredItems.length === 0 ? (
-          <EmptyState
-            icon={Package}
-            title={search || filterType !== 'ALL' ? 'No items found' : 'No items in catalog'}
-            description={
-              search || filterType !== 'ALL'
-                ? 'Try adjusting your filters or search keywords.'
-                : 'Add products and services to your catalog to easily add line items to your invoices.'
-            }
-            actionLabel={search || filterType !== 'ALL' ? 'Reset filters' : 'Add Item'}
-            actionIcon={search || filterType !== 'ALL' ? undefined : Plus}
-            onAction={() => {
-              if (search || filterType !== 'ALL') {
-                setSearch('');
-                setFilterType('ALL');
-              } else {
-                setIsAddModalOpen(true);
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={Package}
+              title={search || filterType !== 'ALL' ? 'No items found' : 'No items in catalog'}
+              description={
+                search || filterType !== 'ALL'
+                  ? 'Try adjusting your filters or search keywords.'
+                  : 'Add products and services to your catalog to easily add line items to your invoices.'
               }
-            }}
-          />
-        ) : (
-          filteredItems.map((item) => (
-            <TouchableOpacity
-              key={item.id}
-              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => setSelectedItem(item)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.topRow}>
-                <View style={styles.itemAvatarRow}>
-                  <View style={[styles.itemAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    {item.type === 'Product' ? (
-                      <Package size={16} color={colors.foreground} />
-                    ) : (
-                      <Wrench size={16} color={colors.foreground} />
-                    )}
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={[styles.itemName, { color: colors.foreground }]}>{item.name}</Text>
-                    {item.sku ? (
-                      <Text style={[styles.skuText, { color: colors.mutedForeground }]}>SKU: {item.sku}</Text>
-                    ) : null}
-                    {item.description ? (
-                      <Text style={[styles.descText, { color: colors.mutedForeground }]} numberOfLines={1}>
-                        {item.description}
-                      </Text>
-                    ) : null}
-                  </View>
-                </View>
-
-                <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                  <Badge variant={item.type === 'Product' ? 'default' : 'secondary'}>
-                    {item.type}
-                  </Badge>
-                  {item.stockOnHand !== null && item.stockOnHand !== undefined ? (
-                    <Text style={[styles.stockText, { color: colors.mutedForeground }]}>
-                      {item.stockOnHand} in stock
-                    </Text>
-                  ) : null}
-                </View>
-              </View>
-
-              <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-              <View style={styles.bottomRow}>
-                <Text style={[styles.label, { color: colors.mutedForeground }]}>Unit Price</Text>
-                <Text style={[styles.price, { color: colors.foreground }]}>
-                  {formatCurrency(item.sellingPrice, currentOrg?.currency || 'INR')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+              actionLabel={search || filterType !== 'ALL' ? 'Reset filters' : 'Add Item'}
+              actionIcon={search || filterType !== 'ALL' ? undefined : Plus}
+              onAction={() => {
+                if (search || filterType !== 'ALL') {
+                  setSearch('');
+                  setFilterType('ALL');
+                } else {
+                  setIsAddModalOpen(true);
+                }
+              }}
+            />
+          )
+        }
+      />
 
       {/* Add / Edit Item Modal */}
       <AddItemModal

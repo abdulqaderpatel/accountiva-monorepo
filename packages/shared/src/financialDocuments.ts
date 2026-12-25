@@ -319,30 +319,37 @@ export function calculateDocumentTotals(
       ? parsedTaxPercent
       : 0;
 
-  // Auto-detect tax rate from line items if document-level taxPercent was not explicitly provided (or is 0)
+  const getItemTaxRate = (it: any): number => {
+    const rate = Number(
+      it?.taxRate ??
+        it?.tax_rate ??
+        it?.taxPercent ??
+        it?.tax_percent ??
+        it?.salesTaxRate ??
+        it?.sales_tax_rate,
+    );
+    return Number.isFinite(rate) && rate > 0 ? rate : 0;
+  };
+
+  let perLineTaxAmount: number | null = null;
+  // Auto-detect tax from line items if document-level taxPercent was not explicitly provided (or is 0)
   if (taxPercent === 0 && items.length > 0) {
-    const itemWithTax = items.find((it: any) => {
-      const rate = Number(
-        it?.taxRate ??
-          it?.tax_rate ??
-          it?.taxPercent ??
-          it?.tax_percent ??
-          it?.salesTaxRate ??
-          it?.sales_tax_rate,
+    const itemRates = items.map((it: any) => getItemTaxRate(it));
+    const positiveRates = Array.from(new Set(itemRates.filter((r) => r > 0)));
+    if (positiveRates.length === 1) {
+      taxPercent = positiveRates[0]!;
+    } else if (positiveRates.length > 1 && subtotal > 0) {
+      // Mixed per-line tax rates: allocate discount proportionally and sum tax per line
+      const discountRatio = subtotal > 0 ? taxableAmount / subtotal : 1;
+      perLineTaxAmount = roundToTwo(
+        items.reduce((sum: number, it: any, idx: number) => {
+          const lineAmt = Number(it?.amount) || (Number(it?.quantity) || 0) * (Number(it?.rate) || 0);
+          const lineRate = itemRates[idx] || 0;
+          return sum + lineAmt * discountRatio * (lineRate / 100);
+        }, 0),
       );
-      return Number.isFinite(rate) && rate > 0;
-    });
-    if (itemWithTax) {
-      const detectedRate = Number(
-        (itemWithTax as any).taxRate ??
-          (itemWithTax as any).tax_rate ??
-          (itemWithTax as any).taxPercent ??
-          (itemWithTax as any).tax_percent ??
-          (itemWithTax as any).salesTaxRate ??
-          (itemWithTax as any).sales_tax_rate,
-      );
-      if (detectedRate > 0) {
-        taxPercent = detectedRate;
+      if (taxableAmount > 0) {
+        taxPercent = roundToTwo((perLineTaxAmount / taxableAmount) * 100);
       }
     }
   }
@@ -380,7 +387,11 @@ export function calculateDocumentTotals(
   let taxAmount = 0;
   let effectiveTaxOnCharges = Boolean(input.taxOnCharges);
   let taxableValue = taxableAmount;
-  if (taxPercent > 0) {
+  if (perLineTaxAmount !== null) {
+    taxAmount = perLineTaxAmount;
+    effectiveTaxOnCharges = Boolean(input.taxOnCharges);
+    taxableValue = taxableAmount;
+  } else if (taxPercent > 0) {
     const taxWithCharges = roundToTwo(((taxableAmount + totalCharges) * taxPercent) / 100);
     const inferredTaxOnCharges =
       input.taxOnCharges === undefined &&

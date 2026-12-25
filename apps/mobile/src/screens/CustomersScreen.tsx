@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   RefreshControl,
@@ -123,6 +124,57 @@ export function CustomersScreen({ onNavigate }: CustomersScreenProps) {
     });
   }, [customers, search, filter]);
 
+  const currency = currentOrg?.currency || 'INR';
+
+  const renderCustomerItem = useCallback(
+    ({ item: c }: { item: CustomerRecord }) => (
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+        onPress={() => setSelectedCustomer(c)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.topRow}>
+          <View style={styles.clientAvatarRow}>
+            <View style={[styles.clientAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              <Users size={16} color={colors.foreground} />
+            </View>
+            <View>
+              <Text style={[styles.clientName, { color: colors.foreground }]}>{c.name}</Text>
+              {c.email ? (
+                <View style={styles.infoRow}>
+                  <Mail size={12} color={colors.mutedForeground} />
+                  <Text style={[styles.infoText, { color: colors.mutedForeground }]}>{c.email}</Text>
+                </View>
+              ) : null}
+              {c.phone ? (
+                <View style={styles.infoRow}>
+                  <Phone size={12} color={colors.mutedForeground} />
+                  <Text style={[styles.infoText, { color: colors.mutedForeground }]}>{c.phone}</Text>
+                </View>
+              ) : null}
+            </View>
+          </View>
+          <Badge variant={c.variant}>{c.status}</Badge>
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        <View style={styles.bottomRow}>
+          <Text style={[styles.label, { color: colors.mutedForeground }]}>Outstanding Balance</Text>
+          <Text
+            style={[
+              styles.balance,
+              { color: c.outstanding > 0 ? colors.foreground : colors.mutedForeground },
+            ]}
+          >
+            {formatCurrency(c.outstanding, currency)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    ),
+    [colors, currency],
+  );
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
@@ -203,9 +255,15 @@ export function CustomersScreen({ onNavigate }: CustomersScreenProps) {
       </View>
 
       {/* Customer List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredCustomers}
+        keyExtractor={(c) => c.id}
+        renderItem={renderCustomerItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -214,77 +272,31 @@ export function CustomersScreen({ onNavigate }: CustomersScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredCustomers.length === 0 ? (
-          <EmptyState
-            icon={Users}
-            title={search ? 'No clients found' : 'No customers yet'}
-            description={
-              search
-                ? 'No customer matches your search query. Try a different name, phone, or email.'
-                : 'Add your first customer to your client list to start issuing invoices and estimates.'
-            }
-            actionLabel={search ? 'Clear search' : 'Add Customer'}
-            actionIcon={search ? undefined : Plus}
-            onAction={() => {
-              if (search) {
-                setSearch('');
-              } else {
-                setIsAddModalOpen(true);
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={Users}
+              title={search ? 'No clients found' : 'No customers yet'}
+              description={
+                search
+                  ? 'No customer matches your search query. Try a different name, phone, or email.'
+                  : 'Add your first customer to your client list to start issuing invoices and estimates.'
               }
-            }}
-          />
-        ) : (
-          filteredCustomers.map((c) => (
-            <TouchableOpacity
-              key={c.id}
-              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => setSelectedCustomer(c)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.topRow}>
-                <View style={styles.clientAvatarRow}>
-                  <View style={[styles.clientAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    <Users size={16} color={colors.foreground} />
-                  </View>
-                  <View>
-                    <Text style={[styles.clientName, { color: colors.foreground }]}>{c.name}</Text>
-                    {c.email ? (
-                      <View style={styles.infoRow}>
-                        <Mail size={12} color={colors.mutedForeground} />
-                        <Text style={[styles.infoText, { color: colors.mutedForeground }]}>{c.email}</Text>
-                      </View>
-                    ) : null}
-                    {c.phone ? (
-                      <View style={styles.infoRow}>
-                        <Phone size={12} color={colors.mutedForeground} />
-                        <Text style={[styles.infoText, { color: colors.mutedForeground }]}>{c.phone}</Text>
-                      </View>
-                    ) : null}
-                  </View>
-                </View>
-                <Badge variant={c.variant}>{c.status}</Badge>
-              </View>
-
-              <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-              <View style={styles.bottomRow}>
-                <Text style={[styles.label, { color: colors.mutedForeground }]}>Outstanding Balance</Text>
-                <Text
-                  style={[
-                    styles.balance,
-                    { color: c.outstanding > 0 ? colors.foreground : colors.mutedForeground },
-                  ]}
-                >
-                  {formatCurrency(c.outstanding, currentOrg?.currency || 'INR')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+              actionLabel={search ? 'Clear search' : 'Add Customer'}
+              actionIcon={search ? undefined : Plus}
+              onAction={() => {
+                if (search) {
+                  setSearch('');
+                } else {
+                  setIsAddModalOpen(true);
+                }
+              }}
+            />
+          )
+        }
+      />
 
       {/* Add / Edit Customer Modal */}
       <AddCustomerModal

@@ -51,10 +51,10 @@
   --color-surface-raised: var(--surface-raised);
   --color-surface-interactive: var(--surface-interactive);
   --color-field: var(--field);
-  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sidebar: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-sidebar: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 /* Official shadcn/ui v4 Neutral palette */

@@ -71,13 +71,20 @@ export function printDocument(
         ? "@page { size: portrait; margin: 5mm 8mm; }"
         : "@page { size: auto; margin: 5mm 8mm; }";
 
+  const safeDocumentTitle = documentTitle
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
   iframeDoc.open();
   iframeDoc.write(`
     <!DOCTYPE html>
     <html class="light" lang="en">
       <head>
         <meta charset="utf-8" />
-        <title>${documentTitle}</title>
+        <title>${safeDocumentTitle}</title>
         ${stylesHtml}
         <style>
           ${pageRule}

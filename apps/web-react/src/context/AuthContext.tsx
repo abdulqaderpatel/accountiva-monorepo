@@ -166,10 +166,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const found = orgs.find((o) => o.id === storedOrgId);
         setCurrentOrganization(found || orgs[0]);
       } else {
-        if (!storedOrgId) {
-          localStorage.removeItem("accountiva_cached_organizations");
-          setCurrentOrganization(null);
-        }
+        localStorage.removeItem("accountiva_cached_organizations");
+        setCurrentOrganization(null);
       }
       return orgs;
     } catch (err) {

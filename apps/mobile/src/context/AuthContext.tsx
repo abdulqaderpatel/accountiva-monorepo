@@ -476,7 +476,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         organizations,
         token,
         loading,
-        isAuthenticated: Boolean(user || token),
+        isAuthenticated: Boolean(user && token),
         login,
         signup,
         signInWithGoogle,

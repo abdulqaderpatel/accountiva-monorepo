@@ -36,13 +36,7 @@ export const IS_UAT = APP_ENV === 'uat' || API_BASE_URL.includes('uat');
 export async function setupMobileApi() {
   api.defaults.headers.common['Origin'] = 'https://accountiva.ai';
 
-  try {
-    const storedOrgId = await AsyncStorage.getItem('accountiva_org_id');
-    if (storedOrgId) {
-      setActiveOrganizationId(storedOrgId);
-    }
-  } catch {}
-
+  // Configure synchronously BEFORE any await so early requests never hit localhost:3000
   configureApi({
     baseURL: API_BASE_URL,
     getOrganizationId: async () => {
@@ -63,5 +57,12 @@ export async function setupMobileApi() {
       console.warn('[Mobile API] Received 401 Unauthorized response');
     },
   });
+
+  try {
+    const storedOrgId = await AsyncStorage.getItem('accountiva_org_id');
+    if (storedOrgId) {
+      setActiveOrganizationId(storedOrgId);
+    }
+  } catch {}
 }
 

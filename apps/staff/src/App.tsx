@@ -51,8 +51,11 @@ const dateFormatter = new Intl.DateTimeFormat(undefined, {
   timeStyle: "short",
 });
 
-const formatDate = (value?: string | null) =>
-  value ? dateFormatter.format(new Date(value)) : "—";
+const formatDate = (value?: string | null) => {
+  if (!value) return "—";
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? "—" : dateFormatter.format(parsed);
+};
 
 const roleLabel = (role: string) =>
   role
@@ -109,7 +112,7 @@ const UnavailableView = ({ onRetry }: { onRetry: () => Promise<void> }) => (
       <TriangleAlert size={24} />
       <h1>Staff access is unavailable</h1>
       <p>We could not verify your access securely. No customer data was loaded.</p>
-      <button className="primary-button" onClick={() => void onRetry()} type="button">
+      <button className="button primary" onClick={() => void onRetry()} type="button">
         Try again
       </button>
     </div>
@@ -387,13 +390,17 @@ const Directory = ({ onAuthError }: { onAuthError: (error: unknown) => void }) =
     setOrganization(null);
     try {
       const normalized = normalizeSearchQuery(query);
-      if (reason.trim().length < 3) {
+      const trimmedReason = reason.trim();
+      if (trimmedReason.length < 3) {
         throw new Error("Add a support ticket or access reason before searching.");
+      }
+      if (/[^\x20-\x7E]/.test(trimmedReason)) {
+        throw new Error("Support reason must use standard ASCII characters only.");
       }
       setBusy(true);
       const response = await apiRequest<{ users: StaffUser[] }>(
         `/internal/users/search?q=${encodeURIComponent(normalized)}`,
-        { headers: { "X-Support-Reason": reason.trim() } },
+        { headers: { "X-Support-Reason": trimmedReason } },
       );
       setUsers(response.users);
     } catch (caught) {
@@ -683,10 +690,17 @@ export default function App() {
   }, [refreshAccess]);
 
   const signOut = useCallback(async () => {
-    await authClient.signOut();
-    setEnrollment(null);
-    setProfile(null);
-    setGate("signed_out");
+    try {
+      const result = await authClient.signOut();
+      if (result && "error" in result && result.error) {
+        throw new Error("Could not complete sign out. Please try again.");
+      }
+      setEnrollment(null);
+      setProfile(null);
+      setGate("signed_out");
+    } catch {
+      setGate("unavailable");
+    }
   }, []);
 
   const handleAuthError = useCallback((error: unknown) => {

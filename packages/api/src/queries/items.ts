@@ -8,14 +8,18 @@ export interface ItemFilters {
   limit?: number;
 }
 
-export function useItems(filters?: ItemFilters) {
+export function useItems(
+  filters?: ItemFilters,
+  options?: { enabled?: boolean },
+) {
   const activeOrgId = getActiveOrganizationId();
   return useQuery({
     queryKey: ['items', activeOrgId, filters],
-    queryFn: async () => {
-      const { data } = await api.get('/items', { params: filters });
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get('/items', { params: filters, signal });
       return data;
     },
+    enabled: options?.enabled,
   });
 }
 
@@ -52,8 +56,9 @@ export function useUpdateItem() {
       return data;
     },
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['items'] });
-      queryClient.invalidateQueries({ queryKey: ['items', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['items', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['items', activeOrgId, id] });
     },
   });
 }

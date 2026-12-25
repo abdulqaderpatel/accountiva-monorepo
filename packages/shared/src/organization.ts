@@ -141,39 +141,59 @@ export function sanitizeAddressLine1(
   const city = (context.city || "").trim();
   const country = (context.country || "").trim();
 
-  const termsToRemove: string[] = [];
+  const termsToRemove: Array<{ pattern: string; flags: string }> = [];
 
   if (pin) {
     const cleanPin = pin.replace(/\s+/g, "");
-    if (cleanPin.length === 6) {
-      termsToRemove.push(`(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?${cleanPin.slice(0, 3)}[\\s-]?${cleanPin.slice(3)}`);
+    if (/^\d{6}$/.test(cleanPin)) {
+      termsToRemove.push({
+        pattern: `(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?${cleanPin.slice(0, 3)}[\\s-]?${cleanPin.slice(3)}`,
+        flags: "i",
+      });
     } else {
-      termsToRemove.push(`(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?${esc(pin)}`);
+      termsToRemove.push({
+        pattern: `(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?${esc(pin)}`,
+        flags: "i",
+      });
     }
   }
   // Generic Indian PIN code (e.g. 401208 or 401 208)
-  termsToRemove.push(`(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?\\b\\d{3}[\\s-]?\\d{3}\\b`);
+  termsToRemove.push({
+    pattern: `(?:(?:PIN(?:\\s*code)?|Postal\\s*code)?\\s*[:#-]?\\s*)?\\b\\d{3}[\\s-]?\\d{3}\\b`,
+    flags: "i",
+  });
   // Dangling PIN/Postal label
-  termsToRemove.push(`(?:PIN(?:\\s*code)?|Postal\\s*code)\\s*[:#-]?`);
+  termsToRemove.push({
+    pattern: `(?:PIN(?:\\s*code)?|Postal\\s*code)\\s*[:#-]?`,
+    flags: "i",
+  });
 
   if (country) {
-    termsToRemove.push(esc(country));
+    termsToRemove.push({ pattern: esc(country), flags: "i" });
   }
-  termsToRemove.push("(?:India|IN)");
+  termsToRemove.push({ pattern: "India", flags: "i" });
+  termsToRemove.push({ pattern: "IN", flags: "" });
 
   if (state) {
     const cleanState = state.replace(/^\d{2}\s*-\s*/, "").replace(/^\d{2}\s*/, "").trim();
     if (cleanState) {
-      termsToRemove.push(`(?:State\\s*[:#-]?\\s*)?${esc(cleanState)}`);
+      termsToRemove.push({ pattern: `(?:State\\s*[:#-]?\\s*)?${esc(cleanState)}`, flags: "i" });
     }
     if (state !== cleanState) {
-      termsToRemove.push(`(?:State\\s*[:#-]?\\s*)?${esc(state)}`);
+      termsToRemove.push({ pattern: `(?:State\\s*[:#-]?\\s*)?${esc(state)}`, flags: "i" });
     }
   }
 
   if (city) {
-    termsToRemove.push(`(?:Dist(?:t|rict)?\\.?\\s*[:#-]?\\s*|City\\s*[:#-]?\\s*)?${esc(city)}(?:\\s*Dist(?:t|rict)?\\.?)?`);
+    termsToRemove.push({
+      pattern: `(?:Dist(?:t|rict)?\\.?\\s*[:#-]?\\s*|City\\s*[:#-]?\\s*)?${esc(city)}(?:\\s*Dist(?:t|rict)?\\.?)?`,
+      flags: "i",
+    });
   }
+
+  const compiledPatterns = termsToRemove.map(
+    ({ pattern, flags }) => new RegExp(`(?:[\\s,.:;/#-]+|^)(?:\\()?(${pattern})(?:\\))?$`, flags)
+  );
 
   let changed = true;
   let iterations = 0;
@@ -186,8 +206,7 @@ export function sanitizeAddressLine1(
       changed = true;
     }
 
-    for (const term of termsToRemove) {
-      const pattern = new RegExp(`(?:[\\s,.:;/#-]+|^)(?:\\()?(${term})(?:\\))?$`, "i");
+    for (const pattern of compiledPatterns) {
       if (pattern.test(addr)) {
         addr = addr.replace(pattern, "").trim();
         changed = true;

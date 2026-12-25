@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/outfit";
 import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import App from "./App";
@@ -53,6 +52,9 @@ configureApi({
         clearPersistentState: () => {
           localStorage.removeItem("accountiva_session");
           localStorage.removeItem("accountiva_org_id");
+          localStorage.removeItem("accountiva_cached_organizations");
+          localStorage.removeItem("accountiva_org_currency");
+          localStorage.removeItem("accountiva_onboarding_completed");
         },
         search: { redirect },
       });

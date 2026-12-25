@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Platform, ActivityIndicator, Linking } from 'react-native';
+import { View, Text, StyleSheet, Platform, Linking } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
@@ -12,7 +12,6 @@ import {
   PlusJakartaSans_700Bold,
   PlusJakartaSans_800ExtraBold,
 } from '@expo-google-fonts/plus-jakarta-sans';
-import { Outfit_600SemiBold, Outfit_700Bold } from '@expo-google-fonts/outfit';
 
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 import { FeedbackProvider } from './src/context/FeedbackContext';
@@ -131,7 +130,7 @@ function AppShell({ fontsReady }: { fontsReady: boolean }) {
         link.id = linkId;
         link.rel = 'stylesheet';
         link.href =
-          'https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+          'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
         document.head.appendChild(link);
       }
 
@@ -160,11 +159,12 @@ function AppShell({ fontsReady }: { fontsReady: boolean }) {
 
   // Safety fallback: ensure splash screen hides even if an unexpected network delay occurs
   useEffect(() => {
+    if (isAppReady) return;
     const timer = setTimeout(() => {
       SplashScreen.hideAsync().catch(() => {});
     }, 4000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isAppReady]);
 
   if (!isAppReady) {
     return <View style={{ flex: 1, backgroundColor: '#09090b' }} />;
@@ -329,8 +329,6 @@ export default function App() {
     PlusJakartaSans_600SemiBold,
     PlusJakartaSans_700Bold,
     PlusJakartaSans_800ExtraBold,
-    Outfit_600SemiBold,
-    Outfit_700Bold,
   });
 
   const fontsReady = fontsLoaded || !!fontError || Platform.OS === 'web';

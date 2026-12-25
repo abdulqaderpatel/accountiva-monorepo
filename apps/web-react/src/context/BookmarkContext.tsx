@@ -48,7 +48,7 @@ interface BookmarkContextType {
 const BookmarkContext = createContext<BookmarkContextType | undefined>(undefined);
 
 export function BookmarkProvider({ children }: { children: React.ReactNode }) {
-  const { currentOrganization } = useAuth();
+  const { currentOrganization, isAuthenticated, loading: authLoading } = useAuth();
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [loading, setLoading] = useState(false);
   const [fetched, setFetched] = useState(false);
@@ -100,11 +100,11 @@ export function BookmarkProvider({ children }: { children: React.ReactNode }) {
     [orgId, fetched]
   );
 
-  // Re-fetch and reset state immediately on workspace change
+  // Re-fetch and reset state immediately on workspace change (only when authenticated)
   useEffect(() => {
     setBookmarks([]);
     setFetched(false);
-    if (!orgId) {
+    if (!isAuthenticated || authLoading || !orgId) {
       setLoading(false);
       return;
     }
@@ -133,7 +133,7 @@ export function BookmarkProvider({ children }: { children: React.ReactNode }) {
     return () => {
       isCurrent = false;
     };
-  }, [orgId]);
+  }, [orgId, isAuthenticated, authLoading]);
 
   const toggleBookmark = useCallback(
     async (payload: ToggleBookmarkPayload) => {
@@ -230,14 +230,18 @@ export function BookmarkProvider({ children }: { children: React.ReactNode }) {
     if (bookmarks.length === 0) return;
     const previous = [...bookmarks];
     setBookmarks([]);
-    try {
-      await Promise.allSettled(previous.map((b) => api.delete(`/bookmarks/${b.id}`)));
-      toast.info("All bookmarks cleared");
-    } catch (error) {
-      console.error("[BookmarkContext] Clear all error:", error);
-      setBookmarks(previous);
-      toast.error("Failed to clear all bookmarks");
+    const results = await Promise.allSettled(previous.map((b) => api.delete(`/bookmarks/${b.id}`)));
+    const failed = previous.filter((_, idx) => results[idx]?.status === "rejected");
+    if (failed.length > 0) {
+      setBookmarks(failed);
+      toast.error(
+        failed.length === previous.length
+          ? "Failed to clear bookmarks"
+          : `Failed to remove ${failed.length} bookmark(s)`
+      );
+      return;
     }
+    toast.info("All bookmarks cleared");
   }, [bookmarks]);
 
   const contextValue = React.useMemo(

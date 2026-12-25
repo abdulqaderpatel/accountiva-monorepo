@@ -50,6 +50,7 @@ let currentConfig: ApiClientConfig = {
 
 export const api: AxiosInstance = axios.create({
   baseURL: currentConfig.baseURL,
+  timeout: 30_000,
   withCredentials: true,
 });
 
@@ -71,15 +72,23 @@ api.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
     }
   }
 
+  const rawPath = (config.url || '').split('?')[0] || '';
   const isOrgListing = Boolean(
-    config.url &&
-      config.url.includes('/organizations') &&
+    (rawPath === '/organizations' || rawPath === '/organizations/') &&
       (!config.method || config.method.toLowerCase() === 'get')
   );
 
   let orgId = isOrgListing ? null : activeOrganizationId;
   if (!orgId && !isOrgListing && currentConfig.getOrganizationId) {
     orgId = await currentConfig.getOrganizationId();
+  }
+
+  let token = config.headers.get('Authorization')?.toString().replace(/^Bearer\s+/i, '').trim();
+  if (!token && currentConfig.getAuthToken) {
+    token = (await currentConfig.getAuthToken()) || undefined;
+    if (token) {
+      config.headers.set('Authorization', `Bearer ${token}`);
+    }
   }
 
   if (orgId) {
@@ -93,14 +102,6 @@ api.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
       const controllers = organizationRequests.get(orgId) || new Set<AbortController>();
       controllers.add(controller);
       organizationRequests.set(orgId, controllers);
-    }
-  }
-
-  let token = config.headers.get('Authorization')?.toString().replace(/^Bearer\s+/i, '').trim();
-  if (!token && currentConfig.getAuthToken) {
-    token = (await currentConfig.getAuthToken()) || undefined;
-    if (token) {
-      config.headers.set('Authorization', `Bearer ${token}`);
     }
   }
 
@@ -125,7 +126,7 @@ api.interceptors.response.use(
   },
   (error) => {
     releaseOrganizationRequest(error?.config);
-    if (error.response?.status === 401 && currentConfig.onUnauthorized) {
+    if (error?.response?.status === 401 && currentConfig.onUnauthorized) {
       currentConfig.onUnauthorized();
     }
     return Promise.reject(error);

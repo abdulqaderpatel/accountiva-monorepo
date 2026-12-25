@@ -185,7 +185,8 @@ export function ChatBot() {
     isAuthenticated &&
     pathname !== "/onboarding" &&
     !pathname.startsWith("/public/invoices") &&
-    !pathname.startsWith("/invoices/view");
+    !pathname.startsWith("/invoices/view") &&
+    !/^\/invoices\/[^/]+$/.test(pathname);
 
   const scrollToBottom = () => {
     setTimeout(() => {
@@ -282,11 +283,17 @@ export function ChatBot() {
     }
   };
 
+  const loadedOrgIdRef = useRef<string | null>(null);
+
   useEffect(() => {
-    if (showChatbot && currentOrganization?.id) {
+    if (currentOrganization?.id !== loadedOrgIdRef.current) {
+      loadedOrgIdRef.current = null;
+    }
+    if (showChatbot && isOpen && currentOrganization?.id && loadedOrgIdRef.current !== currentOrganization.id) {
+      loadedOrgIdRef.current = currentOrganization.id;
       void fetchHistory();
     }
-  }, [showChatbot, currentOrganization?.id]);
+  }, [showChatbot, isOpen, currentOrganization?.id]);
 
   const truncateFileName = (fileName: string, maxLength = 14) => {
     if (fileName.length <= maxLength) return fileName;
@@ -480,20 +487,20 @@ export function ChatBot() {
           queryClient.invalidateQueries({ queryKey: ["invoices"] });
           queryClient.invalidateQueries({ queryKey: ["customers"] });
           queryClient.invalidateQueries({ queryKey: ["items"] });
-          queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+          queryClient.invalidateQueries({ queryKey: ["reports"] });
           toast.success("Invoices Created", {
             description: "Accountiva AI created the invoices and refreshed your table.",
           });
         } else if (dt.includes("expense")) {
           queryClient.invalidateQueries({ queryKey: ["expenses"] });
-          queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+          queryClient.invalidateQueries({ queryKey: ["reports"] });
           toast.success("Expense Recorded", {
             description: "Accountiva AI logged the expense and refreshed your records.",
           });
         } else if (dt.includes("bill")) {
           queryClient.invalidateQueries({ queryKey: ["bills"] });
           queryClient.invalidateQueries({ queryKey: ["vendors"] });
-          queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+          queryClient.invalidateQueries({ queryKey: ["reports"] });
           toast.success("Bill Recorded", {
             description: "Accountiva AI saved the purchase bill.",
           });

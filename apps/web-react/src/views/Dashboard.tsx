@@ -49,7 +49,10 @@ export function Dashboard() {
     limit: 10,
     page: 1,
   });
-  const { data: apiEstimates, isLoading: estimatesLoading } = useEstimates();
+  const { data: apiEstimates, isLoading: estimatesLoading } = useEstimates(
+    undefined,
+    { enabled: canView("estimates") && isFeatureEnabled("estimates") },
+  );
 
   const handleCreateInvoice = () => {
     quickCreate.trigger("invoice");

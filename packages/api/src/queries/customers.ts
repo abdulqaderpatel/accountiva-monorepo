@@ -1,15 +1,19 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api, { getActiveOrganizationId } from '../client';
 
-export function useCustomers(params?: { search?: string; page?: number; limit?: number }) {
+export function useCustomers(
+  params?: { search?: string; page?: number; limit?: number },
+  options?: { enabled?: boolean },
+) {
   const activeOrgId = getActiveOrganizationId();
   const queryParams = { limit: 1000, ...params };
   return useQuery({
     queryKey: ['customers', activeOrgId, queryParams],
-    queryFn: async () => {
-      const { data } = await api.get('/customers', { params: queryParams });
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get('/customers', { params: queryParams, signal });
       return data;
     },
+    enabled: options?.enabled,
   });
 }
 
@@ -46,8 +50,9 @@ export function useUpdateCustomer() {
       return data;
     },
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customers', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['customers', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['customers', activeOrgId, id] });
     },
   });
 }

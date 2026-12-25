@@ -124,9 +124,15 @@ export function normalizeEstimate(
     // Only pass catalog itemId if it is a genuine UUID; otherwise omit it (custom/ad-hoc item)
     // Never pass item.id (which is estimate_items row ID, not catalog item ID)
     const itemId = isUuid(rawItemId) ? rawItemId : undefined;
-    const quantity = Math.max(1, Number(item.quantity) || 1);
+    const parsedQty = Number(item.quantity);
+    const quantity = Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : 1;
     const rate = Math.max(0, Number(item.rate ?? item.unitPrice ?? 0));
-    const amount = Number.isFinite(Number(item.amount))
+    const hasExplicitAmount =
+      item.amount !== null &&
+      item.amount !== undefined &&
+      item.amount !== "" &&
+      Number.isFinite(Number(item.amount));
+    const amount = hasExplicitAmount
       ? Number(item.amount)
       : Math.round((quantity * rate + Number.EPSILON) * 100) / 100;
     const itemName =
@@ -153,6 +159,7 @@ export function normalizeEstimate(
   const discountAmount = source.discountAmount ?? rawSource.discount_amount;
   const taxPercent = source.taxPercent ?? rawSource.tax_percent;
   const taxAmount = source.taxAmount ?? rawSource.tax_amount;
+  const taxOnCharges = rawSource.taxOnCharges ?? rawSource.tax_on_charges;
   const shippingCharges = source.shippingCharges ?? rawSource.shipping_charges;
   const packagingCharges =
     source.packagingCharges ??
@@ -172,6 +179,7 @@ export function normalizeEstimate(
     discountAmount,
     taxPercent,
     taxAmount,
+    taxOnCharges,
     shippingCharges,
     packagingCharges,
     adjustment,

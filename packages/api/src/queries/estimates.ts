@@ -58,8 +58,8 @@ export function useEstimates(
   const activeOrgId = getActiveOrganizationId();
   return useQuery({
     queryKey: ['estimates', activeOrgId, filters],
-    queryFn: async () => {
-      const { data } = await api.get('/estimates', { params: filters });
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get('/estimates', { params: filters, signal });
       return data;
     },
     enabled: options?.enabled,
@@ -84,8 +84,9 @@ export function useCreateEstimate() {
     mutationFn: (payload: EstimatePayload | Record<string, unknown>) =>
       createEstimate(payload as EstimatePayload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['estimates'] });
-      queryClient.invalidateQueries({ queryKey: ['estimates', 'next-number'] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['estimates', 'next-number', activeOrgId] });
     },
   });
 }
@@ -106,8 +107,9 @@ export function useUpdateEstimate() {
     mutationFn: ({ id, payload }: { id: string; payload: EstimatePayload | Record<string, unknown> }) =>
       updateEstimate(id, payload as EstimatePayload),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['estimates'] });
-      queryClient.invalidateQueries({ queryKey: ['estimates', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId, id] });
     },
   });
 }
@@ -118,8 +120,9 @@ export function useUpdateEstimateStatus() {
     mutationFn: ({ id, status }: { id: string; status: EstimateStatus }) =>
       updateEstimateStatus(id, status),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['estimates'] });
-      queryClient.invalidateQueries({ queryKey: ['estimates', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId, id] });
     },
   });
 }
@@ -132,8 +135,9 @@ export function useDeleteEstimate() {
       return data;
     },
     onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['estimates'] });
-      queryClient.invalidateQueries({ queryKey: ['estimates', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId, id] });
     },
   });
 }
@@ -157,8 +161,9 @@ export function useSendEstimate() {
       payload: { recipientEmail?: string; subject?: string; message?: string };
     }) => sendEstimate(id, payload),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['estimates'] });
-      queryClient.invalidateQueries({ queryKey: ['estimates', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['estimates', activeOrgId, id] });
     },
   });
 }

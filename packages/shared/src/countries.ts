@@ -47,7 +47,7 @@ export const COUNTRIES: CountryOption[] = [
   { code: "AT", name: "Austria", currency: "EUR", flag: "🇦🇹" },
   { code: "BE", name: "Belgium", currency: "EUR", flag: "🇧🇪" },
   { code: "EG", name: "Egypt", currency: "EGP", flag: "🇪🇬" },
-  { code: "NG", name: "Nigeria", currency: "NGN", flag: "NGN" },
+  { code: "NG", name: "Nigeria", currency: "NGN", flag: "🇳🇬" },
   { code: "KE", name: "Kenya", currency: "KES", flag: "🇰🇪" },
   { code: "LK", name: "Sri Lanka", currency: "LKR", flag: "🇱🇰" },
   { code: "BD", name: "Bangladesh", currency: "BDT", flag: "🇧🇩" },

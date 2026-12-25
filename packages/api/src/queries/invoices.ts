@@ -61,8 +61,8 @@ export function useInvoices(
   const activeOrgId = getActiveOrganizationId();
   return useQuery({
     queryKey: ['invoices', activeOrgId, filters],
-    queryFn: async () => {
-      const { data } = await api.get('/invoices', { params: filters });
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get('/invoices', { params: filters, signal });
       return data;
     },
     enabled: options?.enabled,
@@ -87,8 +87,10 @@ export function useCreateInvoice() {
     mutationFn: (payload: InvoicePayload | Record<string, unknown>) =>
       createInvoice(payload as InvoicePayload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      queryClient.invalidateQueries({ queryKey: ['invoices', 'next-number'] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['invoices', 'next-number', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }
@@ -109,8 +111,10 @@ export function useUpdateInvoice() {
     mutationFn: ({ id, payload }: { id: string; payload: InvoicePayload | Record<string, unknown> }) =>
       updateInvoice(id, payload as InvoicePayload),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      queryClient.invalidateQueries({ queryKey: ['invoices', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId, id] });
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }
@@ -121,8 +125,10 @@ export function useUpdateInvoiceStatus() {
     mutationFn: ({ id, status }: { id: string; status: InvoiceStatus }) =>
       updateInvoiceStatus(id, status),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      queryClient.invalidateQueries({ queryKey: ['invoices', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId, id] });
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }
@@ -133,8 +139,10 @@ export function useBulkUpdateInvoiceStatus() {
     mutationFn: ({ ids, status }: { ids: string[]; status: InvoiceStatus }) =>
       bulkUpdateInvoiceStatus(ids, status),
     onSuccess: (_, { ids }) => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      ids.forEach((id) => queryClient.invalidateQueries({ queryKey: ['invoices', id] }));
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      ids.forEach((id) => queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId, id] }));
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }
@@ -147,8 +155,10 @@ export function useSendInvoice() {
       return data;
     },
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      queryClient.invalidateQueries({ queryKey: ['invoices', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId, id] });
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }
@@ -161,8 +171,10 @@ export function useDeleteInvoice() {
       return data;
     },
     onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['invoices'] });
-      queryClient.invalidateQueries({ queryKey: ['invoices', id] });
+      const activeOrgId = getActiveOrganizationId();
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId] });
+      queryClient.invalidateQueries({ queryKey: ['invoices', activeOrgId, id] });
+      queryClient.invalidateQueries({ queryKey: ['reports', activeOrgId] });
     },
   });
 }

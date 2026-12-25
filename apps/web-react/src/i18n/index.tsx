@@ -1,8 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 import en from "./locales/en.json";
-import hi from "./locales/hi.json";
-import es from "./locales/es.json";
-import ar from "./locales/ar.json";
 
 export type LocaleCode = "en" | "hi" | "es" | "ar";
 
@@ -20,11 +17,14 @@ export const SUPPORTED_LOCALES: LocaleInfo[] = [
   { code: "ar", name: "Arabic", nativeName: "العربية", dir: "rtl" },
 ];
 
-const messages: Record<LocaleCode, any> = {
+const localeLoaders: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: Record<string, any> }>> = {
+  hi: () => import("./locales/hi.json"),
+  es: () => import("./locales/es.json"),
+  ar: () => import("./locales/ar.json"),
+};
+
+const loadedMessages: Partial<Record<LocaleCode, Record<string, any>>> = {
   en,
-  hi,
-  es,
-  ar,
 };
 
 interface I18nContextValue {
@@ -55,6 +55,28 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
     return "en";
   });
+  const [localeMessages, setLocaleMessages] = useState<Record<string, any>>(
+    () => loadedMessages[locale] || en
+  );
+
+  useEffect(() => {
+    let active = true;
+    if (locale === "en") {
+      setLocaleMessages(en);
+      return;
+    }
+    if (loadedMessages[locale]) {
+      setLocaleMessages(loadedMessages[locale]!);
+      return;
+    }
+    void localeLoaders[locale]().then((mod) => {
+      loadedMessages[locale] = mod.default;
+      if (active) setLocaleMessages(mod.default);
+    });
+    return () => {
+      active = false;
+    };
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: LocaleCode) => {
     setLocaleState(newLocale);
@@ -81,11 +103,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       }
 
       // Try active locale
-      let result = resolveKey(messages[locale], key);
+      let result = resolveKey(localeMessages, key);
 
       // Fallback to English
       if (result === undefined && locale !== "en") {
-        result = resolveKey(messages.en, key);
+        result = resolveKey(en, key);
       }
 
       // Fallback to provided default text or key itself
@@ -102,7 +124,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
       return result;
     },
-    [locale]
+    [locale, localeMessages]
   );
 
   const value = useMemo(

@@ -98,8 +98,8 @@ export function CreateInvoiceModal({
     useNextInvoiceNumber({
       enabled: isOpen && !invoiceToEdit,
     });
-  const { data: apiCustomers } = useCustomers();
-  const { data: apiItems } = useItems();
+  const { data: apiCustomers } = useCustomers(undefined, { enabled: isOpen });
+  const { data: apiItems } = useItems(undefined, { enabled: isOpen });
 
   const calculatedNextNumber = useMemo(() => {
     const list = Array.isArray(apiInvoices)

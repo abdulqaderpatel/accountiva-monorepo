@@ -29,7 +29,11 @@ export function ProtectedRoute({
   }
 
   if (!isAuthenticated) {
-    const searchStr = location.searchStr ? `?${location.searchStr}` : "";
+    const searchStr = location.searchStr
+      ? location.searchStr.startsWith("?")
+        ? location.searchStr
+        : `?${location.searchStr}`
+      : "";
     const redirectUrl = `${location.pathname}${searchStr}`;
     return <Navigate to="/login" search={{ redirect: redirectUrl }} replace />;
   }

@@ -14,6 +14,8 @@ import {
   Package,
 } from "lucide-react";
 import { useBookmarks, Bookmark } from "@/context/BookmarkContext";
+import { useAuth } from "@/context/AuthContext";
+import { formatCurrency as formatSharedCurrency, formatDate as formatSharedDate } from "@accountiva/shared";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +23,8 @@ import { Input } from "@/components/ui/input";
 export function BookmarksCenter() {
   const navigate = useNavigate();
   const { bookmarks, totalCount, removeBookmark, clearAll, fetchBookmarks } = useBookmarks();
+  const { currentOrganization } = useAuth();
+  const activeCurrency = currentOrganization?.currency || "INR";
 
   const [isOpen, setIsOpen] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
@@ -240,24 +244,11 @@ export function BookmarksCenter() {
     setConfirmClearOpen(true);
   };
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    }).format(amount);
-  };
+  const formatCurrency = (amount: number) => formatSharedCurrency(amount, activeCurrency);
 
   const formatDate = (dateStr: string) => {
-    try {
-      return new Date(dateStr).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-    } catch {
-      return dateStr;
-    }
+    const formatted = formatSharedDate(dateStr);
+    return formatted === "-" ? dateStr : formatted;
   };
 
   return (

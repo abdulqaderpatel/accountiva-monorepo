@@ -218,7 +218,8 @@ export interface DocumentTotalsResult {
 
 function roundToTwo(value: number): number {
   const sign = value < 0 ? -1 : 1;
-  return (sign * Math.round((Math.abs(value) + 1e-9) * 100)) / 100;
+  const result = (sign * Math.round((Math.abs(value) + 1e-9) * 100)) / 100;
+  return result === 0 ? 0 : result;
 }
 
 function roundToNearestRupeeHalfUp(value: number): number {

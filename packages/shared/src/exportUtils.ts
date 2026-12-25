@@ -1,34 +1,35 @@
+const escapeCsvCell = (raw: unknown): string => {
+  let val: string;
+  if (raw === null || raw === undefined) {
+    val = "";
+  } else if (typeof raw === "object") {
+    val = JSON.stringify(raw);
+  } else {
+    val = String(raw);
+  }
+  // Prevent spreadsheet formula injection
+  if (/^[=+\-@\t\r]/.test(val)) {
+    val = `'${val}`;
+  }
+  return `"${val.replace(/"/g, '""')}"`;
+};
+
 /**
  * Export array of data objects to CSV and trigger browser download
  */
 export function exportToCsv(data: Record<string, any>[], filename: string) {
   if (!data || !data.length || typeof window === "undefined" || typeof document === "undefined") return;
 
-  // Extract headers
   const headers = Object.keys(data[0]);
 
   const csvRows = [
-    headers.join(","),
+    headers.map((header) => escapeCsvCell(header)).join(","),
     ...data.map((row) =>
-      headers
-        .map((header) => {
-          let val = row[header];
-          if (val === null || val === undefined) {
-            val = "";
-          } else if (typeof val === "object") {
-            val = JSON.stringify(val);
-          } else {
-            val = String(val);
-          }
-          // Escape quotes and commas
-          const escaped = val.replace(/"/g, '""');
-          return `"${escaped}"`;
-        })
-        .join(",")
+      headers.map((header) => escapeCsvCell(row[header])).join(",")
     ),
   ];
 
-  const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.setAttribute("href", url);
@@ -36,7 +37,7 @@ export function exportToCsv(data: Record<string, any>[], filename: string) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /**
@@ -53,6 +54,6 @@ export function exportToJson(data: any[], filename: string) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 

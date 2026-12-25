@@ -79,22 +79,32 @@ export class ApiError extends Error {
   }
 }
 
+const API_TIMEOUT_MS = 20_000;
+
 export const apiRequest = async <T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> => {
+  const headers = new Headers(options.headers);
+  if (!headers.has("Accept")) {
+    headers.set("Accept", "application/json");
+  }
+  const timeoutSignal = AbortSignal.timeout(API_TIMEOUT_MS);
+  const signal = options.signal
+    ? AbortSignal.any([options.signal, timeoutSignal])
+    : timeoutSignal;
+
   const response = await fetch(`/api${path}`, {
     ...options,
     credentials: "include",
-    headers: {
-      Accept: "application/json",
-      ...options.headers,
-    },
+    headers,
+    signal,
   });
 
-  const body = (await response.json().catch(() => ({}))) as { error?: string } & T;
+  const body = (await response.json().catch(() => ({}))) as { error?: unknown } & T;
   if (!response.ok) {
-    throw new ApiError(body.error || "Request failed", response.status);
+    const message = typeof body.error === "string" && body.error.trim() ? body.error : "Request failed";
+    throw new ApiError(message, response.status);
   }
   return body;
 };

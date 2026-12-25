@@ -34,7 +34,9 @@ export const customerSchema = z.object({
 }).superRefine((data, ctx) => {
   const isRegistered =
     data.gstTreatment === 'Registered' ||
-    data.gstTreatment === 'Composition';
+    data.gstTreatment === 'Composition' ||
+    data.gstTreatment === 'Registered Business - Regular' ||
+    data.gstTreatment === 'Registered Business - Composition';
 
   if (isRegistered) {
     if (!data.gstNumber || data.gstNumber.trim() === '') {

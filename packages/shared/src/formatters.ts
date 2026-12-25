@@ -33,6 +33,30 @@ export const getActiveCurrency = (): string => {
   return 'INR';
 };
 
+const currencySymbolCache = new Map<string, string>();
+const currencyFormatterCache = new Map<string, Intl.NumberFormat>();
+const dateFormatterCache = new Map<string, Intl.DateTimeFormat>();
+
+const getCachedCurrencyFormatter = (
+  locale: string,
+  currency: string,
+  options?: Intl.NumberFormatOptions
+): Intl.NumberFormat => {
+  const key = options ? `${locale}|${currency}|${JSON.stringify(options)}` : `${locale}|${currency}|default`;
+  let formatter = currencyFormatterCache.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      ...options,
+    });
+    currencyFormatterCache.set(key, formatter);
+  }
+  return formatter;
+};
+
 /**
  * Get currency symbol for a currency code (defaults to active org currency)
  */
@@ -42,6 +66,9 @@ export const getCurrencySymbol = (currency?: string): string => {
       ? currency.trim().toUpperCase()
       : getActiveCurrency();
 
+  const cached = currencySymbolCache.get(targetCurrency);
+  if (cached) return cached;
+
   try {
     const formatter = new Intl.NumberFormat(CURRENCY_LOCALES[targetCurrency] || 'en-US', {
       style: 'currency',
@@ -49,7 +76,9 @@ export const getCurrencySymbol = (currency?: string): string => {
     });
     const parts = formatter.formatToParts(0);
     const symbolPart = parts.find((p) => p.type === 'currency');
-    return symbolPart ? symbolPart.value : targetCurrency;
+    const symbol = symbolPart ? symbolPart.value : targetCurrency;
+    currencySymbolCache.set(targetCurrency, symbol);
+    return symbol;
   } catch {
     return targetCurrency === 'INR' ? '₹' : '$';
   }
@@ -76,21 +105,9 @@ export const formatCurrency = (
   const locale = CURRENCY_LOCALES[targetCurrency] || (targetCurrency === 'INR' ? 'en-IN' : 'en-US');
 
   try {
-    return new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency: targetCurrency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      ...options,
-    }).format(safeAmount);
+    return getCachedCurrencyFormatter(locale, targetCurrency, options).format(safeAmount);
   } catch {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      ...options,
-    }).format(safeAmount);
+    return getCachedCurrencyFormatter('en-IN', 'INR', options).format(safeAmount);
   }
 };
 
@@ -108,7 +125,13 @@ export const formatDate = (date: string | Date | null | undefined, options: Intl
   if (!date) return '-';
   const d = typeof date === 'string' ? new Date(date) : date;
   if (isNaN(d.getTime())) return '-';
-  return new Intl.DateTimeFormat('en-US', options).format(d);
+  const key = JSON.stringify(options);
+  let formatter = dateFormatterCache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', options);
+    dateFormatterCache.set(key, formatter);
+  }
+  return formatter.format(d);
 };
 
 /**
@@ -174,13 +197,29 @@ export const getInvoiceStatusInfo = (status: string, dueDate: string | Date | nu
     };
   }
 
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const due = new Date(dueDate);
-  due.setHours(0, 0, 0, 0);
+  const parseCalendarDayUtc = (value: string | Date): number | null => {
+    if (typeof value === 'string') {
+      const m = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return null;
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  };
 
-  const diffTime = due.getTime() - now.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const dueUtc = parseCalendarDayUtc(dueDate);
+  if (dueUtc === null) {
+    return {
+      label: 'Outstanding',
+      variant: 'warning',
+      colorClass: 'border-transparent bg-amber-500 text-white dark:bg-amber-600 dark:text-white shadow-xs font-medium',
+      dotClass: '',
+    };
+  }
+
+  const diffDays = Math.round((dueUtc - todayUtc) / (1000 * 60 * 60 * 24));
 
   if (diffDays > 0) {
     return {

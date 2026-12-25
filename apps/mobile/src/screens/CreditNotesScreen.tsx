@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   RefreshControl,
@@ -103,13 +104,51 @@ export function CreditNotesScreen({ onNavigate }: CreditNotesScreenProps) {
     variant: getStatusVariant(item.status || 'Draft'),
   }));
 
-  const filteredNotes = notes.filter((cn) => {
-    const matchesSearch =
-      cn.customer.toLowerCase().includes(search.toLowerCase()) ||
-      cn.number.toLowerCase().includes(search.toLowerCase());
-    const matchesFilter = filter === 'all' || cn.status.toLowerCase() === filter;
-    return matchesSearch && matchesFilter;
-  });
+  const filteredNotes = useMemo(() => {
+    const q = search.toLowerCase();
+    return notes.filter((cn) => {
+      const matchesSearch =
+        cn.customer.toLowerCase().includes(q) ||
+        cn.number.toLowerCase().includes(q);
+      const matchesFilter = filter === 'all' || cn.status.toLowerCase() === filter;
+      return matchesSearch && matchesFilter;
+    });
+  }, [notes, search, filter]);
+
+  const renderCreditNoteItem = useCallback(
+    ({ item: cn }: { item: CreditNoteRecord }) => (
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+        onPress={() => setSelectedNote(cn)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.cardTopRow}>
+          <View style={styles.noteAvatarRow}>
+            <View style={[styles.noteAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              <FileMinus size={16} color={colors.foreground} />
+            </View>
+            <View>
+              <Text style={[styles.customerName, { color: colors.foreground }]}>{cn.customer}</Text>
+              <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
+                {cn.number} • {cn.date}
+              </Text>
+            </View>
+          </View>
+          <StatusDot label={cn.status} tone={getStatusTone(cn.status)} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        <View style={styles.cardBottomRow}>
+          <Text style={[styles.label, { color: colors.mutedForeground }]}>Credit Amount</Text>
+          <Text style={[styles.amount, { color: colors.foreground }]}>
+            {formatCurrency(cn.amount, currency)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    ),
+    [colors, currency],
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -176,9 +215,15 @@ export function CreditNotesScreen({ onNavigate }: CreditNotesScreenProps) {
       </View>
 
       {/* Credit Notes List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredNotes}
+        keyExtractor={(cn) => cn.id}
+        renderItem={renderCreditNoteItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -187,64 +232,32 @@ export function CreditNotesScreen({ onNavigate }: CreditNotesScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredNotes.length === 0 ? (
-          <EmptyState
-            icon={FileMinus}
-            title={search || filter !== 'all' ? 'No credit notes found' : 'No credit notes yet'}
-            description={
-              search || filter !== 'all'
-                ? 'Try adjusting your search query or status filter.'
-                : 'Issue customer credit notes to adjust invoice balances or record sales returns.'
-            }
-            actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Credit Note'}
-            actionIcon={search || filter !== 'all' ? undefined : Plus}
-            onAction={() => {
-              if (search || filter !== 'all') {
-                setSearch('');
-                setFilter('all');
-              } else {
-                setIsCreateModalOpen(true);
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={FileMinus}
+              title={search || filter !== 'all' ? 'No credit notes found' : 'No credit notes yet'}
+              description={
+                search || filter !== 'all'
+                  ? 'Try adjusting your search query or status filter.'
+                  : 'Issue customer credit notes to adjust invoice balances or record sales returns.'
               }
-            }}
-          />
-        ) : (
-          filteredNotes.map((cn) => (
-            <TouchableOpacity
-              key={cn.id}
-              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => setSelectedNote(cn)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.cardTopRow}>
-                <View style={styles.noteAvatarRow}>
-                  <View style={[styles.noteAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    <FileMinus size={16} color={colors.foreground} />
-                  </View>
-                  <View>
-                    <Text style={[styles.customerName, { color: colors.foreground }]}>{cn.customer}</Text>
-                    <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
-                      {cn.number} • {cn.date}
-                    </Text>
-                  </View>
-                </View>
-                <StatusDot label={cn.status} tone={getStatusTone(cn.status)} />
-              </View>
-
-              <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-              <View style={styles.cardBottomRow}>
-                <Text style={[styles.label, { color: colors.mutedForeground }]}>Credit Amount</Text>
-                <Text style={[styles.amount, { color: colors.foreground }]}>
-                  {formatCurrency(cn.amount, currency)}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+              actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Credit Note'}
+              actionIcon={search || filter !== 'all' ? undefined : Plus}
+              onAction={() => {
+                if (search || filter !== 'all') {
+                  setSearch('');
+                  setFilter('all');
+                } else {
+                  setIsCreateModalOpen(true);
+                }
+              }}
+            />
+          )
+        }
+      />
 
       {/* Credit Note Detail Modal */}
       <CreditNoteDetailModal

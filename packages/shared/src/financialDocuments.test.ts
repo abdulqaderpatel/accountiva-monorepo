@@ -390,6 +390,40 @@ describe("calculateDocumentTotals", () => {
     expect(result.taxAmount).toBe(1800);
     expect(result.total).toBe(11800);
   });
+
+  it("calculates mixed per-line GST rates accurately with and without proportional discount allocation", () => {
+    const withoutDiscount = calculateDocumentTotals({
+      items: [
+        { itemName: "Food Item", quantity: 1, rate: 1000, amount: 1000, taxRate: 5 },
+        { itemName: "Equipment", quantity: 1, rate: 2000, amount: 2000, taxRate: 18 },
+      ],
+      taxPercent: 0,
+    });
+
+    // 1000 * 5% = 50, 2000 * 18% = 360 => tax = 410, effective rate = 13.67%
+    expect(withoutDiscount.subtotal).toBe(3000);
+    expect(withoutDiscount.taxAmount).toBe(410);
+    expect(withoutDiscount.taxPercent).toBe(13.67);
+    expect(withoutDiscount.total).toBe(3410);
+
+    const withDiscount = calculateDocumentTotals({
+      items: [
+        { itemName: "Food Item", quantity: 1, rate: 1000, amount: 1000, taxRate: 5 },
+        { itemName: "Equipment", quantity: 1, rate: 2000, amount: 2000, taxRate: 18 },
+      ],
+      discountType: "percentage",
+      discountValue: 10,
+      taxPercent: 0,
+    });
+
+    // 10% discount => 900 * 5% = 45, 1800 * 18% = 324 => tax = 369, total = 3069
+    expect(withDiscount.subtotal).toBe(3000);
+    expect(withDiscount.discountAmount).toBe(300);
+    expect(withDiscount.taxableAmount).toBe(2700);
+    expect(withDiscount.taxAmount).toBe(369);
+    expect(withDiscount.taxPercent).toBe(13.67);
+    expect(withDiscount.total).toBe(3069);
+  });
 });
 
 describe("getDocumentSummaryDetails", () => {

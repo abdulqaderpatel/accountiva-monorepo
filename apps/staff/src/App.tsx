@@ -1,4 +1,6 @@
 import {
+  Component,
+  type ErrorInfo,
   type FormEvent,
   type ReactNode,
   useCallback,
@@ -640,7 +642,41 @@ const Portal = ({
   );
 };
 
-export default function App() {
+class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Staff portal crashed:", error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <SecureShell>
+          <div className="loading-block">
+            <TriangleAlert size={24} />
+            <h1>Something went wrong</h1>
+            <p>The staff portal hit an unexpected error. Reload to try again.</p>
+            <button
+              className="button primary"
+              onClick={() => window.location.reload()}
+              type="button"
+            >
+              Reload page
+            </button>
+          </div>
+        </SecureShell>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function StaffApp() {
   const [gate, setGate] = useState<StaffGate>("loading");
   const [profile, setProfile] = useState<StaffProfile | null>(null);
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
@@ -677,7 +713,26 @@ export default function App() {
       });
       setGate(nextGate);
       if (nextGate === "ready") {
-        setProfile(await apiRequest<StaffProfile>("/internal/me"));
+        try {
+          setProfile(await apiRequest<StaffProfile>("/internal/me"));
+        } catch (caught) {
+          if (caught instanceof ApiError && caught.status === 428) {
+            setProfile(null);
+            setGate("verify_mfa");
+            return;
+          }
+          if (caught instanceof ApiError && caught.status === 401) {
+            setProfile(null);
+            setGate("signed_out");
+            return;
+          }
+          if (caught instanceof ApiError && caught.status === 403) {
+            setProfile(null);
+            setGate("denied");
+            return;
+          }
+          throw caught;
+        }
       } else {
         setProfile(null);
       }
@@ -751,4 +806,12 @@ export default function App() {
   }, [enrollment, gate, handleAuthError, profile, refreshAccess, signOut]);
 
   return content;
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <StaffApp />
+    </ErrorBoundary>
+  );
 }

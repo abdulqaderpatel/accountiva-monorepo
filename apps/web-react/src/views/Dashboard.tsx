@@ -85,10 +85,11 @@ export function Dashboard() {
   }, [metricsData, rawInvoices]);
 
   const totalPaid = useMemo(() => {
+    if (metricsData?.totalPaid !== undefined) return metricsData.totalPaid;
     return rawInvoices
       .filter((inv) => String(inv.status || "").toLowerCase() === "paid")
       .reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
-  }, [rawInvoices]);
+  }, [metricsData, rawInvoices]);
 
   const totalRevenue = useMemo(() => {
     if (metricsData?.revenue !== undefined) return metricsData.revenue;
@@ -98,6 +99,7 @@ export function Dashboard() {
   }, [metricsData, rawInvoices]);
 
   const totalOverdue = useMemo(() => {
+    if (metricsData?.totalOverdue !== undefined) return metricsData.totalOverdue;
     const now = new Date();
     return rawInvoices
       .filter((inv) => {
@@ -109,7 +111,7 @@ export function Dashboard() {
         return false;
       })
       .reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
-  }, [rawInvoices]);
+  }, [metricsData, rawInvoices]);
 
   const activeEstimates = useMemo(() => {
     return rawEstimates.filter((e) => {
@@ -141,8 +143,12 @@ export function Dashboard() {
     return { points, max };
   }, [metricsData]);
 
-  // Invoice collection breakdown
+  // Invoice collection breakdown (prefer server-side totals across all invoices)
   const invoiceBreakdown = useMemo(() => {
+    if (metricsData?.invoiceBreakdown) {
+      return metricsData.invoiceBreakdown;
+    }
+
     let paidCount = 0;
     let paidAmount = 0;
     let outstandingCount = 0;
@@ -184,7 +190,7 @@ export function Dashboard() {
       draft: { count: draftCount, amount: draftAmount, pct: Math.round((draftCount / totalCount) * 100) },
       totalCount: rawInvoices.length,
     };
-  }, [rawInvoices]);
+  }, [metricsData, rawInvoices]);
 
   const collectionRate = useMemo(() => {
     if (totalRevenue <= 0) return 0;

@@ -217,12 +217,21 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
     closeDialog();
   };
 
-  // Keep globals updated
+  // Keep globals updated and clear pending toast timer on unmount
   useEffect(() => {
     globalToast = toastMethods;
     globalConfirm = openConfirm;
     globalAlert = openAlert;
   }, [toastMethods, openConfirm, openAlert]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
+        toastTimeoutRef.current = null;
+      }
+    };
+  }, []);
 
   const renderToastIcon = () => {
     if (!activeToast) return null;

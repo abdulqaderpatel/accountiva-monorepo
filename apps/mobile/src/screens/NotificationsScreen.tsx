@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
@@ -75,15 +76,18 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
     }
   };
 
-  const handleToggleRead = async (item: NotificationItem) => {
+  const { mutateAsync: markReadAsync } = markReadMutation;
+  const { mutateAsync: deleteAsync } = deleteMutation;
+
+  const handleToggleRead = useCallback(async (item: NotificationItem) => {
     try {
-      await markReadMutation.mutateAsync({ id: item.id, isRead: !item.is_read });
+      await markReadAsync({ id: item.id, isRead: !item.is_read });
     } catch (err: any) {
       toast.error('Error', err?.message || 'Failed to update notification');
     }
-  };
+  }, [markReadAsync]);
 
-  const handleDelete = (id: string) => {
+  const handleDelete = useCallback((id: string) => {
     confirm({
       title: 'Delete Notification',
       message: 'Remove this notification from your list?',
@@ -92,16 +96,16 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
       icon: 'trash',
       onConfirm: async () => {
         try {
-          await deleteMutation.mutateAsync(id);
+          await deleteAsync(id);
           toast.success('Notification Deleted');
         } catch (err: any) {
           toast.error('Error', err?.message || 'Failed to delete notification');
         }
       },
     });
-  };
+  }, [deleteAsync]);
 
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = useCallback((category: string) => {
     switch (category) {
       case 'invoice':
         return <FileText size={16} color={colors.foreground} />;
@@ -114,7 +118,7 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
       default:
         return <Info size={16} color={colors.mutedForeground} />;
     }
-  };
+  }, [colors]);
 
   const formatTimeAgo = (dateStr: string) => {
     const diff = Date.now() - new Date(dateStr).getTime();
@@ -127,6 +131,70 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
     if (hours < 24) return `${hours}h ago`;
     return `${days}d ago`;
   };
+
+  const renderNotificationItem = useCallback(
+    ({ item: n }: { item: NotificationItem }) => (
+      <Card
+        style={[
+          styles.itemCard,
+          {
+            borderColor: !n.is_read ? colors.primary : colors.border,
+            backgroundColor: !n.is_read ? colors.surfaceSubtle : colors.card,
+          },
+        ]}
+      >
+        <View style={styles.itemTop}>
+          <View style={styles.itemHeaderLeft}>
+            <View style={[styles.iconWrap, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              {getCategoryIcon(n.category)}
+            </View>
+            <View style={{ flex: 1 }}>
+              <View style={styles.titleRow}>
+                <Text
+                  style={[
+                    styles.itemTitle,
+                    {
+                      color: colors.foreground,
+                      fontWeight: !n.is_read ? '700' : '500',
+                    },
+                  ]}
+                  numberOfLines={1}
+                >
+                  {n.title}
+                </Text>
+                {!n.is_read && <View style={[styles.unreadDot, { backgroundColor: colors.primary }]} />}
+              </View>
+              <Text style={[styles.itemTime, { color: colors.mutedForeground }]}>
+                {formatTimeAgo(n.created_at)}
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.actionButtons}>
+            <TouchableOpacity
+              onPress={() => handleToggleRead(n)}
+              style={styles.iconBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <CheckCheck size={16} color={!n.is_read ? colors.primary : colors.mutedForeground} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => handleDelete(n.id)}
+              style={styles.iconBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Trash size={16} color={colors.mutedForeground} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <Text style={[styles.itemMessage, { color: colors.mutedForeground }]}>
+          {n.message}
+        </Text>
+      </Card>
+    ),
+    [colors, getCategoryIcon, handleToggleRead, handleDelete],
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -206,9 +274,15 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
       </View>
 
       {/* Notifications List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredNotifications}
+        keyExtractor={(n) => n.id}
+        renderItem={renderNotificationItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -217,85 +291,24 @@ export function NotificationsScreen({ onNavigate }: NotificationsScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredNotifications.length === 0 ? (
-          <EmptyState
-            icon={Bell}
-            title={filter === 'unread' ? 'All caught up!' : 'No notifications'}
-            description={
-              filter === 'unread'
-                ? 'You have read all updates and alerts across your workspaces.'
-                : 'Workspace invitations, invoice status updates, and client activity will appear here.'
-            }
-            actionLabel="Back to Dashboard"
-            onAction={() => onNavigate('dashboard')}
-          />
-        ) : (
-          filteredNotifications.map((n) => (
-            <Card
-              key={n.id}
-              style={[
-                styles.itemCard,
-                {
-                  borderColor: !n.is_read ? colors.primary : colors.border,
-                  backgroundColor: !n.is_read ? colors.surfaceSubtle : colors.card,
-                },
-              ]}
-            >
-              <View style={styles.itemTop}>
-                <View style={styles.itemHeaderLeft}>
-                  <View style={[styles.iconWrap, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    {getCategoryIcon(n.category)}
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <View style={styles.titleRow}>
-                      <Text
-                        style={[
-                          styles.itemTitle,
-                          {
-                            color: colors.foreground,
-                            fontWeight: !n.is_read ? '700' : '500',
-                          },
-                        ]}
-                        numberOfLines={1}
-                      >
-                        {n.title}
-                      </Text>
-                      {!n.is_read && <View style={[styles.unreadDot, { backgroundColor: colors.primary }]} />}
-                    </View>
-                    <Text style={[styles.itemTime, { color: colors.mutedForeground }]}>
-                      {formatTimeAgo(n.created_at)}
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.actionButtons}>
-                  <TouchableOpacity
-                    onPress={() => handleToggleRead(n)}
-                    style={styles.iconBtn}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  >
-                    <CheckCheck size={16} color={!n.is_read ? colors.primary : colors.mutedForeground} />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => handleDelete(n.id)}
-                    style={styles.iconBtn}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  >
-                    <Trash size={16} color={colors.mutedForeground} />
-                  </TouchableOpacity>
-                </View>
-              </View>
-
-              <Text style={[styles.itemMessage, { color: colors.mutedForeground }]}>
-                {n.message}
-              </Text>
-            </Card>
-          ))
-        )}
-      </ScrollView>
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={Bell}
+              title={filter === 'unread' ? 'All caught up!' : 'No notifications'}
+              description={
+                filter === 'unread'
+                  ? 'You have read all updates and alerts across your workspaces.'
+                  : 'Workspace invitations, invoice status updates, and client activity will appear here.'
+              }
+              actionLabel="Back to Dashboard"
+              onAction={() => onNavigate('dashboard')}
+            />
+          )
+        }
+      />
     </View>
   );
 }

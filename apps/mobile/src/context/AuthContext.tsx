@@ -122,10 +122,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             // If cached organizations were empty or missing, fetch from server before releasing loading state
             // to avoid flashing the Onboarding screen
             if (initialOrgs.length === 0) {
+              let timeoutId: ReturnType<typeof setTimeout> | undefined;
               const freshList = await Promise.race([
                 refreshOrganizations(storedToken),
-                new Promise<MobileOrganization[]>((resolve) => setTimeout(() => resolve([]), 3500)),
-              ]);
+                new Promise<MobileOrganization[]>((resolve) => {
+                  timeoutId = setTimeout(() => resolve([]), 3500);
+                }),
+              ]).finally(() => {
+                if (timeoutId !== undefined) clearTimeout(timeoutId);
+              });
               if (freshList.length > 0) {
                 initialOrgs = freshList;
                 initialOrg = freshList[0];
@@ -232,8 +237,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (list.length > 0) {
-      const activeOrg = list[0];
-      await setCurrentOrg(activeOrg);
+      const storedOrgId = await AsyncStorage.getItem('accountiva_org_id').catch(() => null);
+      const matched = storedOrgId ? list.find((o) => o.id === storedOrgId) : null;
+      await setCurrentOrg(matched || list[0]);
     } else {
       await setCurrentOrg(null);
     }

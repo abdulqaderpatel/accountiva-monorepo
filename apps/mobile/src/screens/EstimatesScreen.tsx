@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   RefreshControl,
@@ -127,13 +128,51 @@ export function EstimatesScreen({ onNavigate }: EstimatesScreenProps) {
     };
   });
 
-  const filteredEstimates = estimates.filter((est) => {
-    const matchesSearch =
-      est.customer.toLowerCase().includes(search.toLowerCase()) ||
-      est.number.toLowerCase().includes(search.toLowerCase());
-    const matchesFilter = filter === 'all' || est.status.toLowerCase() === filter;
-    return matchesSearch && matchesFilter;
-  });
+  const filteredEstimates = useMemo(() => {
+    const q = search.toLowerCase();
+    return estimates.filter((est) => {
+      const matchesSearch =
+        est.customer.toLowerCase().includes(q) ||
+        est.number.toLowerCase().includes(q);
+      const matchesFilter = filter === 'all' || est.status.toLowerCase() === filter;
+      return matchesSearch && matchesFilter;
+    });
+  }, [estimates, search, filter]);
+
+  const renderEstimateItem = useCallback(
+    ({ item: est }: { item: EstimateRecord }) => (
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+        onPress={() => setSelectedEstimate(est)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.cardTopRow}>
+          <View style={styles.estAvatarRow}>
+            <View style={[styles.estAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              <Calculator size={16} color={colors.foreground} />
+            </View>
+            <View>
+              <Text style={[styles.customerName, { color: colors.foreground }]}>{est.customer}</Text>
+              <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
+                {est.number} • {est.date}
+              </Text>
+            </View>
+          </View>
+          <StatusDot label={est.status} tone={getStatusTone(est.status)} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        <View style={styles.cardBottomRow}>
+          <Text style={[styles.label, { color: colors.mutedForeground }]}>Estimated Amount</Text>
+          <Text style={[styles.amount, { color: colors.foreground }]}>
+            {formatCurrency(est.amount, currency)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    ),
+    [colors, currency],
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -200,9 +239,15 @@ export function EstimatesScreen({ onNavigate }: EstimatesScreenProps) {
       </View>
 
       {/* Estimates List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredEstimates}
+        keyExtractor={(est) => est.id}
+        renderItem={renderEstimateItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -211,64 +256,32 @@ export function EstimatesScreen({ onNavigate }: EstimatesScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredEstimates.length === 0 ? (
-          <EmptyState
-            icon={Calculator}
-            title={search || filter !== 'all' ? 'No estimates found' : 'No estimates yet'}
-            description={
-              search || filter !== 'all'
-                ? 'Try adjusting your search query or status filter.'
-                : 'Send a professional quote to a customer to win their business.'
-            }
-            actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Estimate'}
-            actionIcon={search || filter !== 'all' ? undefined : Plus}
-            onAction={() => {
-              if (search || filter !== 'all') {
-                setSearch('');
-                setFilter('all');
-              } else {
-                setIsCreateModalOpen(true);
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={Calculator}
+              title={search || filter !== 'all' ? 'No estimates found' : 'No estimates yet'}
+              description={
+                search || filter !== 'all'
+                  ? 'Try adjusting your search query or status filter.'
+                  : 'Send a professional quote to a customer to win their business.'
               }
-            }}
-          />
-        ) : (
-          filteredEstimates.map((est) => (
-            <TouchableOpacity
-              key={est.id}
-              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => setSelectedEstimate(est)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.cardTopRow}>
-                <View style={styles.estAvatarRow}>
-                  <View style={[styles.estAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    <Calculator size={16} color={colors.foreground} />
-                  </View>
-                  <View>
-                    <Text style={[styles.customerName, { color: colors.foreground }]}>{est.customer}</Text>
-                    <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
-                      {est.number} • {est.date}
-                    </Text>
-                  </View>
-                </View>
-                <StatusDot label={est.status} tone={getStatusTone(est.status)} />
-              </View>
-
-              <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-              <View style={styles.cardBottomRow}>
-                <Text style={[styles.label, { color: colors.mutedForeground }]}>Estimated Amount</Text>
-                <Text style={[styles.amount, { color: colors.foreground }]}>
-                  {formatCurrency(est.amount, currency)}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+              actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Estimate'}
+              actionIcon={search || filter !== 'all' ? undefined : Plus}
+              onAction={() => {
+                if (search || filter !== 'all') {
+                  setSearch('');
+                  setFilter('all');
+                } else {
+                  setIsCreateModalOpen(true);
+                }
+              }}
+            />
+          )
+        }
+      />
 
       {/* Estimate Detail Modal */}
       <EstimateDetailModal

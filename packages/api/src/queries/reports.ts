@@ -1,12 +1,27 @@
 import { useQuery } from '@tanstack/react-query';
 import { api, getActiveOrganizationId } from '../client';
 
+export interface InvoiceBreakdownBucket {
+  count: number;
+  amount: number;
+  pct: number;
+}
+
 export interface DashboardMetrics {
   receivables: number;
   payables: number;
   revenue: number;
   expenses: number;
   netProfit: number;
+  totalPaid?: number;
+  totalOverdue?: number;
+  invoiceBreakdown?: {
+    paid: InvoiceBreakdownBucket;
+    outstanding: InvoiceBreakdownBucket;
+    overdue: InvoiceBreakdownBucket;
+    draft: InvoiceBreakdownBucket;
+    totalCount: number;
+  };
   cashFlow: Array<{ date: string; income: number; expense: number }>;
 }
 

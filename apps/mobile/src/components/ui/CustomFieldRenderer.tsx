@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
 import {
   SlidersHorizontal,
   ChevronDown,
@@ -26,7 +27,7 @@ import {
   Search,
   CircleAlert,
 } from 'lucide-react-native';
-import api from '@accountiva/api';
+import api, { getActiveOrganizationId } from '@accountiva/api';
 import { useTheme } from '../../theme/ThemeContext';
 import { fonts } from '../../theme/typography';
 import { Badge } from './Badge';
@@ -69,33 +70,18 @@ export function CustomFieldRenderer({
   style,
 }: CustomFieldRendererProps) {
   const { colors } = useTheme();
-  const [allFields, setAllFields] = useState<MobileCustomField[]>([]);
-  const [loading, setLoading] = useState(true);
+  const activeOrgId = getActiveOrganizationId();
+  const { data: allFields = [], isLoading: loading } = useQuery<MobileCustomField[]>({
+    queryKey: ['custom-fields', activeOrgId],
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<MobileCustomField[]>('/custom-fields', { signal });
+      return Array.isArray(data) ? data : [];
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
   const [activeDropdownField, setActiveDropdownField] = useState<MobileCustomField | null>(null);
   const [dropdownSearch, setDropdownSearch] = useState('');
-
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
-    api
-      .get<MobileCustomField[]>('/custom-fields')
-      .then(({ data }) => {
-        if (isMounted && Array.isArray(data)) {
-          setAllFields(data);
-        }
-      })
-      .catch(() => {
-        // Silently catch if custom fields endpoint fails or is disabled
-      })
-      .finally(() => {
-        if (isMounted) {
-          setLoading(false);
-        }
-      });
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   const fields = useMemo(() => {
     const target = entity.toLowerCase();

@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   RefreshControl,
@@ -121,19 +122,62 @@ export function InvoicesScreen({ onNavigate }: InvoicesScreenProps) {
     };
   });
 
-  const filteredInvoices = invoices.filter((inv) => {
-    const matchesSearch =
-      inv.customer.toLowerCase().includes(search.toLowerCase()) ||
-      inv.number.toLowerCase().includes(search.toLowerCase());
+  const filteredInvoices = useMemo(() => {
+    const q = search.toLowerCase();
+    return invoices.filter((inv) => {
+      const matchesSearch =
+        inv.customer.toLowerCase().includes(q) ||
+        inv.number.toLowerCase().includes(q);
 
-    const matchesFilter =
-      filter === 'all' ||
-      (filter === 'paid' && inv.status === 'PAID') ||
-      (filter === 'draft' && inv.status === 'DRAFT') ||
-      (filter === 'outstanding' && inv.status === 'OUTSTANDING');
+      const matchesFilter =
+        filter === 'all' ||
+        (filter === 'paid' && inv.status === 'PAID') ||
+        (filter === 'draft' && inv.status === 'DRAFT') ||
+        (filter === 'outstanding' && inv.status === 'OUTSTANDING');
 
-    return matchesSearch && matchesFilter;
-  });
+      return matchesSearch && matchesFilter;
+    });
+  }, [invoices, search, filter]);
+
+  const renderInvoiceItem = useCallback(
+    ({ item: inv }: { item: InvoiceRecord }) => (
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+        onPress={() => setSelectedInvoice(inv)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.cardTopRow}>
+          <View style={styles.invoiceAvatarRow}>
+            <View style={[styles.invoiceAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+              <FileText size={16} color={colors.foreground} />
+            </View>
+            <View>
+              <Text style={[styles.customerName, { color: colors.foreground }]}>{inv.customer}</Text>
+              <Text style={[styles.invoiceMeta, { color: colors.mutedForeground }]}>
+                {inv.number} • {inv.date}
+              </Text>
+            </View>
+          </View>
+          <StatusDot label={inv.status} tone={getStatusTone(inv.status)} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        <View style={styles.cardBottomRow}>
+          <Text style={[styles.totalLabel, { color: colors.mutedForeground }]}>Total Amount</Text>
+          <Text
+            style={[
+              styles.totalAmount,
+              { color: colors.foreground },
+            ]}
+          >
+            {formatCurrency(inv.amount, currency)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    ),
+    [colors, currency],
+  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -200,9 +244,15 @@ export function InvoicesScreen({ onNavigate }: InvoicesScreenProps) {
       </View>
 
       {/* Invoice Cards List */}
-      <ScrollView
+      <FlatList
+        data={isLoading && !isRefetching ? [] : filteredInvoices}
+        keyExtractor={(inv) => inv.id}
+        renderItem={renderInvoiceItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
         refreshControl={
           <RefreshControl
             refreshing={isRefetching}
@@ -211,69 +261,32 @@ export function InvoicesScreen({ onNavigate }: InvoicesScreenProps) {
             colors={[colors.primary]}
           />
         }
-      >
-        {isLoading && !isRefetching ? (
-          <SkeletonList count={5} />
-        ) : filteredInvoices.length === 0 ? (
-          <EmptyState
-            icon={FileText}
-            title={search || filter !== 'all' ? 'No invoices found' : 'No invoices yet'}
-            description={
-              search || filter !== 'all'
-                ? 'Try adjusting your search query or status filter to find what you need.'
-                : 'Get started by creating your first invoice for a customer.'
-            }
-            actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Invoice'}
-            actionIcon={search || filter !== 'all' ? undefined : Plus}
-            onAction={() => {
-              if (search || filter !== 'all') {
-                setSearch('');
-                setFilter('all');
-              } else {
-                onNavigate('create_invoice');
+        ListEmptyComponent={
+          isLoading && !isRefetching ? (
+            <SkeletonList count={5} />
+          ) : (
+            <EmptyState
+              icon={FileText}
+              title={search || filter !== 'all' ? 'No invoices found' : 'No invoices yet'}
+              description={
+                search || filter !== 'all'
+                  ? 'Try adjusting your search query or status filter to find what you need.'
+                  : 'Get started by creating your first invoice for a customer.'
               }
-            }}
-          />
-        ) : (
-          filteredInvoices.map((inv) => (
-            <TouchableOpacity
-              key={inv.id}
-              style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => setSelectedInvoice(inv)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.cardTopRow}>
-                <View style={styles.invoiceAvatarRow}>
-                  <View style={[styles.invoiceAvatar, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-                    <FileText size={16} color={colors.foreground} />
-                  </View>
-                  <View>
-                    <Text style={[styles.customerName, { color: colors.foreground }]}>{inv.customer}</Text>
-                    <Text style={[styles.invoiceMeta, { color: colors.mutedForeground }]}>
-                      {inv.number} • {inv.date}
-                    </Text>
-                  </View>
-                </View>
-                <StatusDot label={inv.status} tone={getStatusTone(inv.status)} />
-              </View>
-
-              <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-              <View style={styles.cardBottomRow}>
-                <Text style={[styles.totalLabel, { color: colors.mutedForeground }]}>Total Amount</Text>
-                <Text
-                  style={[
-                    styles.totalAmount,
-                    { color: colors.foreground },
-                  ]}
-                >
-                  {formatCurrency(inv.amount, currency)}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+              actionLabel={search || filter !== 'all' ? 'Reset filters' : 'Create Invoice'}
+              actionIcon={search || filter !== 'all' ? undefined : Plus}
+              onAction={() => {
+                if (search || filter !== 'all') {
+                  setSearch('');
+                  setFilter('all');
+                } else {
+                  onNavigate('create_invoice');
+                }
+              }}
+            />
+          )
+        }
+      />
 
       {/* Invoice Detail / Preview Bottom Sheet */}
       <InvoiceDetailModal

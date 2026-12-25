@@ -87,8 +87,8 @@ export function CreateEstimateModal({
   const createEstimateMutation = useCreateEstimate();
   const updateEstimateMutation = useUpdateEstimate();
 
-  const { data: apiCustomers, refetch: refetchCustomers } = useCustomers();
-  const { data: apiItems } = useItems();
+  const { data: apiCustomers, refetch: refetchCustomers } = useCustomers(undefined, { enabled: visible });
+  const { data: apiItems } = useItems(undefined, { enabled: visible });
 
   const rawCustomers: any[] = useMemo(() => {
     if (Array.isArray(apiCustomers)) return apiCustomers;

@@ -43,6 +43,7 @@ import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { PaginationBar } from "@/components/ui/PaginationBar";
 import { formatCurrency, exportToCsv, exportToJson } from "@accountiva/shared";
@@ -114,8 +115,9 @@ export function Items() {
     setSelectedFilter("All");
   }, [currentOrgId]);
 
+  const debouncedSearch = useDebouncedValue(search, 250);
   const { data: apiItems, isLoading, refetch } = useItems({
-    search: search || undefined,
+    search: debouncedSearch || undefined,
   });
 
   const deleteItemMutation = useDeleteItem();

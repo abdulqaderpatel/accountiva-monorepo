@@ -46,6 +46,7 @@ import { BulkActionBar } from "@/components/ui/BulkActionBar";
 import { BulkConfirmDialog } from "@/components/ui/BulkConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { StatusDot, getDocumentStatusTone } from "@/components/ui/status-dot";
 import { BulkUploadModal } from "@/components/ui/BulkUploadModal";
 import { ImportSourceModal } from "@/components/invoices/ImportSourceModal";
@@ -168,8 +169,9 @@ export function Invoices() {
     handleResetFilters();
   }, [currentOrgId]);
 
+  const debouncedSearch = useDebouncedValue(search, 250);
   const { data: apiInvoices, isLoading, refetch } = useInvoices({
-    search: search || undefined,
+    search: debouncedSearch || undefined,
   });
 
   const deleteInvoiceMutation = useDeleteInvoice();

@@ -44,11 +44,25 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-import { OrganizationBrandingSettings } from "@/components/settings/OrganizationBrandingSettings";
-import { MemberManagement } from "@/components/settings/MemberManagement";
-import { CustomFieldsManagement } from "@/components/settings/CustomFieldsManagement";
-import { AuditLogs } from "@/components/settings/AuditLogs";
-import { RecentlyDeleted } from "@/components/settings/RecentlyDeleted";
+const OrganizationBrandingSettings = React.lazy(() =>
+  import("@/components/settings/OrganizationBrandingSettings").then((m) => ({ default: m.OrganizationBrandingSettings }))
+);
+const MemberManagement = React.lazy(() =>
+  import("@/components/settings/MemberManagement").then((m) => ({ default: m.MemberManagement }))
+);
+const CustomFieldsManagement = React.lazy(() =>
+  import("@/components/settings/CustomFieldsManagement").then((m) => ({ default: m.CustomFieldsManagement }))
+);
+const AuditLogs = React.lazy(() =>
+  import("@/components/settings/AuditLogs").then((m) => ({ default: m.AuditLogs }))
+);
+const RecentlyDeleted = React.lazy(() =>
+  import("@/components/settings/RecentlyDeleted").then((m) => ({ default: m.RecentlyDeleted }))
+);
+
+const TabFallback = () => (
+  <div className="p-8 text-sm text-muted-foreground">Loading...</div>
+);
 
 type SettingsTab =
   | "info"
@@ -848,7 +862,11 @@ export function OrganizationSettings() {
             )}
 
             {/* Branding Tab */}
-            {activeTab === "branding" && <OrganizationBrandingSettings />}
+            {activeTab === "branding" && (
+              <React.Suspense fallback={<TabFallback />}>
+                <OrganizationBrandingSettings />
+              </React.Suspense>
+            )}
 
             {/* Invoice Templates Section */}
             {activeTab === "templates" && (
@@ -1110,17 +1128,31 @@ export function OrganizationSettings() {
             )}
 
             {/* Team & Invites Tab */}
-            {activeTab === "members" && <MemberManagement />}
+            {activeTab === "members" && (
+              <React.Suspense fallback={<TabFallback />}>
+                <MemberManagement />
+              </React.Suspense>
+            )}
 
             {/* Custom Fields Tab */}
-            {activeTab === "custom-fields" && canEdit && <CustomFieldsManagement />}
+            {activeTab === "custom-fields" && canEdit && (
+              <React.Suspense fallback={<TabFallback />}>
+                <CustomFieldsManagement />
+              </React.Suspense>
+            )}
 
             {/* Audit Logs Tab */}
-            {activeTab === "audit-logs" && canEdit && <AuditLogs />}
+            {activeTab === "audit-logs" && canEdit && (
+              <React.Suspense fallback={<TabFallback />}>
+                <AuditLogs />
+              </React.Suspense>
+            )}
 
             {/* Recently Deleted Tab */}
             {activeTab === "recently-deleted" && (
-              <RecentlyDeleted key={`${currentOrganization?.id || "default"}-recently-deleted`} />
+              <React.Suspense fallback={<TabFallback />}>
+                <RecentlyDeleted key={`${currentOrganization?.id || "default"}-recently-deleted`} />
+              </React.Suspense>
             )}
           </div>
         </div>

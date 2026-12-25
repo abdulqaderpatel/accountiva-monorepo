@@ -79,9 +79,9 @@ export function CreateCreditNoteModal({
   const currency = currentOrg?.currency || 'INR';
   const createMutation = useCreateCreditNote();
   const updateMutation = useUpdateCreditNote();
-  const { data: apiCustomers } = useCustomers();
-  const { data: apiItems } = useItems();
-  const { data: apiInvoices } = useInvoices({ limit: 100 });
+  const { data: apiCustomers } = useCustomers(undefined, { enabled: visible });
+  const { data: apiItems } = useItems(undefined, { enabled: visible });
+  const { data: apiInvoices } = useInvoices({ limit: 100 }, { enabled: visible });
 
   const customers: any[] = useMemo(() => {
     if (Array.isArray(apiCustomers)) return apiCustomers;

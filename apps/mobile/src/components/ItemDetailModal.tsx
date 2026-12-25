@@ -10,6 +10,7 @@ import {
 import { toast, confirm } from '../context/FeedbackContext';
 import { X, Package, Wrench, Tag, Layers, FileText, Trash, Pencil } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
 import { BottomSheet } from './ui/BottomSheet';
@@ -27,6 +28,8 @@ interface ItemDetailModalProps {
 
 export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: ItemDetailModalProps) {
   const { colors } = useTheme();
+  const { currentOrg } = useAuth();
+  const currency = currentOrg?.currency || 'INR';
   const deleteItemMutation = useDeleteItem();
 
   if (!visible || !item) return null;
@@ -121,7 +124,7 @@ export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: I
                     Selling Price
                   </Text>
                   <Text style={[styles.priceValue, { color: colors.foreground }]}>
-                    {formatCurrency(price, 'INR')}
+                    {formatCurrency(price, currency)}
                   </Text>
                 </View>
 
@@ -192,7 +195,7 @@ export function ItemDetailModal({ visible, item, onClose, onRefresh, onEdit }: I
                   {item.costPrice ? (
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                       <Text style={{ fontSize: 13, fontFamily: fonts.regular, color: colors.mutedForeground }}>Cost Price</Text>
-                      <Text style={{ fontSize: 13, fontFamily: fonts.medium, color: colors.foreground }}>{formatCurrency(Number(item.costPrice), 'INR')}</Text>
+                      <Text style={{ fontSize: 13, fontFamily: fonts.medium, color: colors.foreground }}>{formatCurrency(Number(item.costPrice), currency)}</Text>
                     </View>
                   ) : null}
                 </Card>

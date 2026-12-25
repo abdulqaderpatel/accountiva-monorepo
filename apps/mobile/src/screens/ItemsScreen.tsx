@@ -245,7 +245,7 @@ export function ItemsScreen({ onNavigate }: ItemsScreenProps) {
               <View style={styles.bottomRow}>
                 <Text style={[styles.label, { color: colors.mutedForeground }]}>Unit Price</Text>
                 <Text style={[styles.price, { color: colors.foreground }]}>
-                  {formatCurrency(item.sellingPrice, 'INR')}
+                  {formatCurrency(item.sellingPrice, currentOrg?.currency || 'INR')}
                 </Text>
               </View>
             </TouchableOpacity>

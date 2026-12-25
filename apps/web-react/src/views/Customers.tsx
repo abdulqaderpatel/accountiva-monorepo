@@ -41,6 +41,7 @@ import { ViewGuard } from "@/components/auth/ViewGuard";
 import { toast } from "sonner";
 import { quickCreate } from "@/lib/quickCreate";
 import { useAuth } from "@/context/AuthContext";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 interface CustomerRecord {
   id: string;
@@ -103,12 +104,13 @@ export function Customers() {
     setSearch("");
   }, [currentOrgId]);
 
+  const debouncedSearch = useDebouncedValue(search, 250);
   const {
     data: apiCustomers,
     isLoading,
     refetch,
   } = useCustomers({
-    search: search || undefined,
+    search: debouncedSearch || undefined,
   });
 
   const deleteCustomerMutation = useDeleteCustomer();

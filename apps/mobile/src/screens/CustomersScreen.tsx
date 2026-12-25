@@ -278,7 +278,7 @@ export function CustomersScreen({ onNavigate }: CustomersScreenProps) {
                     { color: c.outstanding > 0 ? colors.foreground : colors.mutedForeground },
                   ]}
                 >
-                  {formatCurrency(c.outstanding, 'INR')}
+                  {formatCurrency(c.outstanding, currentOrg?.currency || 'INR')}
                 </Text>
               </View>
             </TouchableOpacity>

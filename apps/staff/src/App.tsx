@@ -281,9 +281,14 @@ const MfaView = ({
     }
   };
 
-  const secret = enrollment
-    ? new URL(enrollment.totpURI).searchParams.get("secret")
-    : null;
+  const secret = useMemo(() => {
+    if (!enrollment?.totpURI) return null;
+    try {
+      return new URL(enrollment.totpURI).searchParams.get("secret");
+    } catch {
+      return null;
+    }
+  }, [enrollment?.totpURI]);
 
   return (
     <SecureShell>

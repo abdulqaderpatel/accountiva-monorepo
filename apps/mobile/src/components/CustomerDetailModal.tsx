@@ -26,6 +26,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react-native';
 import { useTheme } from '../theme/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
 import { formatCurrency } from '@accountiva/shared';
@@ -60,10 +61,12 @@ export function CustomerDetailModal({
   onViewInvoice,
 }: CustomerDetailModalProps) {
   const { colors } = useTheme();
+  const { currentOrg } = useAuth();
+  const currency = currentOrg?.currency || 'INR';
   const [activeTab, setActiveTab] = useState<'overview' | 'statement'>('overview');
   const deleteCustomerMutation = useDeleteCustomer();
-  const { data: apiInvoices } = useInvoices();
-  const { data: apiEstimates } = useEstimates();
+  const { data: apiInvoices } = useInvoices(undefined, { enabled: visible });
+  const { data: apiEstimates } = useEstimates(undefined, { enabled: visible });
 
   const safeName = typeof customer?.name === 'string' ? customer.name : String(customer?.name || 'Unnamed Customer');
   const safeCompany = typeof customer?.company === 'string' ? customer.company : '';
@@ -195,15 +198,15 @@ export function CustomerDetailModal({
         safeCompany ? `Company: ${safeCompany}` : '',
         `Generated: ${new Date().toLocaleDateString()}`,
         `----------------------------------------`,
-        `Total Invoiced: ${formatCurrency(totalBilled, 'INR')}`,
-        `Total Received: ${formatCurrency(totalPaid, 'INR')}`,
-        `Net Outstanding: ${formatCurrency(outstanding, 'INR')}`,
+        `Total Invoiced: ${formatCurrency(totalBilled, currency)}`,
+        `Total Received: ${formatCurrency(totalPaid, currency)}`,
+        `Net Outstanding: ${formatCurrency(outstanding, currency)}`,
         `Total Transactions: ${statements.length}`,
         `----------------------------------------`,
         `Transactions:`,
         ...statements.map(
           (s) =>
-            `• ${s.date} | ${s.type} ${s.reference} | ${formatCurrency(s.amount, 'INR')} [${s.status}]`
+            `• ${s.date} | ${s.type} ${s.reference} | ${formatCurrency(s.amount, currency)} [${s.status}]`
         ),
       ].filter(Boolean);
 
@@ -430,7 +433,7 @@ export function CustomerDetailModal({
                     { color: outstanding > 0 ? colors.foreground : colors.mutedForeground },
                   ]}
                 >
-                  {formatCurrency(outstanding, 'INR')}
+                  {formatCurrency(outstanding, currency)}
                 </Text>
               </View>
             </Card>
@@ -482,7 +485,7 @@ export function CustomerDetailModal({
 
                       <View style={styles.invoiceRight}>
                         <Text style={[styles.invAmount, { color: colors.foreground }]}>
-                          {formatCurrency(inv.amount, 'INR')}
+                          {formatCurrency(inv.amount, currency)}
                         </Text>
                         <Badge variant={badgeVariant}>{inv.status}</Badge>
                       </View>
@@ -568,21 +571,21 @@ export function CustomerDetailModal({
                   <View style={[styles.statementBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
                     <Text style={[styles.statementBoxLabel, { color: colors.mutedForeground }]}>Total Billed</Text>
                     <Text style={[styles.statementBoxValue, { color: colors.foreground }]}>
-                      {formatCurrency(totalBilled, 'INR')}
+                      {formatCurrency(totalBilled, currency)}
                     </Text>
                   </View>
 
                   <View style={[styles.statementBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
                     <Text style={[styles.statementBoxLabel, { color: colors.mutedForeground }]}>Received</Text>
                     <Text style={[styles.statementBoxValue, { color: colors.success }]}>
-                      {formatCurrency(totalPaid, 'INR')}
+                      {formatCurrency(totalPaid, currency)}
                     </Text>
                   </View>
 
                   <View style={[styles.statementBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
                     <Text style={[styles.statementBoxLabel, { color: colors.mutedForeground }]}>Outstanding</Text>
                     <Text style={[styles.statementBoxValue, { color: outstanding > 0 ? colors.destructive : colors.foreground }]}>
-                      {formatCurrency(outstanding, 'INR')}
+                      {formatCurrency(outstanding, currency)}
                     </Text>
                   </View>
                 </View>
@@ -625,7 +628,7 @@ export function CustomerDetailModal({
 
                           <View style={{ alignItems: 'flex-end' }}>
                             <Text style={[styles.invAmount, { color: colors.foreground }]}>
-                              {formatCurrency(tx.amount, 'INR')}
+                              {formatCurrency(tx.amount, currency)}
                             </Text>
                             <Badge variant={tx.status === 'PAID' ? 'success' : tx.status === 'OVERDUE' ? 'destructive' : 'warning'}>
                               {tx.status}

@@ -448,7 +448,7 @@ export function ReportsScreen({ onNavigate }: ReportsScreenProps) {
                       <Text style={[styles.statValue, { color: colors.foreground }]}>
                         {formatCurrency(Number(grp.closingBalance) || 0, currency)}
                       </Text>
-                      <Text style={{ fontSize: 10, color: colors.mutedForeground, textTransform: 'uppercase' }}>
+                      <Text style={{ fontSize: 11, color: colors.mutedForeground, textTransform: 'uppercase' }}>
                         Closing Balance
                       </Text>
                     </View>

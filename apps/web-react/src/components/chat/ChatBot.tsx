@@ -118,7 +118,7 @@ function renderFormattedText(text: string): React.ReactNode {
       }
       if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
         return (
-          <code key={idx} className="px-1 py-0.5 rounded bg-muted font-mono text-[11px]">
+          <code key={idx} className="px-1 py-0.5 rounded bg-muted font-mono text-xs">
             {token.slice(1, -1)}
           </code>
         );
@@ -651,7 +651,7 @@ export function ChatBot() {
               <div>
                 <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   Accountiva AI
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border">
+                  <span className="text-xs px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border">
                     Beta
                   </span>
                 </h3>
@@ -697,7 +697,7 @@ export function ChatBot() {
                         }`}
                       >
                         <span className="truncate">{s.title || "Accountiva AI Chat"}</span>
-                        <span className="text-[11px] text-muted-foreground tabular-nums shrink-0">
+                        <span className="text-xs text-muted-foreground tabular-nums shrink-0">
                           {s.messageCount}
                         </span>
                       </DropdownMenuItem>
@@ -900,7 +900,7 @@ export function ChatBot() {
                                 )}
                               </div>
 
-                              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                              <div className="flex items-center justify-between text-xs text-muted-foreground">
                                 <span className="truncate max-w-[170px]">
                                   {item.customerName ||
                                     item.customers?.name ||
@@ -912,7 +912,7 @@ export function ChatBot() {
                                 </span>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   {item.status && (
-                                    <span className="px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border capitalize text-[10px]">
+                                    <span className="px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium border border-border capitalize text-xs">
                                       {item.status}
                                     </span>
                                   )}
@@ -943,7 +943,7 @@ export function ChatBot() {
                     </div>
                   )}
 
-                  <p className="text-[10px] text-muted-foreground tabular-nums px-1">
+                  <p className="text-xs text-muted-foreground tabular-nums px-1">
                     {msg.timestamp.toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",

@@ -390,7 +390,7 @@ export function AddItemModal({
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-medium text-foreground">Product</h4>
                   {type === "Product" && (
-                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
+                    <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
                       Selected
                     </span>
                   )}
@@ -423,7 +423,7 @@ export function AddItemModal({
                 <div className="flex items-center gap-2">
                   <h4 className="text-sm font-medium text-foreground">Service</h4>
                   {type === "Service" && (
-                    <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
+                    <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
                       Selected
                     </span>
                   )}
@@ -459,7 +459,7 @@ export function AddItemModal({
                   />
                   <div>
                     <span className="text-xs font-medium block text-foreground">Inventory Product</span>
-                    <span className="text-[11px] text-muted-foreground">Quantities &amp; stock movement dynamically tracked</span>
+                    <span className="text-xs text-muted-foreground">Quantities &amp; stock movement dynamically tracked</span>
                   </div>
                 </label>
 
@@ -480,7 +480,7 @@ export function AddItemModal({
                   />
                   <div>
                     <span className="text-xs font-medium block text-foreground">Non-Inventory Product</span>
-                    <span className="text-[11px] text-muted-foreground">Goods bought/sold without quantity tracking</span>
+                    <span className="text-xs text-muted-foreground">Goods bought/sold without quantity tracking</span>
                   </div>
                 </label>
               </div>

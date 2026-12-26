@@ -447,7 +447,87 @@ export function Items() {
             </Tabs>
           </div>
 
-          {/* Table */}
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-border/60">
+            {isLoading && paginatedItems.length === 0 ? (
+              [1, 2, 3, 4].map((i) => (
+                <div key={i} className="p-4 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="h-5 w-16 rounded-md" />
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <Skeleton className="h-3 w-20" />
+                    <Skeleton className="h-4 w-20" />
+                  </div>
+                </div>
+              ))
+            ) : paginatedItems.length === 0 ? (
+              <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-12 px-4 text-center">
+                <div className="size-12 rounded-lg bg-muted/60 flex items-center justify-center">
+                  <Package className="size-6 text-muted-foreground/60" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-foreground">No catalog items found</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Add your physical inventory products or consulting services.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              paginatedItems.map((item) => {
+                const isRowSelected = selectedIds.has(item.id);
+                const isService = item.type === "Service";
+                const stock = Number(item.stockOnHand) || Number(item.openingStock) || 0;
+                const sellPrice = Number(item.sellingPrice) || Number(item.unitPrice) || 0;
+                return (
+                  <div
+                    key={item.id}
+                    className={`p-4 space-y-2 transition-colors ${
+                      isRowSelected ? "bg-primary/5" : ""
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="pt-0.5" onClick={(e) => e.stopPropagation()}>
+                          <Checkbox
+                            checked={isRowSelected}
+                            onCheckedChange={() => toggleSelect(item.id)}
+                            aria-label={`Select item ${item.name}`}
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-foreground truncate">
+                            {item.name}
+                          </div>
+                          {item.sku && (
+                            <div className="text-xs font-mono text-muted-foreground">
+                              SKU: {item.sku}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <Badge variant={isService ? "info" : "warning"} size="sm">
+                        {isService ? <Wrench className="size-3" /> : <Package className="size-3" />}
+                        {item.type}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between pl-7 pt-1 text-xs">
+                      <span className={stock <= 5 && !isService ? "text-destructive font-medium" : "text-muted-foreground"}>
+                        {isService ? "Service" : `Stock: ${stock}${stock <= 5 ? " (Low)" : ""}`}
+                      </span>
+                      <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
+                        {formatCurrency(sellPrice)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Table (Desktop) */}
+          <div className="hidden md:block">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -538,7 +618,7 @@ export function Items() {
                             {item.name}
                           </span>
                           {item.sku && (
-                            <span className="text-[10px] font-mono text-muted-foreground">
+                            <span className="text-xs font-mono text-muted-foreground">
                               SKU: {item.sku}
                             </span>
                           )}
@@ -557,7 +637,7 @@ export function Items() {
                           <span className="text-muted-foreground font-normal">—</span>
                         ) : (
                           <span className={stock <= 5 ? "text-destructive font-semibold" : "text-foreground"}>
-                            {stock} {stock <= 5 && <span className="text-[11px] block font-medium text-destructive">Low</span>}
+                            {stock} {stock <= 5 && <span className="text-xs block font-medium text-destructive">Low</span>}
                           </span>
                         )}
                       </TableCell>
@@ -611,6 +691,7 @@ export function Items() {
               )}
             </TableBody>
           </Table>
+          </div>
 
           {/* Pagination Controls */}
           <PaginationBar

@@ -376,7 +376,7 @@ export function CustomFieldsManagement() {
                     <TableCell className="py-3 px-3 font-semibold text-foreground">
                       {field.name}
                       {field.placeholder && (
-                        <div className="text-[10px] font-normal text-muted-foreground">
+                        <div className="text-xs font-normal text-muted-foreground">
                           Hint: {field.placeholder}
                         </div>
                       )}
@@ -386,7 +386,7 @@ export function CustomFieldsManagement() {
                         {getDataTypeIcon(field.dataType)}
                         <span>{field.dataType}</span>
                         {field.dataType === "dropdown" && field.options?.length ? (
-                          <span className="text-[11px] text-muted-foreground font-mono">
+                          <span className="text-xs text-muted-foreground font-mono">
                             ({field.options.length})
                           </span>
                         ) : null}
@@ -395,7 +395,7 @@ export function CustomFieldsManagement() {
                     <TableCell className="py-3 px-3">
                       <div className="flex flex-wrap gap-1">
                         {field.entities.map((ent) => (
-                          <Badge key={ent} variant="secondary" className="text-[10px] capitalize">
+                          <Badge key={ent} variant="secondary" className="text-xs capitalize">
                             {ent.replace("_", " ")}
                           </Badge>
                         ))}
@@ -416,7 +416,7 @@ export function CustomFieldsManagement() {
                       </div>
                     </TableCell>
                     <TableCell className="py-3 px-3 text-center">
-                      <Badge variant={field.isActive ? "success" : "secondary"} className="text-[10px]">
+                      <Badge variant={field.isActive ? "success" : "secondary"} className="text-xs">
                         {field.isActive ? "Active" : "Inactive"}
                       </Badge>
                     </TableCell>
@@ -490,7 +490,7 @@ export function CustomFieldsManagement() {
               {formDataType !== "checkbox" && (
                 <div className="space-y-1.5">
                   <Label htmlFor="customFieldPlaceholder">
-                    Hint / Placeholder <span className="text-[10px] text-muted-foreground">(Optional)</span>
+                    Hint / Placeholder <span className="text-xs text-muted-foreground">(Optional)</span>
                   </Label>
                   <Input
                     id="customFieldPlaceholder"
@@ -528,7 +528,7 @@ export function CustomFieldsManagement() {
                           isSelected ? "text-primary" : "text-muted-foreground"
                         }`}
                       />
-                      <span className="text-[11px] font-semibold block leading-tight">
+                      <span className="text-xs font-semibold block leading-tight">
                         {opt.label}
                       </span>
                     </button>
@@ -546,7 +546,7 @@ export function CustomFieldsManagement() {
                     <span>Dropdown Options</span>
                     <span className="text-destructive">*</span>
                   </Label>
-                  <span className="text-[10px] text-muted-foreground">Press Enter or click Add</span>
+                  <span className="text-xs text-muted-foreground">Press Enter or click Add</span>
                 </div>
 
                 <div className="flex gap-2">
@@ -634,7 +634,7 @@ export function CustomFieldsManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-xs font-semibold cursor-pointer">Required Field</Label>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Must be populated before record can be saved
                   </p>
                 </div>
@@ -647,7 +647,7 @@ export function CustomFieldsManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-xs font-semibold cursor-pointer">Print on Documents</Label>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Show this custom attribute on generated invoice / quote PDFs
                   </p>
                 </div>
@@ -660,7 +660,7 @@ export function CustomFieldsManagement() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-xs font-semibold cursor-pointer">Active</Label>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Inactive fields are hidden from create / edit forms
                   </p>
                 </div>

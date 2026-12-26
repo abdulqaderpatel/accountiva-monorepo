@@ -284,7 +284,7 @@ export function OrganizationBrandingSettings() {
                       Used in the sidebar, organization switcher, and small UI spaces.
                     </p>
                   </div>
-                  <span className="rounded-md bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground border border-border shrink-0">
+                  <span className="rounded-md bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground border border-border shrink-0">
                     1:1
                   </span>
                 </div>
@@ -327,12 +327,12 @@ export function OrganizationBrandingSettings() {
                         {canEdit && (
                           <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white rounded-lg">
                             <Camera className="size-4 mb-0.5" />
-                            <span className="text-[11px] font-medium">Replace</span>
+                            <span className="text-xs font-medium">Replace</span>
                           </div>
                         )}
                       </div>
                       {smallFile && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
                           <Crown className="size-3" />
                           Pending save
                         </span>
@@ -427,7 +427,7 @@ export function OrganizationBrandingSettings() {
                       Printed on official invoices, estimates, credit notes, and reports.
                     </p>
                   </div>
-                  <span className="rounded-md bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground border border-border shrink-0">
+                  <span className="rounded-md bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground border border-border shrink-0">
                     Wide
                   </span>
                 </div>
@@ -470,12 +470,12 @@ export function OrganizationBrandingSettings() {
                         {canEdit && (
                           <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white rounded-lg">
                             <Camera className="size-4 mb-0.5" />
-                            <span className="text-[11px] font-medium">Replace</span>
+                            <span className="text-xs font-medium">Replace</span>
                           </div>
                         )}
                       </div>
                       {largeFile && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-warning/12 text-warning">
                           <Crown className="size-3" />
                           Pending save
                         </span>

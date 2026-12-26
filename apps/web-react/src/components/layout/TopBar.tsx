@@ -299,7 +299,9 @@ export function TopBar({
         </Button>
 
         {/* Bookmarks Center Trigger & Popover */}
-        <BookmarksCenter />
+        <div className="hidden sm:flex">
+          <BookmarksCenter />
+        </div>
 
         {/* Help Menu Trigger (Tour, Shortcuts, Report a Bug, Request a Feature) */}
         <DropdownMenu>
@@ -307,8 +309,9 @@ export function TopBar({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="hidden sm:flex text-muted-foreground hover:text-foreground"
               title="Help & Feedback"
+              aria-label="Help & Feedback"
             >
               <HelpCircle className="size-4" />
             </Button>
@@ -351,6 +354,7 @@ export function TopBar({
           size="icon-sm"
           className="text-muted-foreground hover:text-foreground relative"
           title="Notifications"
+          aria-label="Notifications"
           onClick={() => navigate({ to: "/notifications" })}
         >
           <Bell className="size-4" />
@@ -365,8 +369,9 @@ export function TopBar({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="text-muted-foreground hover:text-foreground"
+          className="hidden sm:flex text-muted-foreground hover:text-foreground"
           title="Settings"
+          aria-label="Settings"
           onClick={() => navigate({ to: "/settings" })}
         >
           <Settings className="size-4" />

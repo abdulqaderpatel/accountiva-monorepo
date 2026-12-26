@@ -463,7 +463,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
               <X className="size-4" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-medium bg-muted border border-border rounded text-muted-foreground">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-xs font-medium bg-muted border border-border rounded text-muted-foreground">
               ESC
             </kbd>
           )}
@@ -510,7 +510,7 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
 
                   <div className="flex items-center gap-2 shrink-0 ml-3">
                     {item.shortcut && (
-                      <span className="text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded border border-border">
+                      <span className="text-xs font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded border border-border">
                         {item.shortcut}
                       </span>
                     )}
@@ -537,17 +537,17 @@ function GlobalSearchContent({ isOpen, onClose }: GlobalSearchProps) {
         <div className="flex items-center justify-between px-3 py-2 border-t border-border bg-muted/40 text-xs text-muted-foreground">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] font-mono">↑</kbd>
-              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] font-mono">↓</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-xs font-mono">↑</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-xs font-mono">↓</kbd>
               <span>navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] font-mono">↵</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-xs font-mono">↵</kbd>
               <span>select</span>
             </span>
           </div>
           <span className="flex items-center gap-1">
-            <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-[10px] font-mono">?</kbd>
+            <kbd className="px-1 py-0.5 rounded bg-muted border border-border text-xs font-mono">?</kbd>
             <span>all shortcuts</span>
           </span>
         </div>

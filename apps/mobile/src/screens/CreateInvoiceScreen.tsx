@@ -2123,7 +2123,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   fieldHint: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -2180,7 +2180,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   presetChipText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.medium,
   },
   sectionHeaderRow: {
@@ -2255,7 +2255,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   itemSub: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     marginTop: 2,
   },
@@ -2286,7 +2286,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   mathLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
   },
   qtyControl: {
@@ -2478,7 +2478,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   autoRoundChipText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.semiBold,
   },
   summaryDiscountSub: {

@@ -674,12 +674,12 @@ export function CreateEstimateModal({
                 required
               />
               {!isEditing && isNumberLoading && (
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Loading the next estimate number...
                 </p>
               )}
               {!isEditing && numberError && (
-                <div className="flex items-center justify-between gap-2 text-[10px] text-destructive">
+                <div className="flex items-center justify-between gap-2 text-xs text-destructive">
                   <span>{numberError}</span>
                   <button
                     type="button"
@@ -713,7 +713,7 @@ export function CreateEstimateModal({
                 />
               </div>
               {items.length > 0 && (
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Computed dynamically from {items.length} line item(s).
                 </p>
               )}
@@ -774,7 +774,7 @@ export function CreateEstimateModal({
                         {item.itemName}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           Rate {currencySymbol}
                         </span>
                         <Input
@@ -787,7 +787,7 @@ export function CreateEstimateModal({
                           step="any"
                           className="w-24 h-7 text-xs font-mono"
                         />
-                        <span className="text-[11px] text-muted-foreground ml-1">
+                        <span className="text-xs text-muted-foreground ml-1">
                           each
                         </span>
                       </div>
@@ -884,7 +884,7 @@ export function CreateEstimateModal({
                         <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
                           {item.name}
                         </p>
-                        <p className="text-[11px] text-muted-foreground font-mono">
+                        <p className="text-xs text-muted-foreground font-mono">
                           {formatCurrency(
                             Number(item.sellingPrice ?? item.unitPrice ?? 0),
                             currencyCode,
@@ -901,7 +901,7 @@ export function CreateEstimateModal({
                 ))}
 
                 {catalogItems.length > 3 && (
-                  <p className="text-[11px] text-center text-muted-foreground italic">
+                  <p className="text-xs text-center text-muted-foreground italic">
                     +{catalogItems.length - 3} more items in catalog
                   </p>
                 )}
@@ -1117,7 +1117,7 @@ export function CreateEstimateModal({
                       <button
                         type="button"
                         onClick={() => setAutoRoundOff((prev) => !prev)}
-                        className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+                        className={`text-xs px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
                           autoRoundOff
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted text-muted-foreground hover:text-foreground border border-border"

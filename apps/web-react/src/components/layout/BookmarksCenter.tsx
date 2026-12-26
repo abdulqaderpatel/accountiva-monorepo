@@ -272,7 +272,7 @@ export function BookmarksCenter() {
           }`}
         />
         {totalCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 rounded-full bg-primary text-primary-foreground font-medium text-[10px] tabular-nums flex items-center justify-center px-1 ring-2 ring-background select-none">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 rounded-full bg-primary text-primary-foreground font-medium text-xs tabular-nums flex items-center justify-center px-1 ring-2 ring-background select-none">
             {totalCount > 99 ? "99+" : totalCount}
           </span>
         )}
@@ -341,7 +341,7 @@ export function BookmarksCenter() {
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className="text-[11px] opacity-80 tabular-nums">
+                    <span className="text-xs opacity-80 tabular-nums">
                       {getTabCount(tab.id)}
                     </span>
                   </button>
@@ -397,13 +397,13 @@ export function BookmarksCenter() {
                           {item.title}
                         </span>
                         <span
-                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md border capitalize shrink-0 ${config.badgeClass}`}
+                          className={`text-xs font-medium px-1.5 py-0.5 rounded-md border capitalize shrink-0 ${config.badgeClass}`}
                         >
                           {config.label}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground truncate">
                         {cleanSub && (
                           <span className="truncate text-muted-foreground">
                             {cleanSub}
@@ -433,7 +433,7 @@ export function BookmarksCenter() {
                         {item.metadata?.status && (
                           <div>
                             <span
-                              className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md border capitalize inline-block ${getStatusBadgeClass(
+                              className={`text-xs font-medium px-1.5 py-0.5 rounded-md border capitalize inline-block ${getStatusBadgeClass(
                                 item.metadata.status
                               )}`}
                             >
@@ -468,7 +468,7 @@ export function BookmarksCenter() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px]">
+            <div className="flex items-center gap-2 text-xs">
               {totalCount > 0 && (
                 <>
                   <button
@@ -483,7 +483,7 @@ export function BookmarksCenter() {
               )}
               <span className="text-muted-foreground">
                 Press{" "}
-                <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-background border border-border rounded">
+                <kbd className="px-1.5 py-0.5 text-xs font-medium bg-background border border-border rounded">
                   Esc
                 </kbd>{" "}
                 to close

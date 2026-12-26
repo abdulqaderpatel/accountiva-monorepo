@@ -147,11 +147,11 @@ export function KeyboardShortcutsDialog({
                     >
                       <span className="text-sm text-foreground">{item.label}</span>
                       <div className="flex items-center gap-1 shrink-0">
-                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-[11px] font-medium text-foreground bg-muted border border-border rounded">
+                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-xs font-medium text-foreground bg-muted border border-border rounded">
                           {item.keys[0]}
                         </kbd>
-                        <span className="text-[11px] text-muted-foreground">then</span>
-                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-[11px] font-medium text-foreground bg-muted border border-border rounded">
+                        <span className="text-xs text-muted-foreground">then</span>
+                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-xs font-medium text-foreground bg-muted border border-border rounded">
                           {item.keys[1]}
                         </kbd>
                       </div>
@@ -176,11 +176,11 @@ export function KeyboardShortcutsDialog({
                     >
                       <span className="text-sm text-foreground">{item.label}</span>
                       <div className="flex items-center gap-1 shrink-0">
-                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-[11px] font-medium text-foreground bg-muted border border-border rounded">
+                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-xs font-medium text-foreground bg-muted border border-border rounded">
                           {item.keys[0]}
                         </kbd>
-                        <span className="text-[11px] text-muted-foreground">then</span>
-                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-[11px] font-medium text-foreground bg-muted border border-border rounded">
+                        <span className="text-xs text-muted-foreground">then</span>
+                        <kbd className="min-w-6 text-center px-1.5 py-0.5 text-xs font-medium text-foreground bg-muted border border-border rounded">
                           {item.keys[1]}
                         </kbd>
                       </div>
@@ -207,11 +207,11 @@ export function KeyboardShortcutsDialog({
                       <div className="flex items-center gap-1 shrink-0">
                         {item.keys.map((k, idx) => (
                           <React.Fragment key={idx}>
-                            <kbd className="min-w-6 text-center px-1.5 py-0.5 text-[11px] font-medium text-foreground bg-muted border border-border rounded">
+                            <kbd className="min-w-6 text-center px-1.5 py-0.5 text-xs font-medium text-foreground bg-muted border border-border rounded">
                               {k}
                             </kbd>
                             {idx < item.keys.length - 1 && item.keys.length > 1 && (
-                              <span className="text-[11px] text-muted-foreground">+</span>
+                              <span className="text-xs text-muted-foreground">+</span>
                             )}
                           </React.Fragment>
                         ))}
@@ -227,14 +227,14 @@ export function KeyboardShortcutsDialog({
           <div className="px-6 py-3 border-t border-border bg-muted/30 flex items-center justify-between text-xs text-muted-foreground">
             <span>
               Press{" "}
-              <kbd className="px-1.5 py-0.5 bg-background border border-border rounded text-[11px] font-medium text-foreground">
+              <kbd className="px-1.5 py-0.5 bg-background border border-border rounded text-xs font-medium text-foreground">
                 Esc
               </kbd>{" "}
               to close
             </span>
             <span>
               Tip: Press{" "}
-              <kbd className="px-1.5 py-0.5 bg-background border border-border rounded text-[11px] font-medium text-foreground">
+              <kbd className="px-1.5 py-0.5 bg-background border border-border rounded text-xs font-medium text-foreground">
                 ?
               </kbd>{" "}
               anywhere to open this cheat sheet
@@ -254,25 +254,25 @@ export function KeyboardShortcutsDialog({
                 <span className="text-muted-foreground font-normal">Go to:</span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">D</kbd> Dashboard
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">D</kbd> Dashboard
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">I</kbd> Invoices
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">I</kbd> Invoices
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">E</kbd> Estimates
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">E</kbd> Estimates
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">C</kbd> Customers
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">C</kbd> Customers
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">P</kbd> Items
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">P</kbd> Items
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">N</kbd> Notes
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">N</kbd> Notes
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">S</kbd> Settings
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">S</kbd> Settings
                   </span>
                 </div>
               </>
@@ -283,16 +283,16 @@ export function KeyboardShortcutsDialog({
                 <span className="text-muted-foreground font-normal">Create:</span>
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">I</kbd> Invoice
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">I</kbd> Invoice
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">E</kbd> Estimate
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">E</kbd> Estimate
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">C</kbd> Customer
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">C</kbd> Customer
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono font-bold text-foreground">P</kbd> Item
+                    <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-xs font-mono font-bold text-foreground">P</kbd> Item
                   </span>
                 </div>
               </>

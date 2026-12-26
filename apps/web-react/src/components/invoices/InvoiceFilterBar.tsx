@@ -287,7 +287,7 @@ export function InvoiceFilterBar({
                 {activePreset?.name || "All Invoices"}
               </span>
               {isModified && (
-                <span className="text-[10px] text-muted-foreground font-normal shrink-0">
+                <span className="text-xs text-muted-foreground font-normal shrink-0">
                   (modified)
                 </span>
               )}
@@ -347,7 +347,7 @@ export function InvoiceFilterBar({
                             {preset.name}
                           </span>
                           {preset.is_default && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">
+                            <span className="text-xs px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">
                               Default
                             </span>
                           )}
@@ -450,7 +450,7 @@ export function InvoiceFilterBar({
                   <span className="text-muted-foreground/60 font-normal">:</span>
                   <span
                     className={cn(
-                      "text-[11px] px-1.5 py-0.2 rounded-md font-medium border",
+                      "text-xs px-1.5 py-0.2 rounded-md font-medium border",
                       getStatusBadgeClass(filters.status)
                     )}
                   >
@@ -623,7 +623,7 @@ export function InvoiceFilterBar({
           <PopoverContent align="start" className="w-64 p-3 shadow-md border-border space-y-3">
             <div className="space-y-1">
               <span className="text-xs font-semibold text-foreground">Filter by Amount ({currencySymbol})</span>
-              <p className="text-[11px] text-muted-foreground">Specify minimum or maximum values</p>
+              <p className="text-xs text-muted-foreground">Specify minimum or maximum values</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
@@ -659,7 +659,7 @@ export function InvoiceFilterBar({
             <div className="flex items-center gap-1 pt-1 flex-wrap">
               <button
                 type="button"
-                className="px-1.5 py-0.5 rounded text-[10px] bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                className="px-1.5 py-0.5 rounded text-xs bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 onClick={() => {
                   setDraftMin("");
                   setDraftMax("10000");
@@ -669,7 +669,7 @@ export function InvoiceFilterBar({
               </button>
               <button
                 type="button"
-                className="px-1.5 py-0.5 rounded text-[10px] bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                className="px-1.5 py-0.5 rounded text-xs bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 onClick={() => {
                   setDraftMin("10000");
                   setDraftMax("50000");
@@ -679,7 +679,7 @@ export function InvoiceFilterBar({
               </button>
               <button
                 type="button"
-                className="px-1.5 py-0.5 rounded text-[10px] bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                className="px-1.5 py-0.5 rounded text-xs bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 onClick={() => {
                   setDraftMin("50000");
                   setDraftMax("");

@@ -139,7 +139,7 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
               <ChevronDown size={14} color={colors.mutedForeground} />
               {IS_UAT && (
                 <View style={{ backgroundColor: '#f59e0b25', borderColor: '#f59e0b', borderWidth: 1, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4 }}>
-                  <Text style={{ color: '#d97706', fontSize: 9, fontWeight: '800' }}>UAT</Text>
+                  <Text style={{ color: '#d97706', fontSize: 11, fontWeight: '800' }}>UAT</Text>
                 </View>
               )}
             </View>
@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: {
-    fontSize: 9,
+    fontSize: 11,
     fontWeight: '800',
     fontFamily: fonts.bold,
   },

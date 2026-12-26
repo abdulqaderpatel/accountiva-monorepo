@@ -762,7 +762,7 @@ export function CreateInvoiceModal({
                 <Label htmlFor="invNumber" className="text-xs font-semibold">
                   Invoice Number <span className="text-destructive">*</span>
                 </Label>
-                <span className="text-[11px] text-muted-foreground font-normal select-none">
+                <span className="text-xs text-muted-foreground font-normal select-none">
                   Locked (Sequential)
                 </span>
               </div>
@@ -782,12 +782,12 @@ export function CreateInvoiceModal({
                 error={formErrors.invoiceNumber || numberError}
               />
               {formErrors.invoiceNumber && (
-                <p className="text-[11px] font-semibold text-destructive">
+                <p className="text-xs font-semibold text-destructive">
                   {formErrors.invoiceNumber}
                 </p>
               )}
               {numberError && (
-                <div className="flex items-center justify-between gap-3 text-[11px] text-destructive">
+                <div className="flex items-center justify-between gap-3 text-xs text-destructive">
                   <span>{numberError}</span>
                   {autoGenerateNumber && !isEditing && (
                     <button
@@ -830,12 +830,12 @@ export function CreateInvoiceModal({
                 />
               </div>
               {formErrors.amount && (
-                <p className="text-[11px] font-semibold text-destructive">
+                <p className="text-xs font-semibold text-destructive">
                   {formErrors.amount}
                 </p>
               )}
               {items.length > 0 && (
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Computed dynamically from {items.length} line item(s).
                 </p>
               )}
@@ -867,7 +867,7 @@ export function CreateInvoiceModal({
               }))}
             />
             {formErrors.customerId && (
-              <p className="text-[11px] font-semibold text-destructive">
+              <p className="text-xs font-semibold text-destructive">
                 {formErrors.customerId}
               </p>
             )}
@@ -892,7 +892,7 @@ export function CreateInvoiceModal({
                 }}
               />
               {formErrors.date && (
-                <p className="text-[11px] font-semibold text-destructive">
+                <p className="text-xs font-semibold text-destructive">
                   {formErrors.date}
                 </p>
               )}
@@ -913,7 +913,7 @@ export function CreateInvoiceModal({
                 }}
               />
               {formErrors.dueDate && (
-                <p className="text-[11px] font-semibold text-destructive">
+                <p className="text-xs font-semibold text-destructive">
                   {formErrors.dueDate}
                 </p>
               )}
@@ -937,7 +937,7 @@ export function CreateInvoiceModal({
                         {item.itemName}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           Rate {currencySymbol}
                         </span>
                         <Input
@@ -950,7 +950,7 @@ export function CreateInvoiceModal({
                           step="any"
                           className="w-24 h-7 text-xs font-mono"
                         />
-                        <span className="text-[11px] text-muted-foreground ml-1">
+                        <span className="text-xs text-muted-foreground ml-1">
                           each
                         </span>
                       </div>
@@ -1032,7 +1032,7 @@ export function CreateInvoiceModal({
             </div>
 
             {formErrors.items && (
-              <p className="text-[11px] font-semibold text-destructive">
+              <p className="text-xs font-semibold text-destructive">
                 {formErrors.items}
               </p>
             )}
@@ -1072,7 +1072,7 @@ export function CreateInvoiceModal({
                             <p className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
                               {item.name}
                             </p>
-                            <p className="text-[11px] text-muted-foreground font-mono">
+                            <p className="text-xs text-muted-foreground font-mono">
                               {formatCurrency(
                                 Number(item.sellingPrice ?? item.unitPrice ?? 0),
                                 currencyCode,
@@ -1321,7 +1321,7 @@ export function CreateInvoiceModal({
                       <button
                         type="button"
                         onClick={() => setAutoRoundOff((prev) => !prev)}
-                        className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+                        className={`text-xs px-1.5 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
                           autoRoundOff
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted text-muted-foreground hover:text-foreground border border-border"

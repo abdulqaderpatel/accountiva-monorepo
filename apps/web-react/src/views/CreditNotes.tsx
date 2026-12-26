@@ -620,7 +620,83 @@ export function CreditNotes() {
             </Tabs>
           </div>
 
-          {/* Table */}
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-border/60">
+            {isLoading && paginatedCreditNotes.length === 0 ? (
+              [1, 2, 3].map((i) => (
+                <div key={i} className="p-4 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-24" />
+                    <Skeleton className="h-5 w-16 rounded-md" />
+                  </div>
+                  <Skeleton className="h-4 w-36" />
+                  <div className="flex items-center justify-between pt-1">
+                    <Skeleton className="h-3 w-20" />
+                    <Skeleton className="h-4 w-20" />
+                  </div>
+                </div>
+              ))
+            ) : paginatedCreditNotes.length === 0 ? (
+              <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-3 py-12 px-4 text-center">
+                <div className="size-12 rounded-lg bg-muted border border-border flex items-center justify-center">
+                  <CreditCard className="size-6 text-muted-foreground" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-foreground">No credit notes found</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Issue customer credit notes to adjust invoice balances.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              paginatedCreditNotes.map((cn) => {
+                const isRowSelected = selectedIds.has(cn.id);
+                const rem = cn.remainingAmount ?? (cn.status === "Closed" ? 0 : cn.amount);
+                return (
+                  <div
+                    key={cn.id}
+                    onClick={() => void handleViewPreview(cn)}
+                    className={`p-4 space-y-2 active:bg-muted/60 transition-colors cursor-pointer ${
+                      isRowSelected ? "bg-primary/5" : ""
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="pt-0.5" onClick={(e) => e.stopPropagation()}>
+                          <Checkbox
+                            checked={isRowSelected}
+                            onCheckedChange={() => toggleSelect(cn.id)}
+                            aria-label={`Select credit note ${cn.creditNoteNumber}`}
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-mono text-sm font-semibold text-foreground truncate">
+                            {cn.creditNoteNumber}
+                          </div>
+                          <div className="text-xs text-muted-foreground truncate">
+                            {cn.customerName || cn.customers?.name || "Customer"}
+                          </div>
+                        </div>
+                      </div>
+                      {renderStatusBadge(cn.status)}
+                    </div>
+                    <div className="flex items-center justify-between pl-7 pt-1 text-xs">
+                      <span className="text-muted-foreground">{formatDate(cn.date)}</span>
+                      <div className="flex items-center gap-3 font-mono tabular-nums">
+                        <span className="text-muted-foreground">Rem. {formatCurrency(rem)}</span>
+                        <span className="text-sm font-semibold text-foreground">
+                          {formatCurrency(cn.amount)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Table (Desktop) */}
+          <div className="hidden md:block">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -721,7 +797,7 @@ export function CreditNotes() {
                             {cn.customerName || cn.customers?.name || "Customer"}
                           </span>
                           {cn.invoiceNumber && (
-                            <span className="text-[10px] font-mono text-muted-foreground">
+                            <span className="text-xs font-mono text-muted-foreground">
                               Inv: {cn.invoiceNumber}
                             </span>
                           )}
@@ -828,6 +904,7 @@ export function CreditNotes() {
               )}
             </TableBody>
           </Table>
+          </div>
 
           {/* Pagination Controls */}
           <PaginationBar

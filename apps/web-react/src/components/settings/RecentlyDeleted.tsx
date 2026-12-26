@@ -400,7 +400,7 @@ export function RecentlyDeleted() {
       )}
 
       {/* Trash Directory */}
-      <Card className="py-0 gap-0 overflow-hidden">
+      <Card flush>
         {loading ? (
           <div className="divide-y divide-border">
             {[1, 2, 3].map((i) => (

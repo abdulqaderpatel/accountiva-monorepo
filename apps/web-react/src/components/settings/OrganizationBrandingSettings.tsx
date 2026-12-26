@@ -245,7 +245,7 @@ export function OrganizationBrandingSettings() {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden py-0 gap-0">
+      <Card flush>
         {/* Header */}
         <CardHeader className="p-6 border-b border-border flex flex-row items-center justify-between gap-4">
           <div className="min-w-0">

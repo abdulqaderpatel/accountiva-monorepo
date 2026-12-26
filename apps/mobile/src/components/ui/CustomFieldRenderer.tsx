@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   todayChipText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.semiBold,
   },
   checkboxCard: {

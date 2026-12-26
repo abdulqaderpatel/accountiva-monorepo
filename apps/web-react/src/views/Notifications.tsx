@@ -150,7 +150,7 @@ export function Notifications() {
               </Button>
             )}
 
-            <Button variant="outline" size="icon-sm" asChild title="Notification Settings">
+            <Button variant="outline" size="icon-sm" asChild title="Notification Settings" aria-label="Notification Settings">
               <Link to="/settings" search={{ tab: "notifications" } as any} aria-label="Notification Settings">
                 <Settings className="size-4" />
               </Link>
@@ -197,7 +197,7 @@ export function Notifications() {
             description="No new notifications under this filter."
           />
         ) : (
-          <Card className="gap-0 py-0 overflow-hidden divide-y divide-border">
+          <Card flush className="divide-y divide-border">
             {filtered.map((notif) => {
               const Icon = getCategoryIcon(notif.category);
               const severityStyle = getSeverityStyle(notif.severity);

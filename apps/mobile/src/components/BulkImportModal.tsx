@@ -950,7 +950,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semiBold,
   },
   strategyDesc: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     textAlign: 'center',
   },

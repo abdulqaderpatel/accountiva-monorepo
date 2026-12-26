@@ -319,7 +319,7 @@ export function CustomerDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Details & Contact */}
         <div className="space-y-6">
-          <Card className="gap-0 py-0 overflow-hidden">
+          <Card flush>
             <CardHeader className="border-b border-border py-3.5 px-6">
               <CardTitle className="text-base">Contact Information</CardTitle>
             </CardHeader>
@@ -368,7 +368,7 @@ export function CustomerDetail() {
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden py-0 gap-0">
+          <Card flush>
             <CardHeader className="border-b border-border py-4 px-6">
               <CardTitle className="text-sm font-semibold">Relationship Stats</CardTitle>
             </CardHeader>
@@ -515,7 +515,7 @@ export function CustomerDetail() {
           {/* Statements Tab */}
           {activeTab === "Statements" && (
             <div className="space-y-6">
-              <Card className="overflow-hidden py-0 gap-0">
+              <Card flush>
                 <CardHeader className="border-b border-border py-4 px-6">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-sm font-semibold">Account Statement</CardTitle>
@@ -577,7 +577,7 @@ export function CustomerDetail() {
           {/* Details Tab */}
           {activeTab === "Details" && (
             <div className="space-y-6">
-              <Card className="overflow-hidden py-0 gap-0">
+              <Card flush>
                 <CardHeader className="border-b border-border py-4 px-6">
                   <CardTitle className="text-sm font-semibold">Full Business Details</CardTitle>
                 </CardHeader>

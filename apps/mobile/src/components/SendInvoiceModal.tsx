@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   },
   attachmentSubtitle: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     marginTop: 1,
   },
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   badgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.semiBold,
   },
   fieldGroup: {

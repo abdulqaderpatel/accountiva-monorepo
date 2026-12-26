@@ -105,7 +105,7 @@ export const CustomFieldRenderer: React.FC<CustomFieldRendererProps> = ({
           <h4 className="text-xs md:text-sm font-semibold text-foreground">
             {title}
           </h4>
-          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
+          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
             {fields.length}
           </span>
         </div>
@@ -211,7 +211,7 @@ export const CustomFieldRenderer: React.FC<CustomFieldRendererProps> = ({
                       )}
                     </Label>
                     {field.placeholder && (
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {field.placeholder}
                       </p>
                     )}

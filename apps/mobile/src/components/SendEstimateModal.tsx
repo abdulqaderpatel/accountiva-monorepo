@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   attachedBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     fontFamily: fonts.bold,
   },

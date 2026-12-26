@@ -100,7 +100,7 @@ const TableTabSkeleton = ({
       <Skeleton className="h-9 w-full sm:w-64 rounded-md" />
     </div>
 
-    <Card className="py-0 gap-0 overflow-hidden">
+    <Card flush>
       <div className="divide-y divide-border">
         {Array.from({ length: rows }).map((_, i) => (
           <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
@@ -149,7 +149,7 @@ const BrandingTabSkeleton = () => (
 const CustomFieldsTabSkeleton = () => (
   <div className="space-y-6">
     <TabHeaderSkeleton withAction />
-    <Card className="py-0 gap-0 overflow-hidden">
+    <Card flush>
       <div className="p-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Skeleton className="h-9 w-64 max-w-full rounded-lg" />
         <Skeleton className="h-9 w-full sm:w-56 rounded-md" />
@@ -614,7 +614,7 @@ export function OrganizationSettings() {
             {activeTab === "info" && (
               <div className="space-y-6">
                 {/* Card 1: Workspace Profile */}
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-5 md:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="min-w-0">
                       <CardTitle className="text-base font-semibold text-foreground">
@@ -661,7 +661,7 @@ export function OrganizationSettings() {
                           {canEdit && (
                             <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white">
                               <Camera className="w-4 h-4 mb-0.5" />
-                              <span className="text-[10px] font-medium">Change</span>
+                              <span className="text-xs font-medium">Change</span>
                             </div>
                           )}
                         </div>
@@ -890,7 +890,7 @@ export function OrganizationSettings() {
                 </Card>
 
                 {/* Card 2: Default Workspace */}
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-5 md:p-6 border-b border-border">
                     <CardTitle className="text-base font-semibold text-foreground">
                       Default Workspace
@@ -932,7 +932,7 @@ export function OrganizationSettings() {
 
                 {/* Card 3: Danger Zone (Delete Workspace) */}
                 {isOwner && (
-                  <Card className="border-destructive/30 overflow-hidden py-0 gap-0">
+                  <Card flush className="border-destructive/30">
                     <CardHeader className="p-5 md:p-6 border-b border-destructive/20 bg-destructive/5">
                       <CardTitle className="text-base font-semibold text-destructive flex items-center gap-2">
                         <AlertTriangle className="size-4" />
@@ -977,7 +977,7 @@ export function OrganizationSettings() {
             {/* Invoice Templates Section */}
             {activeTab === "templates" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-5 md:p-6 border-b border-border text-left">
                     <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
                       <Receipt className="size-4 text-muted-foreground" />
@@ -1095,7 +1095,7 @@ export function OrganizationSettings() {
             {/* Plans & Billing Section */}
             {activeTab === "plans" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-5 md:p-6 border-b border-border text-left">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                       <div className="grid gap-1">
@@ -1126,7 +1126,7 @@ export function OrganizationSettings() {
                           </TabsTrigger>
                           <TabsTrigger value="annual" className="text-xs px-3 gap-1.5">
                             <span>Annual</span>
-                            <Badge variant="secondary" size="sm" className="px-1.5 py-0 text-[10px]">
+                            <Badge variant="secondary" size="sm" className="px-1.5 py-0 text-xs">
                               -16%
                             </Badge>
                           </TabsTrigger>

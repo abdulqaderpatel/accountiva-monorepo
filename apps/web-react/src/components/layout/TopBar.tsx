@@ -281,7 +281,7 @@ export function TopBar({
           variant="ghost"
           size="icon-sm"
           className="text-muted-foreground hover:text-foreground"
-          title="Search Workspace (Ctrl+K)"
+          title="Search Workspace (Ctrl+K)" aria-label="Search Workspace (Ctrl+K)"
           onClick={onOpenSearch}
         >
           <Search className="size-4" />
@@ -292,7 +292,7 @@ export function TopBar({
           variant="ghost"
           size="icon-sm"
           className="text-muted-foreground hover:text-foreground hidden sm:flex"
-          title="Keyboard Shortcuts (?)"
+          title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts (?)"
           onClick={onOpenShortcuts}
         >
           <Keyboard className="size-4" />

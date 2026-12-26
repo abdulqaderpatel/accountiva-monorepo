@@ -481,7 +481,7 @@ export function MemberManagement() {
 
         {/* Active Members Tab */}
         <TabsContent value="members" className="mt-0">
-          <Card className="py-0 gap-0 overflow-hidden">
+          <Card flush>
             {loading ? (
               <div className="divide-y divide-border">
                 {[1, 2, 3].map((i) => (
@@ -713,7 +713,7 @@ export function MemberManagement() {
 
         {/* Pending Invitations Tab */}
         <TabsContent value="pending" className="mt-0">
-          <Card className="py-0 gap-0 overflow-hidden">
+          <Card flush>
             {loading ? (
               <div className="divide-y divide-border">
                 {[1, 2].map((i) => (

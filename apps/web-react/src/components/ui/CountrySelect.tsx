@@ -150,7 +150,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
           <span className="text-sm font-medium text-foreground truncate">{selectedCountry.name}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0 ml-2">
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-semibold">
+          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-semibold">
             {selectedCountry.currency}
           </span>
           <ChevronDown
@@ -203,7 +203,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                     <span className="truncate">{country.name}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0 ml-2">
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground font-semibold">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground font-semibold">
                       {{ country }.country.currency}
                     </span>
                     {selectedCountry.name === country.name && (

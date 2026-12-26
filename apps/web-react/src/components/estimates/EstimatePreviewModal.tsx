@@ -261,7 +261,7 @@ export function EstimatePreviewModal({
           <div className="p-5 border-b border-border flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-foreground">Estimate Preview</h2>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Customize layout &amp; charges display</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Customize layout &amp; charges display</p>
             </div>
             <div className="flex items-center gap-1 md:hidden">
               <button
@@ -345,7 +345,7 @@ export function EstimatePreviewModal({
                           </div>
                         )}
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">{tpl.description}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{tpl.description}</p>
                     </button>
                   );
                 })}
@@ -490,7 +490,7 @@ export function EstimatePreviewModal({
                 size="icon-sm"
                 onClick={onClose}
                 className="size-8 rounded-lg cursor-pointer ml-1"
-                title="Close"
+                title="Close" aria-label="Close"
               >
                 <X className="size-4" />
               </Button>

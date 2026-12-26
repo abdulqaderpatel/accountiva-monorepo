@@ -335,7 +335,7 @@ export function Dashboard() {
           {/* Left Column: Recent Invoices & Collection Performance */}
           <div className="lg:col-span-8 space-y-6">
             {/* Recent Invoices Card */}
-            <Card className="gap-0 py-0 overflow-hidden min-h-[340px]">
+            <Card flush className="min-h-[340px]">
               <CardHeader className="flex flex-row items-center justify-between border-b border-border px-6 py-4">
                 <div className="space-y-1">
                   <CardTitle className="text-base">Recent Invoices</CardTitle>
@@ -428,7 +428,7 @@ export function Dashboard() {
             </Card>
 
             {/* Invoicing Collection Performance */}
-            <Card className="gap-0 py-0 overflow-hidden">
+            <Card flush>
               <CardHeader className="border-b border-border px-6 py-4">
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -526,7 +526,7 @@ export function Dashboard() {
 
             {/* Revenue Trend (only shown when real series data is available) */}
             {cashFlowSeries.points.length > 0 && cashFlowSeries.max > 0 && (
-              <Card className="gap-0 py-0 overflow-hidden">
+              <Card flush>
                 <CardHeader className="border-b border-border px-6 py-4">
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-1">
@@ -576,7 +576,7 @@ export function Dashboard() {
           {/* Right Column: Pipeline & Quick Actions */}
           <div className="lg:col-span-4 space-y-6">
             {/* Sales Pipeline */}
-            <Card className="gap-0 py-0 overflow-hidden">
+            <Card flush>
               <CardHeader className="border-b border-border px-6 py-4 flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="text-base">Sales Pipeline</CardTitle>
                 <Button variant="ghost" size="sm" asChild>
@@ -621,7 +621,7 @@ export function Dashboard() {
             </Card>
 
             {/* Quick Invoicing Actions */}
-            <Card className="gap-0 py-0 overflow-hidden">
+            <Card flush>
               <CardHeader className="border-b border-border px-6 py-4">
                 <CardTitle className="text-base">Quick Actions</CardTitle>
               </CardHeader>

@@ -263,7 +263,7 @@ export function BookmarksCenter() {
             ? "bg-accent text-accent-foreground"
             : "text-muted-foreground hover:text-foreground hover:bg-accent"
         }`}
-        title="Bookmarks"
+        title="Bookmarks" aria-label="Bookmarks"
         onClick={togglePanel}
       >
         <BookmarkIcon

@@ -100,13 +100,13 @@ export const BulkConfirmDialog: React.FC<BulkConfirmDialogProps> = ({
               {itemNames.slice(0, 10).map((name, idx) => (
                 <span
                   key={idx}
-                  className="rounded-sm border border-border bg-background px-2 py-0.5 tabular-nums text-[11px] text-foreground"
+                  className="rounded-sm border border-border bg-background px-2 py-0.5 tabular-nums text-xs text-foreground"
                 >
                   {name}
                 </span>
               ))}
               {itemNames.length > 10 && (
-                <span className="self-center text-[11px] text-muted-foreground">
+                <span className="self-center text-xs text-muted-foreground">
                   +{itemNames.length - 10} more
                 </span>
               )}

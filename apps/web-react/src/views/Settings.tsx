@@ -267,7 +267,7 @@ export function Settings() {
             {/* Account Section */}
             {activeTab === "Account" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-6 border-b border-border">
                     <CardTitle className="text-base">
                       Personal Profile
@@ -349,7 +349,7 @@ export function Settings() {
                               disabled
                               className="cursor-not-allowed bg-muted/50 pl-9 pr-20 text-muted-foreground disabled:opacity-100"
                             />
-                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md bg-success/12 px-2 py-0.5 text-[11px] font-medium text-success">
+                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md bg-success/12 px-2 py-0.5 text-xs font-medium text-success">
                               Linked
                             </span>
                           </div>
@@ -379,7 +379,7 @@ export function Settings() {
                 </Card>
 
                 {/* Record Numbering Card */}
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-6 border-b border-border text-left">
                     <CardTitle className="text-base flex items-center gap-2">
                       <Hash className="size-4 text-muted-foreground" />
@@ -504,7 +504,7 @@ export function Settings() {
             {/* Notifications Section */}
             {activeTab === "Notifications" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-6 border-b border-border text-left">
                     <CardTitle className="text-base">
                       Notification Preferences
@@ -554,7 +554,7 @@ export function Settings() {
             {/* Display Section */}
             {activeTab === "Display" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-6 border-b border-border text-left">
                     <CardTitle className="text-base">
                       Display &amp; Interface Appearance
@@ -700,7 +700,7 @@ export function Settings() {
             {/* Security Section */}
             {activeTab === "Security" && (
               <div className="space-y-6">
-                <Card className="overflow-hidden py-0 gap-0">
+                <Card flush>
                   <CardHeader className="p-6 border-b border-border text-left">
                     <CardTitle className="text-base">
                       Security &amp; Authentication

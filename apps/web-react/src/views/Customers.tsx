@@ -339,7 +339,7 @@ export function Customers() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {isLoading && paginatedCustomers.length === 0 ? (
             [1, 2, 3, 4, 5, 6].map((i) => (
-              <Card key={i} size="sm" className="gap-0 py-0">
+              <Card flush key={i} size="sm">
                 <CardContent className="p-5">
                   <div className="flex items-start justify-between mb-4">
                     <Skeleton className="size-10 rounded-lg" />

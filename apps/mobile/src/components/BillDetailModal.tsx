@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   metaLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
     textTransform: 'uppercase',
   },

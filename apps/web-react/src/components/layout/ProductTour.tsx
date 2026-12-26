@@ -401,7 +401,7 @@ export function ProductTour() {
         >
           {/* Animated step beacon on highlight border */}
           <span className="absolute -top-2.5 -right-2.5 flex h-5 w-5 items-center justify-center">
-            <span className="relative inline-flex rounded-full h-5 w-5 bg-primary text-[10px] font-semibold text-primary-foreground items-center justify-center">
+            <span className="relative inline-flex rounded-full h-5 w-5 bg-primary text-xs font-semibold text-primary-foreground items-center justify-center">
               {currentStep}
             </span>
           </span>
@@ -459,7 +459,7 @@ export function ProductTour() {
             <button
               type="button"
               onClick={finishTour}
-              className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors cursor-pointer"
+              className="text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors cursor-pointer"
             >
               Skip Tour
             </button>
@@ -471,7 +471,7 @@ export function ProductTour() {
                   size="icon"
                   onClick={handleBack}
                   className="size-8 rounded-xl border-border cursor-pointer"
-                  title="Previous Step"
+                  title="Previous Step" aria-label="Previous Step"
                 >
                   <ChevronLeft className="size-4" />
                 </Button>
@@ -479,7 +479,7 @@ export function ProductTour() {
               <Button
                 type="button"
                 onClick={handleNext}
-                className="h-8 px-4 rounded-xl font-bold uppercase tracking-widest text-[10px] gap-1.5 cursor-pointer shadow-xs"
+                className="h-8 px-4 rounded-xl font-bold uppercase tracking-widest text-xs gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>{currentStep === steps.length - 1 ? "Finish" : "Next"}</span>
                 {currentStep < steps.length - 1 && <ChevronRight className="size-3.5" />}

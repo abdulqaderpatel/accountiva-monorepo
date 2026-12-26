@@ -3,16 +3,19 @@ import { cn } from "@/lib/utils";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: "default" | "sm";
+  flush?: boolean;
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, size = "default", ...props }, ref) => (
+  ({ className, size = "default", flush = false, ...props }, ref) => (
     <div
       ref={ref}
       data-slot="card"
       data-size={size}
+      data-flush={flush || undefined}
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) rounded-xl border border-border bg-card py-(--card-spacing) text-card-foreground shadow-sm [--card-spacing:--spacing(6)] data-[size=sm]:[--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0",
+        flush && "gap-0 py-0 overflow-hidden",
         className
       )}
       {...props}

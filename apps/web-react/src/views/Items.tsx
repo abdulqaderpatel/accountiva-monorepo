@@ -18,6 +18,7 @@ import {
   FileUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -424,30 +425,26 @@ export function Items() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 overflow-x-auto max-w-full">
-              {filterTabs.map((tab) => {
-                const Icon = tab.icon;
-                const isSelected = selectedFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedFilter(tab.id);
-                      setPage(1);
-                    }}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                      isSelected
-                        ? "bg-background text-foreground shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Icon className="size-3.5 shrink-0" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <Tabs
+              value={selectedFilter}
+              onValueChange={(value) => {
+                setSelectedFilter(value);
+                setPage(1);
+              }}
+              className="max-w-full"
+            >
+              <TabsList className="overflow-x-auto max-w-full justify-start">
+                {filterTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <TabsTrigger key={tab.id} value={tab.id} className="text-xs gap-1.5 px-2.5">
+                      <Icon className="size-3.5 shrink-0" />
+                      <span>{tab.label}</span>
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+            </Tabs>
           </div>
 
           {/* Table */}

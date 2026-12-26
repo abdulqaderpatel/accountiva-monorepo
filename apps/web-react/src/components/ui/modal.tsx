@@ -117,7 +117,7 @@ export function Modal({
           {footer && (
             <div
               data-slot="modal-footer"
-              className="flex shrink-0 justify-end gap-2.5 border-t border-border bg-muted/30 px-6 py-3.5"
+              className="flex shrink-0 flex-col-reverse gap-2 border-t border-border bg-muted/30 px-4 py-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5 sm:px-6 sm:py-3.5"
             >
               {footer}
             </div>

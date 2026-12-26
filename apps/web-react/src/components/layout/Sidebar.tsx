@@ -7,19 +7,10 @@ import {
   Users,
   Calculator,
   FileMinus,
-  Settings,
-  Building2,
   ChevronRight,
-  Landmark,
-  ArrowLeftRight,
-  BookOpen,
-  BarChart3,
-  Receipt,
-  ShieldCheck,
 } from "lucide-react";
 import { isFeatureEnabled, FeatureFlags } from "@accountiva/shared";
 import { usePermissions, Module } from "@/hooks/usePermissions";
-import { useAuth } from "@/context/AuthContext";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { OrganizationSwitcher } from "./OrganizationSwitcher";

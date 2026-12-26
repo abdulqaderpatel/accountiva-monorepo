@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -1009,35 +1010,23 @@ export function OrganizationSettings() {
                       </div>
 
                       {/* Billing Cycle Toggle */}
-                      <div className="inline-flex h-9 items-center rounded-lg bg-muted p-1 gap-1 self-start md:self-auto">
-                        <button
-                          type="button"
-                          onClick={() => setIsBillingMonthly(true)}
-                          className={cn(
-                            "px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer",
-                            isBillingMonthly
-                              ? "bg-background text-foreground shadow-xs"
-                              : "text-muted-foreground hover:text-foreground"
-                          )}
-                        >
-                          Monthly
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setIsBillingMonthly(false)}
-                          className={cn(
-                            "flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer",
-                            !isBillingMonthly
-                              ? "bg-background text-foreground shadow-xs"
-                              : "text-muted-foreground hover:text-foreground"
-                          )}
-                        >
-                          <span>Annual</span>
-                          <Badge variant="secondary" size="sm" className="px-1.5 py-0 text-[10px]">
-                            -16%
-                          </Badge>
-                        </button>
-                      </div>
+                      <Tabs
+                        value={isBillingMonthly ? "monthly" : "annual"}
+                        onValueChange={(value) => setIsBillingMonthly(value === "monthly")}
+                        className="self-start md:self-auto"
+                      >
+                        <TabsList>
+                          <TabsTrigger value="monthly" className="text-xs px-3">
+                            Monthly
+                          </TabsTrigger>
+                          <TabsTrigger value="annual" className="text-xs px-3 gap-1.5">
+                            <span>Annual</span>
+                            <Badge variant="secondary" size="sm" className="px-1.5 py-0 text-[10px]">
+                              -16%
+                            </Badge>
+                          </TabsTrigger>
+                        </TabsList>
+                      </Tabs>
                     </div>
                   </CardHeader>
 

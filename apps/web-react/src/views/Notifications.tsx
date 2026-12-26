@@ -12,11 +12,14 @@ import {
   Check,
   Settings,
   ArrowRight,
-  Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
+import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   useNotifications,
   useMarkNotificationRead,
@@ -118,184 +121,171 @@ export function Notifications() {
   const getSeverityStyle = (severity: string) => {
     switch (severity) {
       case "error":
-        return "bg-destructive/12 text-destructive border-transparent";
+        return "bg-destructive/12 text-destructive";
       case "warning":
-        return "bg-warning/12 text-warning border-transparent";
+        return "bg-warning/12 text-warning";
       case "success":
-        return "bg-success/12 text-success border-transparent";
+        return "bg-success/12 text-success";
       default:
-        return "bg-muted text-foreground border-transparent";
+        return "bg-muted text-muted-foreground";
     }
   };
 
   return (
-    <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 space-y-6 max-w-7xl mx-auto w-full">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Notification Center
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            {unreadCount} unread &middot; {notifications.length} total
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {unreadCount > 0 && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleMarkAllRead}
-              disabled={markAllReadMutation.isPending}
-            >
-              <Check className="size-4" />
-              <span>Mark all as read</span>
-            </Button>
-          )}
-
-          <Link to="/settings" search={{ tab: "notifications" } as any}>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              title="Notification Settings"
-            >
-              <Settings className="size-4" />
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex items-center gap-6 border-b border-border pb-px">
-        {[
-          { id: "all" as FilterTab, label: "All", count: notifications.length },
-          { id: "activity" as FilterTab, label: "Activity", count: activityCount },
-          { id: "invitations" as FilterTab, label: "Invitations", count: invitationCount },
-        ].map(({ id, label, count }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setActiveFilter(id)}
-            className={cn(
-              "pb-2.5 text-sm font-medium transition-colors relative flex items-center gap-2 cursor-pointer",
-              activeFilter === id
-                ? "text-foreground border-b-2 border-primary -mb-px"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            <span>{label}</span>
-            <span
-              className={cn(
-                "text-xs px-1.5 py-0.5 rounded-full font-medium tabular-nums",
-                activeFilter === id
-                  ? "bg-primary/10 text-primary"
-                  : "bg-muted text-muted-foreground"
-              )}
-            >
-              {count}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* Content */}
-      {isLoading ? (
-        <div className="py-20 flex flex-col items-center justify-center gap-3">
-          <Spinner size="lg" />
-          <p className="text-sm text-muted-foreground">Loading notifications...</p>
-        </div>
-      ) : filtered.length === 0 ? (
-        <EmptyState
-          icon={Bell}
-          title="All caught up"
-          description="No new notifications under this filter."
-        />
-      ) : (
-        <div className="border border-border divide-y divide-border bg-card rounded-lg overflow-hidden shadow-xs">
-          {filtered.map((notif) => {
-            const Icon = getCategoryIcon(notif.category);
-            const severityStyle = getSeverityStyle(notif.severity);
-
-            return (
-              <div
-                key={notif.id}
-                onClick={() => handleAction(notif)}
-                className={cn(
-                  "flex items-center gap-4 px-5 py-3.5 transition-colors cursor-pointer",
-                  !notif.is_read
-                    ? "bg-muted/30 hover:bg-muted/50"
-                    : "hover:bg-muted/30 opacity-80"
-                )}
+    <div className="flex-1 flex flex-col w-full">
+      <StickyPageHeader
+        title="Notifications"
+        subtitle={`${unreadCount} unread · ${notifications.length} total`}
+        actions={
+          <div className="flex items-center gap-2">
+            {unreadCount > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleMarkAllRead}
+                disabled={markAllReadMutation.isPending}
               >
-                {/* Category Icon */}
+                <Check className="size-4" />
+                <span>Mark all read</span>
+              </Button>
+            )}
+
+            <Button variant="outline" size="icon-sm" asChild title="Notification Settings">
+              <Link to="/settings" search={{ tab: "notifications" } as any} aria-label="Notification Settings">
+                <Settings className="size-4" />
+              </Link>
+            </Button>
+          </div>
+        }
+      />
+
+      <div className="px-4 sm:px-6 md:px-8 pt-2 pb-24 max-w-7xl mx-auto space-y-6 w-full">
+        {/* Filter Tabs (official shadcn Tabs) */}
+        <Tabs value={activeFilter} onValueChange={(v) => setActiveFilter(v as FilterTab)}>
+          <TabsList className="w-full sm:w-auto">
+            <TabsTrigger value="all" className="gap-1.5">
+              <span>All</span>
+              <Badge variant="secondary" shape="pill" size="sm" className="tabular-nums">
+                {notifications.length}
+              </Badge>
+            </TabsTrigger>
+            <TabsTrigger value="activity" className="gap-1.5">
+              <span>Activity</span>
+              <Badge variant="secondary" shape="pill" size="sm" className="tabular-nums">
+                {activityCount}
+              </Badge>
+            </TabsTrigger>
+            <TabsTrigger value="invitations" className="gap-1.5">
+              <span>Invitations</span>
+              <Badge variant="secondary" shape="pill" size="sm" className="tabular-nums">
+                {invitationCount}
+              </Badge>
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+
+        {/* Content */}
+        {isLoading ? (
+          <div className="py-20 flex flex-col items-center justify-center gap-3">
+            <Spinner size="lg" />
+            <p className="text-sm text-muted-foreground">Loading notifications...</p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            icon={Bell}
+            title="All caught up"
+            description="No new notifications under this filter."
+          />
+        ) : (
+          <Card className="gap-0 py-0 overflow-hidden divide-y divide-border">
+            {filtered.map((notif) => {
+              const Icon = getCategoryIcon(notif.category);
+              const severityStyle = getSeverityStyle(notif.severity);
+
+              return (
                 <div
+                  key={notif.id}
+                  onClick={() => handleAction(notif)}
                   className={cn(
-                    "size-9 rounded-md border flex items-center justify-center shrink-0",
-                    severityStyle
+                    "flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 transition-colors cursor-pointer",
+                    !notif.is_read
+                      ? "bg-muted/30 hover:bg-muted/50"
+                      : "hover:bg-muted/30 opacity-85"
                   )}
                 >
-                  <Icon className="size-4" />
-                </div>
-
-                {/* Content */}
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <div
                       className={cn(
-                        "text-xs font-bold leading-tight truncate",
-                        !notif.is_read ? "text-foreground" : "text-muted-foreground"
+                        "size-9 rounded-md flex items-center justify-center shrink-0 mt-0.5",
+                        severityStyle
                       )}
                     >
-                      {notif.title}
+                      <Icon className="size-4" />
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span
+                          className={cn(
+                            "text-sm font-medium leading-tight",
+                            !notif.is_read ? "text-foreground" : "text-muted-foreground"
+                          )}
+                        >
+                          {notif.title}
+                        </span>
+                        {!notif.is_read && (
+                          <span className="size-2 rounded-full bg-primary shrink-0" aria-label="Unread" />
+                        )}
+                        <span className="text-xs text-muted-foreground tabular-nums sm:hidden ml-auto">
+                          {timeAgo(notif.created_at)}
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                        {notif.message}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Meta & Actions */}
+                  <div className="flex items-center sm:flex-col sm:items-end justify-between sm:justify-center shrink-0 gap-2 pl-12 sm:pl-2">
+                    <span className="hidden sm:inline text-xs text-muted-foreground tabular-nums">
+                      {timeAgo(notif.created_at)}
                     </span>
-                    {!notif.is_read && (
-                      <span className="size-1.5 rounded-full bg-primary shrink-0" />
-                    )}
-                  </div>
-                  <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
-                    {notif.message}
-                  </p>
-                </div>
 
-                {/* Meta & Actions */}
-                <div className="flex flex-col items-end shrink-0 gap-1.5 pl-2">
-                  <span className="text-[10px] text-muted-foreground/70 font-mono">
-                    {timeAgo(notif.created_at)}
-                  </span>
+                    <div className="flex items-center gap-1.5">
+                      {!notif.is_read && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                          onClick={(e) => handleMarkAsRead(e, notif.id)}
+                        >
+                          Mark read
+                        </Button>
+                      )}
 
-                  <div className="flex items-center gap-2">
-                    {Boolean(notif.action_route || notif.action_label) && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAction(notif);
-                        }}
-                        className="h-6 rounded-lg px-2 text-[10px] font-medium gap-1 text-foreground"
-                      >
-                        <span>View</span>
-                        <ArrowRight className="size-3 text-muted-foreground" />
-                      </Button>
-                    )}
-
-                    {!notif.is_read && (
-                      <button
-                        type="button"
-                        onClick={(e) => handleMarkAsRead(e, notif.id)}
-                        className="text-[10px] font-medium text-muted-foreground hover:text-foreground transition-colors px-1 py-0.5 cursor-pointer"
-                      >
-                        Mark read
-                      </button>
-                    )}
+                      {Boolean(notif.action_route || notif.action_label) && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-7 px-2.5 text-xs"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAction(notif);
+                          }}
+                        >
+                          <span>View</span>
+                          <ArrowRight className="size-3" />
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              );
+            })}
+          </Card>
+        )}
+      </div>
     </div>
   );
 }

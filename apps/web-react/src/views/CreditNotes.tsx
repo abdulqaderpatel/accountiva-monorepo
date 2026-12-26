@@ -19,6 +19,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -601,25 +602,22 @@ export function CreditNotes() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 overflow-x-auto max-w-full">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(f);
-                    setPage(1);
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                    activeFilter === f
-                      ? "bg-background text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <Tabs
+              value={activeFilter}
+              onValueChange={(value) => {
+                setActiveFilter(value);
+                setPage(1);
+              }}
+              className="max-w-full"
+            >
+              <TabsList className="overflow-x-auto max-w-full justify-start">
+                {filters.map((f) => (
+                  <TabsTrigger key={f} value={f} className="text-xs px-2.5">
+                    {f}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
           </div>
 
           {/* Table */}

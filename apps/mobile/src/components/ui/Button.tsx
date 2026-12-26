@@ -119,19 +119,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sizeDefault: {
-    minHeight: 46,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
+    minHeight: 48,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
   },
   sizeSm: {
-    minHeight: 38,
-    paddingVertical: 7,
-    paddingHorizontal: 14,
+    minHeight: 40,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
   },
   sizeLg: {
-    minHeight: 52,
+    minHeight: 56,
     paddingVertical: 14,
-    paddingHorizontal: 24,
+    paddingHorizontal: 28,
   },
   text: {
     ...m3Type.labelLarge,

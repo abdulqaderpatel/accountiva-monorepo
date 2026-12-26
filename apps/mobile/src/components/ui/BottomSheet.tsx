@@ -4,6 +4,7 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Pressable,
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
@@ -43,6 +44,12 @@ export function BottomSheet({
         style={styles.overlay}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Dismiss sheet"
+        />
         <View
           style={[
             styles.sheet,
@@ -148,10 +155,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   closeBtn: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     borderRadius: m3Shape.full,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: -8,
   },
 });

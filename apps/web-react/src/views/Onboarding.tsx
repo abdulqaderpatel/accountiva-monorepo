@@ -147,8 +147,8 @@ export function Onboarding() {
 
       {/* Main Choice Card */}
       {step === "choice" && (
-        <Card className="w-full max-w-xl border-border bg-card shadow-xs p-6 sm:p-8 space-y-6">
-          <div className="text-center space-y-1">
+        <Card className="w-full max-w-xl border-border bg-card shadow-sm">
+          <div className="px-6 text-center space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Setup Your Workspace
             </h1>
@@ -157,11 +157,12 @@ export function Onboarding() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-6">
             {/* Create New Org Option */}
             <button
+              type="button"
               onClick={() => setStep("create")}
-              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring transition-colors text-left group cursor-pointer"
+              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors text-left group cursor-pointer"
             >
               <div className="size-10 rounded-md bg-muted flex items-center justify-center text-foreground mb-4">
                 <Building2 className="size-5" />
@@ -178,8 +179,9 @@ export function Onboarding() {
 
             {/* Join via Invite Option */}
             <button
+              type="button"
               onClick={() => setStep("join")}
-              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring transition-colors text-left group cursor-pointer"
+              className="flex flex-col items-start p-5 rounded-lg border border-border bg-card hover:bg-accent/50 hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors text-left group cursor-pointer"
             >
               <div className="size-10 rounded-md bg-muted flex items-center justify-center text-foreground mb-4">
                 <UserPlus className="size-5" />
@@ -199,15 +201,18 @@ export function Onboarding() {
 
       {/* Create Organization Form */}
       {step === "create" && (
-        <Card className="w-full max-w-2xl border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+        <Card className="w-full max-w-2xl border-border bg-card shadow-sm px-6 animate-in fade-in zoom-in-95">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="-ml-2 text-muted-foreground hover:text-foreground"
               onClick={() => setStep("choice")}
-              className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <ChevronLeft className="size-4" />
               <span>Back</span>
-            </button>
+            </Button>
             <span className="text-xs font-medium text-muted-foreground">
               Organization Details
             </span>
@@ -334,15 +339,18 @@ export function Onboarding() {
 
       {/* Join with Invite Form */}
       {step === "join" && (
-        <Card className="w-full max-w-lg border-border bg-card shadow-sm p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+        <Card className="w-full max-w-lg border-border bg-card shadow-sm px-6 animate-in fade-in zoom-in-95">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="-ml-2 text-muted-foreground hover:text-foreground"
               onClick={() => setStep("choice")}
-              className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <ChevronLeft className="size-4" />
               <span>Back</span>
-            </button>
+            </Button>
             <span className="text-xs font-medium text-muted-foreground">
               Invitation Code
             </span>

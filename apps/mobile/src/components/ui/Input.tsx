@@ -37,6 +37,7 @@ export function Input({ label, error, style, onFocus, onBlur, ...props }: InputP
         </Text>
       )}
       <TextInput
+        accessibilityLabel={props.accessibilityLabel ?? label}
         placeholderTextColor={colors.onSurfaceVariant}
         onFocus={(e) => {
           setFocused(true);

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { LucideIcon } from 'lucide-react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { fonts } from '../../theme/typography';
+import { fonts, m3Shape, m3Type } from '../../theme/typography';
 import { Button } from './Button';
 
 interface EmptyStateProps {
@@ -32,22 +32,22 @@ export function EmptyState({
 
   return (
     <View style={[styles.container, style]}>
-      {/* Icon Badge */}
+      {/* M3 Tonal Icon Container (56x56dp) */}
       <View
         style={[
           styles.iconContainer,
           {
-            backgroundColor: colors.muted,
+            backgroundColor: colors.surfaceContainerHigh,
           },
         ]}
       >
-        <Icon size={22} color={colors.mutedForeground} />
+        <Icon size={24} color={colors.onSurfaceVariant} />
       </View>
 
       {/* Title & Description */}
       <View style={styles.textContainer}>
-        <Text style={[styles.title, { color: colors.foreground }]}>{title}</Text>
-        <Text style={[styles.description, { color: colors.mutedForeground }]}>
+        <Text style={[styles.title, { color: colors.onSurface }]}>{title}</Text>
+        <Text style={[styles.description, { color: colors.onSurfaceVariant }]}>
           {description}
         </Text>
       </View>
@@ -56,13 +56,9 @@ export function EmptyState({
       {(actionLabel && onAction) || (secondaryActionLabel && onSecondaryAction) ? (
         <View style={styles.actionsContainer}>
           {actionLabel && onAction ? (
-            <Button
-              size="sm"
-              onPress={onAction}
-              style={{ width: '100%' }}
-            >
+            <Button onPress={onAction} style={{ width: '100%' }}>
               {ActionIcon && (
-                <ActionIcon size={15} color={colors.primaryForeground} />
+                <ActionIcon size={18} color={colors.primaryForeground} />
               )}
               <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
                 {actionLabel}
@@ -71,11 +67,7 @@ export function EmptyState({
           ) : null}
 
           {secondaryActionLabel && onSecondaryAction ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onPress={onSecondaryAction}
-            >
+            <Button variant="outlined" onPress={onSecondaryAction} style={{ width: '100%' }}>
               {secondaryActionLabel}
             </Button>
           ) : null}
@@ -87,47 +79,42 @@ export function EmptyState({
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: 40,
+    paddingVertical: 48,
     paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 8,
+    width: 56,
+    height: 56,
+    borderRadius: m3Shape.large,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14,
+    marginBottom: 16,
   },
   textContainer: {
     alignItems: 'center',
-    marginBottom: 18,
-    maxWidth: 280,
+    marginBottom: 20,
+    maxWidth: 300,
   },
   title: {
-    fontSize: 16,
+    ...m3Type.titleMedium,
     fontFamily: fonts.semiBold,
-    fontWeight: '600',
     textAlign: 'center',
-    marginBottom: 4,
+    marginBottom: 6,
   },
   description: {
-    fontSize: 13,
-    fontFamily: fonts.regular,
+    ...m3Type.bodyMedium,
     textAlign: 'center',
-    lineHeight: 19,
   },
   actionsContainer: {
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     width: '100%',
-    maxWidth: 220,
+    maxWidth: 240,
   },
   primaryButtonText: {
-    fontSize: 13,
-    fontFamily: fonts.medium,
-    fontWeight: '500',
+    ...m3Type.labelLarge,
+    fontFamily: fonts.semiBold,
   },
 });
-

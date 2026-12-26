@@ -343,12 +343,12 @@ export function Dashboard() {
                     Latest generated invoices and payment status
                   </CardDescription>
                 </div>
-                <Link to="/invoices">
-                  <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/invoices">
                     View all
                     <ChevronRight className="size-4" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardHeader>
               <CardContent className="p-0">
                 {invoicesLoading && recentActivity.length === 0 ? (
@@ -579,12 +579,12 @@ export function Dashboard() {
             <Card className="gap-0 py-0 overflow-hidden">
               <CardHeader className="border-b border-border px-6 py-4 flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="text-base">Sales Pipeline</CardTitle>
-                <Link to="/estimates">
-                  <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/estimates">
                     Estimates
                     <ChevronRight className="size-4" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardHeader>
               <CardContent className="p-6 space-y-4">
                 {(["Sent", "Accepted"] as const).map((status) => {

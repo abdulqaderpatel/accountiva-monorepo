@@ -14,6 +14,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -219,14 +220,16 @@ export function CustomerDetail() {
     <div className="px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-16 max-w-7xl mx-auto space-y-6 flex-1 w-full">
       {/* Header */}
       <div className="flex flex-col gap-4">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           onClick={() => navigate({ to: "/customers" })}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors w-fit cursor-pointer"
+          className="w-fit -ml-2 text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           <span>Back to Customers</span>
-        </button>
+        </Button>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -396,22 +399,18 @@ export function CustomerDetail() {
 
         {/* Right Column: Tabs Content */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-muted p-1 rounded-lg flex gap-1">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                  activeTab === tab
-                    ? "bg-background text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            value={activeTab}
+            onValueChange={(value) => setActiveTab(value as "Transactions" | "Statements" | "Details")}
+          >
+            <TabsList className="w-full grid grid-cols-3">
+              {tabs.map((tab) => (
+                <TabsTrigger key={tab} value={tab} className="text-xs sm:text-sm">
+                  {tab}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
           {/* Transactions Tab */}
           {activeTab === "Transactions" && (

@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme, Theme } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
@@ -51,24 +52,14 @@ export function UserProfile({ variant = "topbar", collapsed = false }: UserProfi
           )}
           title={displayName}
         >
-          <div
-            className={cn(
-              "shrink-0 overflow-hidden rounded-full bg-muted flex items-center justify-center text-xs font-medium text-foreground select-none",
-              variant === "topbar" ? "size-7" : "size-8"
-            )}
-          >
+          <Avatar className={cn("shrink-0", variant === "topbar" ? "size-7" : "size-8")}>
             {profile?.profile_picture ? (
-              <img
-                src={profile.profile_picture}
-                alt={displayName}
-                className="size-full object-cover"
-              />
-            ) : (
-              <div className="flex size-full items-center justify-center bg-primary text-primary-foreground font-medium text-xs">
-                {initial}
-              </div>
-            )}
-          </div>
+              <AvatarImage src={profile.profile_picture} alt={displayName} />
+            ) : null}
+            <AvatarFallback className="bg-primary text-primary-foreground text-xs font-medium">
+              {initial}
+            </AvatarFallback>
+          </Avatar>
 
           {variant === "topbar" && (
             <ChevronDown className="hidden sm:block size-3.5 text-muted-foreground" />
@@ -94,19 +85,14 @@ export function UserProfile({ variant = "topbar", collapsed = false }: UserProfi
       >
         {/* User Info Header */}
         <div className="flex items-center gap-2.5 px-2 py-2">
-          <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
+          <Avatar className="size-8 shrink-0">
             {profile?.profile_picture ? (
-              <img
-                src={profile.profile_picture}
-                alt={displayName}
-                className="size-full object-cover"
-              />
-            ) : (
-              <div className="flex size-full items-center justify-center bg-primary text-primary-foreground text-xs font-medium">
-                {initial}
-              </div>
-            )}
-          </div>
+              <AvatarImage src={profile.profile_picture} alt={displayName} />
+            ) : null}
+            <AvatarFallback className="bg-primary text-primary-foreground text-xs font-medium">
+              {initial}
+            </AvatarFallback>
+          </Avatar>
           <div className="flex min-w-0 flex-1 flex-col text-left">
             <span className="truncate text-sm font-medium text-foreground">{displayName}</span>
             <span className="truncate text-xs text-muted-foreground">{displayEmail}</span>

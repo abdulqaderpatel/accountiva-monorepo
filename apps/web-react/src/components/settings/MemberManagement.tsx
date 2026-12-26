@@ -1,32 +1,30 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Users,
-  User,
   UserPlus,
   Mail,
   Shield,
-  ShieldCheck,
-  Crown,
   MoreHorizontal,
-  Loader2,
   Trash2,
   UserMinus,
   Search,
-  Clock,
   X,
   Send,
   Check,
-  ChevronDown,
-  Filter,
+  RotateCw,
 } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Table,
   TableHeader,
@@ -50,6 +48,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import {
+  RadixSelect,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/radix-select";
 import { MemberPermissionsModal } from "./MemberPermissionsModal";
 import { UpgradePlanModal } from "@/components/ui/UpgradePlanModal";
 import { PlanUpgradeCard } from "@/components/ui/PlanUpgradeCard";
@@ -72,6 +77,15 @@ interface InvitationItem {
   created_at: string;
 }
 
+function getInitials(name: string, email: string): string {
+  const source = name && name !== "Team Member" ? name : email;
+  const parts = source.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return (source.slice(0, 2) || "TM").toUpperCase();
+}
+
 export function MemberManagement() {
   const { currentOrganization, user } = useAuth();
 
@@ -79,12 +93,14 @@ export function MemberManagement() {
   const [members, setMembers] = useState<any[]>([]);
   const [invitations, setInvitations] = useState<InvitationItem[]>([]);
 
+  const [activeTab, setActiveTab] = useState<"members" | "pending">("members");
   const [memberSearchQuery, setMemberSearchQuery] = useState("");
   const [selectedRoleFilter, setSelectedRoleFilter] = useState("all");
 
   // Permissions modal
   const [isPermissionsModalOpen, setIsPermissionsModalOpen] = useState(false);
-  const [selectedMemberForPermissions, setSelectedMemberForPermissions] = useState<MemberItem | null>(null);
+  const [selectedMemberForPermissions, setSelectedMemberForPermissions] =
+    useState<MemberItem | null>(null);
 
   // Invite modal
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -104,6 +120,9 @@ export function MemberManagement() {
   const [inviteToDelete, setInviteToDelete] = useState<InvitationItem | null>(null);
   const [deleteInviteLoading, setDeleteInviteLoading] = useState(false);
   const [resendingId, setResendingId] = useState<string | null>(null);
+
+  const canInvite =
+    currentOrganization?.role !== "staff" && currentOrganization?.role !== "member";
 
   const fetchMembers = useCallback(async () => {
     if (!currentOrganization?.id) return;
@@ -136,7 +155,12 @@ export function MemberManagement() {
   }, [fetchMembers]);
 
   const activeMembers = useMemo<MemberItem[]>(() => {
-    const roleOrder: Record<string, number> = { owner: 1, admin: 2, staff: 3, member: 3 };
+    const roleOrder: Record<string, number> = {
+      owner: 1,
+      admin: 2,
+      staff: 3,
+      member: 3,
+    };
     const sorted = [...members].sort(
       (a, b) => (roleOrder[a.role] || 4) - (roleOrder[b.role] || 4)
     );
@@ -156,11 +180,25 @@ export function MemberManagement() {
     });
   }, [members, user]);
 
+  const roleCounts = useMemo(() => {
+    const counts = { owner: 0, admin: 0, staff: 0 };
+    for (const m of activeMembers) {
+      if (m.role === "owner") counts.owner++;
+      else if (m.role === "admin") counts.admin++;
+      else counts.staff++;
+    }
+    return counts;
+  }, [activeMembers]);
+
   const filteredMembers = useMemo(() => {
     const q = memberSearchQuery.trim().toLowerCase();
     return activeMembers.filter((item) => {
-      if (selectedRoleFilter !== "all" && item.role !== selectedRoleFilter) {
-        return false;
+      if (selectedRoleFilter !== "all") {
+        if (selectedRoleFilter === "staff") {
+          if (item.role !== "staff" && item.role !== "member") return false;
+        } else if (item.role !== selectedRoleFilter) {
+          return false;
+        }
       }
       if (q) {
         const matchName = (item.name || "").toLowerCase().includes(q);
@@ -172,11 +210,22 @@ export function MemberManagement() {
     });
   }, [activeMembers, selectedRoleFilter, memberSearchQuery]);
 
+  const filteredInvitations = useMemo(() => {
+    const q = memberSearchQuery.trim().toLowerCase();
+    if (!q) return invitations;
+    return invitations.filter(
+      (inv) =>
+        inv.email.toLowerCase().includes(q) || inv.role.toLowerCase().includes(q)
+    );
+  }, [invitations, memberSearchQuery]);
+
   const canRemoveMember = (item: MemberItem) => {
     const myRole = currentOrganization?.role;
     if (item.isSelf) return false;
     if (myRole === "owner") return true;
-    if (myRole === "admin" && (item.role === "staff" || item.role === "member")) return true;
+    if (myRole === "admin" && (item.role === "staff" || item.role === "member")) {
+      return true;
+    }
     return false;
   };
 
@@ -195,10 +244,13 @@ export function MemberManagement() {
       setInviteEmail("");
       setIsInviteModalOpen(false);
       setInvitePlanError(null);
+      setActiveTab("pending");
       await fetchMembers();
     } catch (err: any) {
       const errorMsg =
-        err.response?.data?.error || err.response?.data?.message || "Failed to send invitation";
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        "Failed to send invitation";
       const isPlanLimit =
         err.response?.status === 403 &&
         (err.response?.data?.code === "LIMIT_REACHED" ||
@@ -223,7 +275,9 @@ export function MemberManagement() {
     if (!currentOrganization?.id) return;
     try {
       setResendingId(inv.id);
-      await api.post(`/organizations/${currentOrganization.id}/invitations/${inv.id}/resend`);
+      await api.post(
+        `/organizations/${currentOrganization.id}/invitations/${inv.id}/resend`
+      );
       toast.success(`Invitation resent to ${inv.email}`);
     } catch (err: any) {
       toast.error(err.response?.data?.error || "Failed to resend invitation");
@@ -236,8 +290,10 @@ export function MemberManagement() {
     if (!currentOrganization?.id || !inviteToDelete) return;
     try {
       setDeleteInviteLoading(true);
-      await api.delete(`/organizations/${currentOrganization.id}/invitations/${inviteToDelete.id}`);
-      toast.success("Invitation revoked successfully");
+      await api.delete(
+        `/organizations/${currentOrganization.id}/invitations/${inviteToDelete.id}`
+      );
+      toast.success("Invitation revoked");
       setIsDeleteInviteModalOpen(false);
       setInviteToDelete(null);
       await fetchMembers();
@@ -252,8 +308,10 @@ export function MemberManagement() {
     if (!currentOrganization?.id || !memberToRemove) return;
     try {
       setRemoveLoading(true);
-      await api.delete(`/organizations/${currentOrganization.id}/members/${memberToRemove.id}`);
-      toast.success(`${memberToRemove.name} removed from organization`);
+      await api.delete(
+        `/organizations/${currentOrganization.id}/members/${memberToRemove.id}`
+      );
+      toast.success(`${memberToRemove.name} removed from workspace`);
       setIsRemoveModalOpen(false);
       setMemberToRemove(null);
       await fetchMembers();
@@ -277,166 +335,240 @@ export function MemberManagement() {
     }
   };
 
+  const renderRoleBadge = (role: string) => {
+    const normalized = role.toLowerCase();
+    if (normalized === "owner") {
+      return (
+        <Badge variant="default" size="sm">
+          Owner
+        </Badge>
+      );
+    }
+    if (normalized === "admin") {
+      return (
+        <Badge variant="secondary" size="sm">
+          Admin
+        </Badge>
+      );
+    }
+    return (
+      <Badge variant="outline" size="sm" className="text-muted-foreground">
+        Staff
+      </Badge>
+    );
+  };
+
   return (
-    <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6">
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold text-foreground tracking-tight">Team &amp; Invites</h3>
-            <Badge variant="secondary" size="sm">
-              {activeMembers.length} {activeMembers.length === 1 ? "member" : "members"}
-            </Badge>
-            {invitations.length > 0 && (
-              <Badge variant="warning" size="sm">
-                {invitations.length} pending
-              </Badge>
-            )}
-          </div>
+          <h3 className="text-lg font-semibold tracking-tight text-foreground">
+            Members
+          </h3>
           <p className="text-sm text-muted-foreground">
-            Manage your organization&apos;s team directory, roles, and permissions.
+            Manage who has access to {currentOrganization?.name || "this workspace"}, their roles, and pending invites.
           </p>
         </div>
 
-        {currentOrganization?.role !== "staff" && currentOrganization?.role !== "member" && (
+        {canInvite && (
           <Button
             type="button"
             size="sm"
             onClick={() => setIsInviteModalOpen(true)}
-            className="shrink-0 self-start sm:self-auto"
+            className="shrink-0 self-start"
           >
             <UserPlus className="size-4" />
-            <span>Invite Member</span>
+            <span>Invite member</span>
           </Button>
         )}
       </div>
 
-      {/* Team Members Card */}
-      <Card className="overflow-hidden py-0 gap-0">
-        {/* Toolbar: Role Filter Pills + Search */}
-        <div className="p-4 border-b border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          {/* Segmented Role Filter */}
-          <div className="inline-flex h-9 items-center rounded-lg bg-muted p-1 gap-1 overflow-x-auto scrollbar-hide">
-            {[
-              { id: "all", label: "All" },
-              { id: "owner", label: "Owner" },
-              { id: "admin", label: "Admin" },
-              { id: "staff", label: "Staff" },
-            ].map((role) => {
-              const active = selectedRoleFilter === role.id;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => setSelectedRoleFilter(role.id)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? "bg-background text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {role.label}
-                </button>
-              );
-            })}
-          </div>
+      {/* Compact Metrics Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border">
+        <div className="bg-card px-4 py-3">
+          <p className="text-xs text-muted-foreground">Total members</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
+            {loading ? "—" : activeMembers.length}
+          </p>
+        </div>
+        <div className="bg-card px-4 py-3">
+          <p className="text-xs text-muted-foreground">Pending invites</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
+            {loading ? "—" : invitations.length}
+          </p>
+        </div>
+        <div className="bg-card px-4 py-3">
+          <p className="text-xs text-muted-foreground">Admins &amp; owners</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
+            {loading ? "—" : roleCounts.owner + roleCounts.admin}
+          </p>
+        </div>
+        <div className="bg-card px-4 py-3">
+          <p className="text-xs text-muted-foreground">Staff</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
+            {loading ? "—" : roleCounts.staff}
+          </p>
+        </div>
+      </div>
 
-          {/* Search Box */}
-          <div className="relative flex-1 sm:max-w-xs">
-            <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <Input
-              value={memberSearchQuery}
-              onChange={(e) => setMemberSearchQuery(e.target.value)}
-              placeholder="Search by name or email..."
-              className="pl-9 pr-7"
-            />
-            {memberSearchQuery && (
-              <button
-                type="button"
-                onClick={() => setMemberSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
+      {/* Tabs + Directory */}
+      <Tabs
+        value={activeTab}
+        onValueChange={(v) => setActiveTab(v as "members" | "pending")}
+        className="space-y-4"
+      >
+        {/* Unified Toolbar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <TabsList className="w-full sm:w-fit">
+            <TabsTrigger value="members" className="gap-2">
+              <span>Members</span>
+              <span className="text-xs tabular-nums text-muted-foreground">
+                {activeMembers.length}
+              </span>
+            </TabsTrigger>
+            <TabsTrigger value="pending" className="gap-2">
+              <span>Pending invites</span>
+              <span className="text-xs tabular-nums text-muted-foreground">
+                {invitations.length}
+              </span>
+            </TabsTrigger>
+          </TabsList>
+
+          <div className="flex items-center gap-2 w-full md:w-auto">
+            <div className="relative flex-1 md:w-64">
+              <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Input
+                value={memberSearchQuery}
+                onChange={(e) => setMemberSearchQuery(e.target.value)}
+                placeholder={
+                  activeTab === "members"
+                    ? "Filter members..."
+                    : "Filter invitations..."
+                }
+                className="pl-9 pr-8 h-9"
+              />
+              {memberSearchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setMemberSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
+              )}
+            </div>
+
+            {activeTab === "members" && (
+              <RadixSelect
+                value={selectedRoleFilter}
+                onValueChange={setSelectedRoleFilter}
               >
-                <X className="size-3.5" />
-              </button>
+                <SelectTrigger className="w-[120px] shrink-0" aria-label="Filter by role">
+                  <SelectValue placeholder="All roles" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All roles</SelectItem>
+                  <SelectItem value="owner">Owner</SelectItem>
+                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="staff">Staff</SelectItem>
+                </SelectContent>
+              </RadixSelect>
             )}
           </div>
         </div>
 
-        {/* Table Content */}
-        <CardContent className="p-0">
-          {loading ? (
-            <div className="flex items-center justify-center p-12">
-              <Loader2 className="size-6 text-muted-foreground animate-spin" />
-            </div>
-          ) : filteredMembers.length === 0 ? (
-            <div className="text-center py-12 px-4">
-              <Users className="size-8 text-muted-foreground mx-auto mb-2 opacity-50" />
-              <p className="text-sm font-medium text-foreground">No team members found</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {memberSearchQuery ? "Try refining your search query." : "Invite people to join your organization."}
-              </p>
-            </div>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow className="hover:bg-transparent">
-                  <TableHead className="text-xs font-medium text-muted-foreground">User</TableHead>
-                  <TableHead className="text-xs font-medium text-muted-foreground">Role</TableHead>
-                  <TableHead className="text-xs font-medium text-muted-foreground hidden sm:table-cell">Joined</TableHead>
-                  <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredMembers.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-full bg-muted border border-border flex items-center justify-center overflow-hidden shrink-0">
+        {/* Active Members Tab */}
+        <TabsContent value="members" className="mt-0">
+          <Card className="py-0 gap-0 overflow-hidden">
+            {loading ? (
+              <div className="divide-y divide-border">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="size-9 rounded-full" />
+                      <div className="space-y-1.5">
+                        <Skeleton className="h-4 w-32" />
+                        <Skeleton className="h-3 w-44" />
+                      </div>
+                    </div>
+                    <Skeleton className="h-5 w-14 rounded-md" />
+                  </div>
+                ))}
+              </div>
+            ) : filteredMembers.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-14 px-4 text-center">
+                <div className="size-10 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Users className="size-5 text-muted-foreground" />
+                </div>
+                <p className="text-sm font-medium text-foreground">
+                  No members found
+                </p>
+                <p className="text-xs text-muted-foreground mt-1 max-w-xs">
+                  {memberSearchQuery || selectedRoleFilter !== "all"
+                    ? "Try adjusting your search or role filter."
+                    : "Invite your teammates to start collaborating in this workspace."}
+                </p>
+                {(memberSearchQuery || selectedRoleFilter !== "all") && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-4"
+                    onClick={() => {
+                      setMemberSearchQuery("");
+                      setSelectedRoleFilter("all");
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <>
+                {/* Mobile Stacked List */}
+                <div className="sm:hidden divide-y divide-border">
+                  {filteredMembers.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between gap-3 p-4">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <Avatar className="size-9 shrink-0">
                           {item.avatarUrl ? (
-                            <img src={item.avatarUrl} alt={item.name} className="size-full object-cover" />
-                          ) : (
-                            <span className="text-xs font-medium text-foreground select-none">
-                              {(item.name.charAt(0) || item.email.charAt(0) || "T").toUpperCase()}
-                            </span>
-                          )}
-                        </div>
+                            <AvatarImage src={item.avatarUrl} alt={item.name} />
+                          ) : null}
+                          <AvatarFallback>
+                            {getInitials(item.name, item.email)}
+                          </AvatarFallback>
+                        </Avatar>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
+                            <span className="text-sm font-medium text-foreground truncate">
+                              {item.name}
+                            </span>
                             {item.isSelf && (
-                              <Badge variant="secondary" size="sm">You</Badge>
+                              <span className="text-xs text-muted-foreground">(you)</span>
                             )}
                           </div>
-                          <span className="text-xs text-muted-foreground truncate block">{item.email}</span>
+                          <p className="text-xs text-muted-foreground truncate">
+                            {item.email}
+                          </p>
+                          <div className="mt-1.5 flex items-center gap-2">
+                            {renderRoleBadge(item.role)}
+                            <span className="text-xs text-muted-foreground">
+                              Joined {formatDate(item.date)}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </TableCell>
 
-                    <TableCell>
-                      {item.role === "owner" ? (
-                        <Badge variant="warning" size="sm">
-                          <Crown className="size-3" /> Owner
-                        </Badge>
-                      ) : item.role === "admin" ? (
-                        <Badge variant="info" size="sm">
-                          <ShieldCheck className="size-3" /> Admin
-                        </Badge>
-                      ) : (
-                        <Badge variant="secondary" size="sm">
-                          <User className="size-3" /> Staff
-                        </Badge>
-                      )}
-                    </TableCell>
-
-                    <TableCell className="text-xs text-muted-foreground hidden sm:table-cell">
-                      {formatDate(item.date)}
-                    </TableCell>
-
-                    <TableCell className="text-right">
-                      {item.role !== "owner" && !item.isSelf ? (
+                      {item.role !== "owner" && !item.isSelf && (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon-sm" aria-label="Member actions">
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Actions for ${item.name}`}
+                            >
                               <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
@@ -446,10 +578,9 @@ export function MemberManagement() {
                                 setSelectedMemberForPermissions(item);
                                 setIsPermissionsModalOpen(true);
                               }}
-                              className="cursor-pointer"
                             >
-                              <Shield className="size-4 mr-2 text-muted-foreground" />
-                              Manage Permissions
+                              <Shield className="size-4 text-muted-foreground" />
+                              Manage permissions
                             </DropdownMenuItem>
                             {canRemoveMember(item) && (
                               <>
@@ -459,207 +590,403 @@ export function MemberManagement() {
                                     setMemberToRemove(item);
                                     setIsRemoveModalOpen(true);
                                   }}
-                                  className="text-destructive focus:text-destructive cursor-pointer"
+                                  className="text-destructive focus:text-destructive focus:bg-destructive/10"
                                 >
-                                  <UserMinus className="size-4 mr-2" />
-                                  Remove Member
+                                  <UserMinus className="size-4" />
+                                  Remove member
                                 </DropdownMenuItem>
                               </>
                             )}
                           </DropdownMenuContent>
                         </DropdownMenu>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">—</span>
                       )}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Pending Invitations Section */}
-      {invitations.length > 0 && (
-        <div className="space-y-3 pt-2">
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-primary" />
-            <h4 className="text-sm font-semibold text-foreground">Pending Invitations ({invitations.length})</h4>
-          </div>
-
-          <Card className="overflow-hidden py-0 gap-0">
-            <CardContent className="p-0">
-              <Table>
-                <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="text-xs font-medium text-muted-foreground">Invited Email</TableHead>
-                    <TableHead className="text-xs font-medium text-muted-foreground">Assigned Role</TableHead>
-                    <TableHead className="text-xs font-medium text-muted-foreground hidden sm:table-cell">Sent Date</TableHead>
-                    <TableHead className="text-xs font-medium text-muted-foreground text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {invitations.map((inv) => (
-                    <TableRow key={inv.id}>
-                      <TableCell>
-                        <div className="flex items-center gap-2.5">
-                          <div className="size-8 rounded-full bg-warning/12 flex items-center justify-center shrink-0">
-                            <Mail className="size-3.5 text-warning" />
-                          </div>
-                          <div className="min-w-0">
-                            <span className="text-sm font-medium text-foreground block truncate">{inv.email}</span>
-                            <span className="text-xs text-warning">Awaiting acceptance</span>
-                          </div>
-                        </div>
-                      </TableCell>
-
-                      <TableCell>
-                        <Badge variant="secondary" size="sm" className="capitalize">
-                          {inv.role}
-                        </Badge>
-                      </TableCell>
-
-                      <TableCell className="text-xs text-muted-foreground hidden sm:table-cell">
-                        {formatDate(inv.created_at)}
-                      </TableCell>
-
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            loading={resendingId === inv.id}
-                            onClick={() => handleResendInvite(inv)}
-                          >
-                            {resendingId !== inv.id && <Send className="size-3.5" />}
-                            Resend
-                          </Button>
-
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                            onClick={() => {
-                              setInviteToDelete(inv);
-                              setIsDeleteInviteModalOpen(true);
-                            }}
-                          >
-                            <Trash2 className="size-3.5" />
-                            Revoke
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
+                    </div>
                   ))}
-                </TableBody>
-              </Table>
-            </CardContent>
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden sm:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="hover:bg-transparent">
+                        <TableHead className="text-xs font-medium text-muted-foreground">
+                          Member
+                        </TableHead>
+                        <TableHead className="w-[120px] text-xs font-medium text-muted-foreground">
+                          Role
+                        </TableHead>
+                        <TableHead className="w-[150px] text-xs font-medium text-muted-foreground">
+                          Joined
+                        </TableHead>
+                        <TableHead className="w-[64px] text-right" />
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredMembers.map((item) => (
+                        <TableRow key={item.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-3">
+                              <Avatar className="size-8 shrink-0">
+                                {item.avatarUrl ? (
+                                  <AvatarImage src={item.avatarUrl} alt={item.name} />
+                                ) : null}
+                                <AvatarFallback className="text-xs">
+                                  {getInitials(item.name, item.email)}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-sm font-medium text-foreground truncate">
+                                    {item.name}
+                                  </span>
+                                  {item.isSelf && (
+                                    <span className="text-xs text-muted-foreground">
+                                      (you)
+                                    </span>
+                                  )}
+                                </div>
+                                <span className="text-xs text-muted-foreground truncate block">
+                                  {item.email}
+                                </span>
+                              </div>
+                            </div>
+                          </TableCell>
+
+                          <TableCell>{renderRoleBadge(item.role)}</TableCell>
+
+                          <TableCell className="text-xs text-muted-foreground tabular-nums">
+                            {formatDate(item.date)}
+                          </TableCell>
+
+                          <TableCell className="text-right">
+                            {item.role !== "owner" && !item.isSelf ? (
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    aria-label={`Actions for ${item.name}`}
+                                  >
+                                    <MoreHorizontal className="size-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-48">
+                                  <DropdownMenuItem
+                                    onClick={() => {
+                                      setSelectedMemberForPermissions(item);
+                                      setIsPermissionsModalOpen(true);
+                                    }}
+                                  >
+                                    <Shield className="size-4 text-muted-foreground" />
+                                    Manage permissions
+                                  </DropdownMenuItem>
+                                  {canRemoveMember(item) && (
+                                    <>
+                                      <DropdownMenuSeparator />
+                                      <DropdownMenuItem
+                                        onClick={() => {
+                                          setMemberToRemove(item);
+                                          setIsRemoveModalOpen(true);
+                                        }}
+                                        className="text-destructive focus:text-destructive focus:bg-destructive/10"
+                                      >
+                                        <UserMinus className="size-4" />
+                                        Remove member
+                                      </DropdownMenuItem>
+                                    </>
+                                  )}
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            ) : (
+                              <span className="text-xs text-muted-foreground pr-2">—</span>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
+            )}
           </Card>
-        </div>
-      )}
+        </TabsContent>
+
+        {/* Pending Invitations Tab */}
+        <TabsContent value="pending" className="mt-0">
+          <Card className="py-0 gap-0 overflow-hidden">
+            {loading ? (
+              <div className="divide-y divide-border">
+                {[1, 2].map((i) => (
+                  <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="size-9 rounded-full" />
+                      <div className="space-y-1.5">
+                        <Skeleton className="h-4 w-48" />
+                        <Skeleton className="h-3 w-28" />
+                      </div>
+                    </div>
+                    <Skeleton className="h-8 w-20 rounded-md" />
+                  </div>
+                ))}
+              </div>
+            ) : filteredInvitations.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-14 px-4 text-center">
+                <div className="size-10 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Mail className="size-5 text-muted-foreground" />
+                </div>
+                <p className="text-sm font-medium text-foreground">
+                  No pending invitations
+                </p>
+                <p className="text-xs text-muted-foreground mt-1 max-w-xs">
+                  {memberSearchQuery
+                    ? "No invitations match your filter."
+                    : "When you invite someone by email, their pending invite will appear here."}
+                </p>
+                {canInvite && !memberSearchQuery && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-4"
+                    onClick={() => setIsInviteModalOpen(true)}
+                  >
+                    <UserPlus className="size-4" />
+                    Invite member
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <>
+                {/* Mobile Stacked List */}
+                <div className="sm:hidden divide-y divide-border">
+                  {filteredInvitations.map((inv) => (
+                    <div key={inv.id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-foreground truncate">
+                            {inv.email}
+                          </p>
+                          <div className="mt-1 flex items-center gap-2">
+                            {renderRoleBadge(inv.role)}
+                            <span className="text-xs text-muted-foreground">
+                              Sent {formatDate(inv.created_at)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          loading={resendingId === inv.id}
+                          onClick={() => handleResendInvite(inv)}
+                          className="flex-1"
+                        >
+                          {resendingId !== inv.id && <RotateCw className="size-3.5" />}
+                          Resend
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="flex-1 text-destructive hover:text-destructive hover:bg-destructive/10"
+                          onClick={() => {
+                            setInviteToDelete(inv);
+                            setIsDeleteInviteModalOpen(true);
+                          }}
+                        >
+                          <Trash2 className="size-3.5" />
+                          Revoke
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden sm:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="hover:bg-transparent">
+                        <TableHead className="text-xs font-medium text-muted-foreground">
+                          Email
+                        </TableHead>
+                        <TableHead className="w-[120px] text-xs font-medium text-muted-foreground">
+                          Role
+                        </TableHead>
+                        <TableHead className="w-[150px] text-xs font-medium text-muted-foreground">
+                          Sent
+                        </TableHead>
+                        <TableHead className="w-[180px] text-right" />
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredInvitations.map((inv) => (
+                        <TableRow key={inv.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-3">
+                              <Avatar className="size-8 shrink-0">
+                                <AvatarFallback className="text-xs">
+                                  <Mail className="size-3.5" />
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className="min-w-0">
+                                <span className="text-sm font-medium text-foreground truncate block">
+                                  {inv.email}
+                                </span>
+                                <span className="text-xs text-muted-foreground">
+                                  Awaiting acceptance
+                                </span>
+                              </div>
+                            </div>
+                          </TableCell>
+
+                          <TableCell>{renderRoleBadge(inv.role)}</TableCell>
+
+                          <TableCell className="text-xs text-muted-foreground tabular-nums">
+                            {formatDate(inv.created_at)}
+                          </TableCell>
+
+                          <TableCell className="text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                loading={resendingId === inv.id}
+                                onClick={() => handleResendInvite(inv)}
+                              >
+                                {resendingId !== inv.id && (
+                                  <RotateCw className="size-3.5" />
+                                )}
+                                Resend
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                                onClick={() => {
+                                  setInviteToDelete(inv);
+                                  setIsDeleteInviteModalOpen(true);
+                                }}
+                              >
+                                Revoke
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
+            )}
+          </Card>
+        </TabsContent>
+      </Tabs>
 
       {/* Invite Member Dialog */}
       <Dialog open={isInviteModalOpen} onOpenChange={setIsInviteModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
-          <form onSubmit={handleSendInvite}>
-            <div className="p-6 border-b border-border">
-              <DialogHeader>
-                <DialogTitle>Invite Team Member</DialogTitle>
-                <DialogDescription className="mt-1">
-                  Send an email invitation to collaborate within this organization.
-                </DialogDescription>
-              </DialogHeader>
+        <DialogContent className="sm:max-w-md">
+          <form onSubmit={handleSendInvite} className="space-y-5">
+            <DialogHeader>
+              <DialogTitle>Invite member</DialogTitle>
+              <DialogDescription>
+                Send an email invite to give someone access to {currentOrganization?.name || "this workspace"}.
+              </DialogDescription>
+            </DialogHeader>
+
+            {invitePlanError && (
+              <PlanUpgradeCard
+                title="Team Seat Limit Reached"
+                description={invitePlanError}
+                dismissible={true}
+                onDismiss={() => setInvitePlanError(null)}
+              />
+            )}
+
+            <div className="space-y-2">
+              <Label htmlFor="invite-email">Email address</Label>
+              <Input
+                id="invite-email"
+                type="email"
+                required
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                placeholder="name@company.com"
+                autoComplete="email"
+              />
             </div>
 
-            <div className="p-6 space-y-4">
-              {invitePlanError && (
-                <PlanUpgradeCard
-                  title="Team Seat Limit Reached"
-                  description={invitePlanError}
-                  dismissible={true}
-                  onDismiss={() => setInvitePlanError(null)}
-                />
-              )}
-
-              <div className="space-y-1.5">
-                <Label htmlFor="invite-email">
-                  Email Address <span className="text-destructive">*</span>
-                </Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
-                  <Input
-                    id="invite-email"
-                    type="email"
-                    required
-                    value={inviteEmail}
-                    onChange={(e) => setInviteEmail(e.target.value)}
-                    placeholder="colleague@company.com"
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label>Organization Role</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setInviteRole("staff")}
-                    className={`p-3 rounded-md border text-left transition-colors cursor-pointer ${
-                      inviteRole === "staff"
-                        ? "border-foreground bg-accent text-foreground"
-                        : "border-border hover:bg-muted/50 text-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-medium">Staff</span>
-                      {inviteRole === "staff" && <Check className="size-3.5" />}
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-normal">
-                      Standard access to create and manage operational documents.
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInviteRole("admin")}
-                    className={`p-3 rounded-md border text-left transition-colors cursor-pointer ${
-                      inviteRole === "admin"
-                        ? "border-foreground bg-accent text-foreground"
-                        : "border-border hover:bg-muted/50 text-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-medium">Admin</span>
-                      {inviteRole === "admin" && <Check className="size-3.5" />}
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-normal">
-                      Full workspace administration, invitations, and financial control.
-                    </p>
-                  </button>
-                </div>
+            <div className="space-y-2">
+              <Label>Role</Label>
+              <div className="divide-y divide-border rounded-md border border-border overflow-hidden">
+                {(
+                  [
+                    {
+                      id: "staff" as const,
+                      title: "Staff",
+                      desc: "Can view and manage assigned documents based on custom permissions.",
+                    },
+                    {
+                      id: "admin" as const,
+                      title: "Admin",
+                      desc: "Full access to settings, billing, members, and all records.",
+                    },
+                  ]
+                ).map((role) => {
+                  const selected = inviteRole === role.id;
+                  return (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => setInviteRole(role.id)}
+                      className={`w-full flex items-start justify-between gap-3 px-3.5 py-3 text-left transition-colors cursor-pointer ${
+                        selected ? "bg-accent/70" : "bg-card hover:bg-muted/40"
+                      }`}
+                    >
+                      <div className="space-y-0.5">
+                        <span className="text-sm font-medium text-foreground">
+                          {role.title}
+                        </span>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {role.desc}
+                        </p>
+                      </div>
+                      <div
+                        className={`mt-0.5 size-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                          selected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-input"
+                        }`}
+                      >
+                        {selected && <Check className="size-2.5 stroke-[3]" />}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
+            <Separator />
+
+            <DialogFooter>
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 onClick={() => setIsInviteModalOpen(false)}
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                size="sm"
-                disabled={inviteLoading || !inviteEmail.trim()}
+                loading={inviteLoading}
+                disabled={!inviteEmail.trim()}
               >
-                {inviteLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
-                Send Invitation
+                {!inviteLoading && <Send className="size-4" />}
+                Send invite
               </Button>
             </DialogFooter>
           </form>
@@ -668,29 +995,21 @@ export function MemberManagement() {
 
       {/* Remove Member Confirmation Dialog */}
       <Dialog open={isRemoveModalOpen} onOpenChange={setIsRemoveModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
-          <div className="p-6 border-b border-border">
-            <DialogHeader>
-              <DialogTitle className="text-destructive flex items-center gap-2">
-                <UserMinus className="size-4" />
-                Remove Team Member
-              </DialogTitle>
-              <DialogDescription className="mt-1">
-                Are you sure you want to remove{" "}
-                <span className="text-foreground font-medium">{memberToRemove?.name}</span> ({memberToRemove?.email})?
-              </DialogDescription>
-            </DialogHeader>
-          </div>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Remove member</DialogTitle>
+            <DialogDescription>
+              <span className="font-medium text-foreground">
+                {memberToRemove?.name}
+              </span>{" "}
+              ({memberToRemove?.email}) will immediately lose access to this workspace. You can re-invite them anytime.
+            </DialogDescription>
+          </DialogHeader>
 
-          <div className="p-6 text-sm text-muted-foreground">
-            They will immediately lose access to this workspace and all associated financial records. This action can be undone by re-inviting the user.
-          </div>
-
-          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setIsRemoveModalOpen(false)}
             >
               Cancel
@@ -698,39 +1017,33 @@ export function MemberManagement() {
             <Button
               type="button"
               variant="destructive"
-              size="sm"
-              disabled={removeLoading}
+              loading={removeLoading}
               onClick={handleRemoveMember}
             >
-              {removeLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
-              Remove Member
+              Remove member
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* Delete Invite Confirmation Dialog */}
+      {/* Revoke Invitation Confirmation Dialog */}
       <Dialog open={isDeleteInviteModalOpen} onOpenChange={setIsDeleteInviteModalOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden gap-0">
-          <div className="p-6 border-b border-border">
-            <DialogHeader>
-              <DialogTitle className="text-destructive">Revoke Invitation</DialogTitle>
-              <DialogDescription className="mt-1">
-                Are you sure you want to revoke the pending invitation for{" "}
-                <span className="text-foreground font-medium">{inviteToDelete?.email}</span>?
-              </DialogDescription>
-            </DialogHeader>
-          </div>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Revoke invitation</DialogTitle>
+            <DialogDescription>
+              The invite link sent to{" "}
+              <span className="font-medium text-foreground">
+                {inviteToDelete?.email}
+              </span>{" "}
+              will immediately expire.
+            </DialogDescription>
+          </DialogHeader>
 
-          <div className="p-6 text-sm text-muted-foreground">
-            The link sent to their email will immediately expire.
-          </div>
-
-          <DialogFooter className="px-6 py-4 bg-muted/30 border-t border-border">
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setIsDeleteInviteModalOpen(false)}
             >
               Cancel
@@ -738,12 +1051,10 @@ export function MemberManagement() {
             <Button
               type="button"
               variant="destructive"
-              size="sm"
-              disabled={deleteInviteLoading}
+              loading={deleteInviteLoading}
               onClick={handleDeleteInvite}
             >
-              {deleteInviteLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
-              Revoke Invitation
+              Revoke invite
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -777,4 +1088,3 @@ export function MemberManagement() {
     </div>
   );
 }
-

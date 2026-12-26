@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -61,8 +62,112 @@ const RecentlyDeleted = React.lazy(() =>
   import("@/components/settings/RecentlyDeleted").then((m) => ({ default: m.RecentlyDeleted }))
 );
 
-const TabFallback = () => (
-  <div className="p-8 text-sm text-muted-foreground">Loading...</div>
+const TabHeaderSkeleton = ({ withAction = false }: { withAction?: boolean }) => (
+  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+    <div className="space-y-2">
+      <Skeleton className="h-6 w-40" />
+      <Skeleton className="h-4 w-72 max-w-full" />
+    </div>
+    {withAction && <Skeleton className="h-8 w-32 rounded-md shrink-0" />}
+  </div>
+);
+
+const TableTabSkeleton = ({
+  withMetrics = false,
+  withAction = false,
+  rows = 4,
+}: {
+  withMetrics?: boolean;
+  withAction?: boolean;
+  rows?: number;
+}) => (
+  <div className="space-y-6">
+    <TabHeaderSkeleton withAction={withAction} />
+
+    {withMetrics && (
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="bg-card px-4 py-3 space-y-2">
+            <Skeleton className="h-3 w-20" />
+            <Skeleton className="h-6 w-10" />
+          </div>
+        ))}
+      </div>
+    )}
+
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <Skeleton className="h-9 w-56 rounded-lg" />
+      <Skeleton className="h-9 w-full sm:w-64 rounded-md" />
+    </div>
+
+    <Card className="py-0 gap-0 overflow-hidden">
+      <div className="divide-y divide-border">
+        {Array.from({ length: rows }).map((_, i) => (
+          <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <Skeleton className="size-8 rounded-full shrink-0" />
+              <div className="space-y-1.5 min-w-0 flex-1">
+                <Skeleton className="h-4 w-40 max-w-full" />
+                <Skeleton className="h-3 w-56 max-w-full" />
+              </div>
+            </div>
+            <Skeleton className="h-5 w-16 rounded-md shrink-0" />
+            <Skeleton className="hidden sm:block h-8 w-20 rounded-md shrink-0" />
+          </div>
+        ))}
+      </div>
+    </Card>
+  </div>
+);
+
+const BrandingTabSkeleton = () => (
+  <div className="space-y-6">
+    <TabHeaderSkeleton withAction />
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {[1, 2].map((i) => (
+        <Card key={i} className="p-6 space-y-5">
+          <div className="space-y-1.5">
+            <Skeleton className="h-5 w-36" />
+            <Skeleton className="h-3.5 w-60 max-w-full" />
+          </div>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-24" />
+              <Skeleton className="h-9 w-full rounded-md" />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-28" />
+              <Skeleton className="h-24 w-full rounded-md" />
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </div>
+);
+
+const CustomFieldsTabSkeleton = () => (
+  <div className="space-y-6">
+    <TabHeaderSkeleton withAction />
+    <Card className="py-0 gap-0 overflow-hidden">
+      <div className="p-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <Skeleton className="h-9 w-64 max-w-full rounded-lg" />
+        <Skeleton className="h-9 w-full sm:w-56 rounded-md" />
+      </div>
+      <div className="divide-y divide-border">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+            <div className="space-y-1.5 flex-1">
+              <Skeleton className="h-4 w-36" />
+              <Skeleton className="h-3 w-48" />
+            </div>
+            <Skeleton className="h-5 w-16 rounded-md" />
+            <Skeleton className="h-8 w-8 rounded-md" />
+          </div>
+        ))}
+      </div>
+    </Card>
+  </div>
 );
 
 type SettingsTab =
@@ -864,7 +969,7 @@ export function OrganizationSettings() {
 
             {/* Branding Tab */}
             {activeTab === "branding" && (
-              <React.Suspense fallback={<TabFallback />}>
+              <React.Suspense fallback={<BrandingTabSkeleton />}>
                 <OrganizationBrandingSettings />
               </React.Suspense>
             )}
@@ -1118,28 +1223,28 @@ export function OrganizationSettings() {
 
             {/* Team & Invites Tab */}
             {activeTab === "members" && (
-              <React.Suspense fallback={<TabFallback />}>
+              <React.Suspense fallback={<TableTabSkeleton withMetrics withAction rows={4} />}>
                 <MemberManagement />
               </React.Suspense>
             )}
 
             {/* Custom Fields Tab */}
             {activeTab === "custom-fields" && canEdit && (
-              <React.Suspense fallback={<TabFallback />}>
+              <React.Suspense fallback={<CustomFieldsTabSkeleton />}>
                 <CustomFieldsManagement />
               </React.Suspense>
             )}
 
             {/* Audit Logs Tab */}
             {activeTab === "audit-logs" && canEdit && (
-              <React.Suspense fallback={<TabFallback />}>
+              <React.Suspense fallback={<TableTabSkeleton rows={5} />}>
                 <AuditLogs />
               </React.Suspense>
             )}
 
             {/* Recently Deleted Tab */}
             {activeTab === "recently-deleted" && (
-              <React.Suspense fallback={<TabFallback />}>
+              <React.Suspense fallback={<TableTabSkeleton rows={4} />}>
                 <RecentlyDeleted key={`${currentOrganization?.id || "default"}-recently-deleted`} />
               </React.Suspense>
             )}

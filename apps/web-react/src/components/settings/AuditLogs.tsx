@@ -20,6 +20,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -195,8 +196,22 @@ export function AuditLogs() {
 
         <CardContent className="p-0">
           {loading ? (
-            <div className="flex items-center justify-center p-12">
-              <Loader2 className="size-6 text-muted-foreground animate-spin" />
+            <div className="divide-y divide-border">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                  <Skeleton className="h-3.5 w-28 shrink-0 hidden sm:block" />
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <Skeleton className="size-7 rounded-full shrink-0" />
+                    <div className="space-y-1.5 min-w-0 flex-1">
+                      <Skeleton className="h-3.5 w-32" />
+                      <Skeleton className="h-3 w-44" />
+                    </div>
+                  </div>
+                  <Skeleton className="h-5 w-16 rounded-md shrink-0" />
+                  <Skeleton className="h-5 w-16 rounded-md shrink-0 hidden sm:block" />
+                  <Skeleton className="h-7 w-14 rounded-md shrink-0" />
+                </div>
+              ))}
             </div>
           ) : logs.length === 0 ? (
             <div className="text-center py-12 px-4">
